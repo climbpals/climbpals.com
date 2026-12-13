@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["WKTL9FWF97.com.cristianosilva.climbing"],
+        "appIDs": ["Y8455M5A3K.com.cristianosilva.climbing", "WKTL9FWF97.com.cristianosilva.climbing"],
         "components": [
           { "/": "/", "?": { "s": "?*" }, "comment": "A shared session" },
           { "/": "/", "?": { "p": "?*" }, "comment": "A shared profile" }
