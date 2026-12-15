@@ -13,6 +13,9 @@
   --body: #CFCFD4;
   --glow: rgba(255,255,255,.07);
   --glow-soft: rgba(255,255,255,.05);
+  --line: rgba(255,255,255,.1);
+  --on-accent: #0B0B0C; /* words on a white pill (Join, Host) */
+  --props: #FF7A3D;     /* the props flame, the one orange kept on purpose */
   --grain-alpha: .5;
   --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -28,6 +31,8 @@
     --body: #34343A;
     --glow: rgba(255,255,255,.75);
     --glow-soft: rgba(0,0,0,.035);
+    --line: rgba(0,0,0,.1);
+    --on-accent: #FFFFFF;
     --grain-alpha: .55;
     --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -43,6 +48,8 @@
       --body: #34343A;
       --glow: rgba(255,255,255,.75);
       --glow-soft: rgba(0,0,0,.035);
+      --line: rgba(0,0,0,.1);
+      --on-accent: #FFFFFF;
       --grain-alpha: .55;
       --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -51,7 +58,9 @@
 
 /* Light mode: the app's light palette, grain turns to soft shadow. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+/* `clip` (not hidden) so a celebration flying past the edge never makes the page scroll sideways, and the pinned
+   features stage still pins. */
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
 body {
   min-height: 100dvh;
   background-color: var(--bg);
@@ -124,8 +133,9 @@ img { display: block; max-width: 100%; }
 /* Three things you do */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 56px; padding-bottom: 80px; }
 .step { background: var(--surface); border-radius: var(--radius); padding: 28px; }
-.step .n { font: 600 13px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-.step h2 { font: 700 24px/1.15 var(--display); letter-spacing: -0.02em; margin-top: 14px; }
+/* The small grey word over a title ("Host", "Pricing"). */
+.over { font: 600 13px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.step h3 { font: 700 24px/1.15 var(--display); letter-spacing: -0.02em; margin-top: 14px; }
 .step p { color: var(--muted); margin-top: 8px; }
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; } .step { padding: 24px; } }
 @media (max-width: 480px) {
@@ -207,4 +217,330 @@ footer a:hover { color: var(--text); }
   .shots figure { flex: 0 0 68%; scroll-snap-align: center; }
   .shots .mid { transform: none; }
   .shots img { border-radius: 32px; border-width: 6px; }
+}
+
+/* ---- The longer home page: links, features, pricing, questions ---- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section[id] { scroll-margin-top: 24px; }
+
+/* Links in the top bar, on wide screens only. */
+.links { display: flex; gap: 26px; margin-left: auto; margin-right: 22px; }
+.links a { text-decoration: none; color: var(--muted); font-size: 15px; }
+.links a:hover { color: var(--text); }
+@media (max-width: 760px) { .links { display: none; } }
+
+.hero .fine { color: var(--faint); font-size: 14px; margin-top: 14px; }
+
+/* A section's title block. */
+.head { text-align: center; max-width: 640px; margin: 0 auto; }
+.head h2, .end h2 { font: 700 clamp(34px, 5.4vw, 56px)/1.04 var(--display); letter-spacing: -0.032em; margin-top: 14px; }
+.head p { color: var(--muted); font-size: clamp(17px, 2vw, 19px); margin-top: 16px; }
+
+/* Ticks: a list where each line starts with a small check. */
+.ticks { list-style: none; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 26px; color: var(--body); }
+.ticks li::before {
+  content: ""; position: absolute; left: 0; top: .32em; width: 15px; height: 15px; background: var(--text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Features: a phone beside the words, alternating sides. */
+.features { padding-top: 64px; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 96px; }
+.feature .copy { max-width: 440px; }
+.feature.flip > .act { order: 2; }
+.feature h3 { font: 700 clamp(30px, 3.8vw, 42px)/1.06 var(--display); letter-spacing: -0.028em; margin-top: 14px; }
+.feature p { color: var(--muted); font-size: 18px; margin-top: 14px; }
+.feature .ticks { margin-top: 24px; }
+
+/* Also in the app: plain words under thin lines. */
+.more { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; padding-top: 120px; }
+.more .span { grid-column: 1 / -1; margin-bottom: 22px; }
+.more .item { border-top: 1px solid var(--line); padding: 22px 0 30px; }
+.more h3 { font: 600 19px/1.25 var(--display); letter-spacing: -0.012em; }
+.more p { color: var(--muted); font-size: 16px; margin-top: 6px; }
+
+/* Pricing */
+.pricing { padding-top: 120px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+.plan { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+.plan h3 { font: 600 19px/1.2 var(--display); letter-spacing: -0.012em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font: 600 12px/1 var(--font); color: var(--muted); background: var(--surface-high); border-radius: 999px; padding: 6px 10px; }
+.plan .price { margin-top: 20px; color: var(--muted); }
+.plan .price b { font: 700 46px/1 var(--display); letter-spacing: -0.03em; color: var(--text); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.plan .for { color: var(--muted); font-size: 15px; margin-top: 10px; }
+.plan .ticks { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 16px; }
+
+/* Selling tickets: the words, and a $10 ticket worked out. */
+.fee { margin-top: 14px; background: var(--surface); border-radius: var(--radius); padding: 28px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+.fee h3 { font: 600 19px/1.2 var(--display); letter-spacing: -0.012em; }
+.fee p { color: var(--muted); margin-top: 10px; }
+.ledger { position: relative; background: var(--bg); border-radius: 20px; padding: 0 20px; font-variant-numeric: tabular-nums; }
+.receipt { padding: 4px 0; }
+.receipt div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; color: var(--muted); }
+.receipt dd { color: var(--text); }
+.receipt .sum { color: var(--text); font-weight: 600; }
+.receipt .sum + .sum { padding-top: 0; }
+.receipt div:not(.sum) + .sum { border-top: 1px dashed var(--line); }
+.fine { color: var(--faint); font-size: 14px; margin-top: 14px; }
+.center { text-align: center; }
+
+/* Questions: native open and close, with a plus that turns into a cross. */
+.faq { max-width: 760px; padding-top: 120px; }
+.faq .head { margin-bottom: 28px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; position: relative; padding: 22px 40px 22px 0;
+  font: 600 19px/1.3 var(--display); letter-spacing: -0.012em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: 4px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: var(--muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 40px 24px 0; margin-top: -6px; }
+
+/* The last word */
+.end { text-align: center; padding-top: 120px; padding-bottom: 96px; }
+.end img { width: 112px; height: 112px; margin: 0 auto; }
+.end .cta { margin-top: 30px; display: flex; justify-content: center; }
+
+@media (max-width: 860px) {
+  .plans { grid-template-columns: 1fr; }
+  .fee { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 760px) {
+  .features { padding-top: 32px; }
+  .feature { grid-template-columns: 1fr; gap: 32px; margin-top: 72px; }
+  .feature.flip > .act { order: 0; }
+  .feature .copy { max-width: none; }
+  .more { grid-template-columns: 1fr; padding-top: 88px; }
+  .pricing, .faq, .end { padding-top: 88px; }
+  .end { padding-bottom: 72px; }
+  .fee, .plan { padding: 24px; }
+}
+@media (max-width: 480px) {
+  .end .cta .btn { width: 100%; }
+}
+/* No lonely last words; the three plans' lines start at the same height. */
+.head h2, .head p, .end h2, .feature h3, .feature p { text-wrap: balance; }
+@media (min-width: 861px) { .plan .for { min-height: 3em; } }
+
+/* ---- Scroll motion. motion.js adds these classes on the home page; without it, or for visitors who turn
+   motion off, nothing moves and nothing is hidden. The curve and the timings are the app's own (theme.ts, the
+   welcome tour), so the site moves the way the app does: eased glides, quick to start and long to settle. ---- */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);   /* the app's EASE_OUT */
+  --t-rise: 700ms;   /* a piece rising into place, as the app's Rise */
+  --t-fade: 520ms;   /* as the tour's words fading in */
+  --t-page: 700ms;   /* the stage turning to the next story, as the tour's pages */
+  --t-dim: 300ms;    /* the story you're reading brightens, the others dim */
+  --rise: 14px;
+}
+
+/* Rise in once, as it scrolls into view. Pieces that arrive together start --rv-delay apart.
+   `translate` (not transform) so pieces that already sit raised, like the middle phone, keep their place.
+   The transition sits on .in only: hiding a piece below the fold is instant, and only the arrival moves. */
+.rv { opacity: 0; translate: 0 var(--rise); }
+.rv.in {
+  opacity: 1; translate: none;
+  transition: opacity var(--t-fade) var(--ease-out) var(--rv-delay, 0ms), translate var(--t-rise) var(--ease-out) var(--rv-delay, 0ms);
+}
+
+/* The gecko at the end hops into place: up, then a small squash as it lands on its feet. */
+.end img { transform-origin: 50% 100%; }
+.end img.rv { translate: none; }
+.end img.rv.in { transition: none; animation: hop 760ms var(--rv-delay, 0ms) both; }
+@keyframes hop {
+  0%   { opacity: 0; translate: 0 26px; scale: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  42%  { opacity: 1; translate: 0 -12px; scale: .96 1.05; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  66%  { translate: 0 0; scale: 1.1 .9; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  84%  { scale: .98 1.02; }
+  100% { opacity: 1; translate: none; scale: none; }
+}
+
+/* Off screen, the mascots stop drifting. */
+.mascots.rest .row { animation-play-state: paused; }
+
+@media print { .rv { opacity: 1 !important; translate: none !important; } }
+
+/* ---- Acted pieces: the app's own session card, climb post and ticket sale, drawn in HTML at the app's sizes and
+   colours (SessionTicket, PostCard, FramedAvatar), each acting out one moment the way the welcome tour does.
+   motion.js plays them; their HTML is how the moment ends. ---- */
+.icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+.act { position: relative; width: 100%; max-width: 380px; margin: 0 auto; container-type: inline-size;
+  color: var(--text); font: 400 16px/22px var(--font); text-align: left; }
+
+/* A face: the person's initial on their mascot's colour, ringed in it. No photos of real people here. */
+.face { --s: 28px; position: relative; flex: none; display: grid; width: calc(var(--s) + 8px); height: calc(var(--s) + 8px);
+  padding: 2px; border: 2px solid var(--tint); border-radius: 50%; background: var(--bg); }
+.face > span { display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--tint) 22%, var(--bg));
+  font: 700 calc(var(--s) * .42)/1 var(--font); color: var(--text); }
+.face.s32 { --s: 32px; }
+.face.s36 { --s: 36px; }
+.faces { position: relative; z-index: 2; display: flex; }
+.faces .face + .face { margin-left: -8px; }
+.faces .face:nth-child(1) { z-index: 3; }
+.faces .face:nth-child(2) { z-index: 2; }
+/* Faces stand on their own; the grey pill starts under the last one and carries the words. */
+.people { display: flex; align-items: center; min-width: 0; }
+.pill { display: block; min-width: 0; height: 36px; margin-left: -18px; padding: 0 12px 0 22px; border-radius: 999px;
+  background: var(--surface-high); font: 400 12px/36px var(--font); color: var(--muted); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill b { font-weight: 600; color: var(--text); }
+
+/* White pills you tap (Host, Join, Get ticket), and the chip that answers them. */
+.press { display: inline-grid; place-items: center; height: 36px; min-width: 36px; padding: 0 16px; border-radius: 999px;
+  background: var(--text); color: var(--on-accent); font: 600 14px/19px var(--font); white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface-high); color: var(--text); font: 600 14px/19px var(--font); white-space: nowrap; }
+.badge svg { width: 16px; height: 16px; fill: currentColor; }
+.name { flex: 1; min-width: 0; display: grid; }
+.name b { font: 600 14px/19px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.name small { font: 500 13px/18px var(--font); letter-spacing: .1px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The session card: painted in its mascot's colour, the mascot peeking in from the bottom right. */
+.ticket { position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 225px; min-height: 62.5cqw; padding: 8px; border-radius: 20px; background: var(--surface); }
+.ticket .art { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.ticket .glow { position: absolute; right: -37.4%; bottom: -140px; bottom: -37.4cqw; width: 102%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tint) 25%, transparent), color-mix(in srgb, var(--tint) 16%, transparent) 40%,
+    color-mix(in srgb, var(--tint) 6%, transparent) 80%, transparent); }
+.ticket .art img { position: absolute; right: -4.9%; bottom: -15px; bottom: -4.1cqw; width: 40.8%; height: auto; }
+.who { position: relative; display: flex; align-items: center; gap: 8px; }
+.what { position: relative; display: grid; gap: 2px; margin-top: 12px; padding: 0 25.5% 0 4px; padding-right: 25.5cqw; }
+.what small { font: 600 11px/14px var(--font); letter-spacing: .4px; color: var(--muted); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The app's title1 (28/34); a card drawn narrower, in a short window, steps down towards its title size (22/28)
+   rather than breaking the session's name over two lines. */
+.what strong { font: 700 28px/34px var(--font); font-size: clamp(22px, 7.37cqw, 28px); line-height: 1.215; letter-spacing: -.5px;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.what span { font: 400 15px/20px var(--font); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.going { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.join-btn { margin-left: auto; }
+
+/* Host: Create's own bar over the card's live preview, and what hosting earned on the card's corner. */
+.act.host .bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.act.host .bar > span:first-child { font: 600 17px/22px var(--font); letter-spacing: -.2px; color: var(--muted); }
+.act.host .bar .press { padding: 0 14px; }
+.act.host [data-host] { opacity: .4; }
+.slot { position: relative; }
+.xpbox { position: absolute; top: -12px; right: 16px; z-index: 3; }
+.xp { display: grid; place-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--text); color: var(--on-accent);
+  font: 700 15px/20px var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; margin-top: 16px;
+  font: 400 15px/20px var(--font); font-variant-numeric: tabular-nums; }
+.note svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Join: once you've joined, the card says so and the button is gone. */
+.act.join [data-join] { opacity: 0; visibility: hidden; }
+
+/* Props: a climb as Social shows it. */
+.act.props { display: grid; gap: 12px; }
+.post-head { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.post-head .name { display: flex; align-items: baseline; gap: 8px; }
+.post-head .name b { font: 600 17px/22px var(--font); letter-spacing: -.2px; }
+.post-head .name span { font: 400 15px/20px var(--font); color: var(--muted); }
+.feature .act .caption { margin: 0; font: 400 16px/22px var(--font); color: var(--text); text-wrap: pretty; }
+.photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: var(--surface-high); }
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.22) 50%, rgba(0,0,0,0)); }
+.stats { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: grid; gap: 12px; justify-items: start; }
+.stats strong { display: block; font: 700 22px/28px var(--font); letter-spacing: -.35px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
+.stats small { display: block; font: 500 13px/18px var(--font); letter-spacing: .1px; color: rgba(255,255,255,.78); text-shadow: 0 0 6px rgba(0,0,0,.35); }
+.stats .people { max-width: 100%; }
+.glass { display: block; min-width: 0; height: 36px; margin-left: -18px; padding: 0 12px 0 22px; border-radius: 999px;
+  background: rgba(16,18,24,.22); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font: 400 12px/36px var(--font); color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glass b { font-weight: 600; color: #fff; }
+.props-row { display: flex; align-items: center; gap: 6px; min-height: 36px; }
+.props-row b { font: 600 17px/22px var(--font); letter-spacing: -.2px; font-variant-numeric: tabular-nums; }
+.flame { position: relative; width: 24px; height: 24px; }
+.flame svg { position: absolute; inset: 0; width: 24px; height: 24px; }
+.flame .off { fill: var(--text); }
+.flame .lit { fill: var(--props); opacity: 0; }
+.flame.on .off { opacity: 0; }
+.flame.on .lit { opacity: 1; }
+
+/* Earn: a ticket sold, over the receipt, and the club's totals under it. */
+.sale { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.club { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--line); border-radius: 50%;
+  background: var(--surface-high); color: var(--text); font: 600 14px/1 var(--font); }
+.sale .name b { font: 600 15px/20px var(--font); }
+.swap { display: grid; justify-items: end; align-items: center; }
+.swap > * { grid-area: 1 / 1; }
+.ledger [data-get] { opacity: 0; visibility: hidden; }
+.earned { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 0 16px; border-top: 1px solid var(--line); }
+.earned span { display: grid; gap: 2px; }
+.earned b { font: 600 17px/22px var(--font); letter-spacing: -.2px; color: var(--text); }
+.earned small { font: 500 13px/18px var(--font); color: var(--muted); }
+
+/* The fingertip that taps, and the ring each tap sends out (the tour's own, white with a faint dark edge so it
+   reads on a bright photo). motion.js puts it over what it taps. */
+.tap { position: absolute; left: 50%; top: 50%; z-index: 6; width: 0; height: 0; pointer-events: none; }
+.tap .ring { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border: 2px solid rgba(0,0,0,.18); border-radius: 50%; opacity: 0; }
+.tap .ring::after { content: ""; position: absolute; inset: 0; border: 2.5px solid #fff; border-radius: 50%; }
+.tap .tip { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; opacity: 0; }
+.tap .tip > span { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid rgba(0,0,0,.22); border-radius: 50%; }
+.tap .tip i { width: 52px; height: 52px; border: 2px solid #fff; border-radius: 50%; background: rgba(255,255,255,.5); }
+
+/* Made by motion.js for a moment: the burst of a mascot's colour, the props flames, a number rolling over. */
+.burst, .fire { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst { z-index: 5; }
+.fire { z-index: 2; }
+.burst i { position: absolute; border-radius: 2px; }
+.fire .big { position: absolute; left: 0; top: 0; }
+.fire svg { position: absolute; fill: var(--props); }
+.fire .big svg { filter: drop-shadow(0 0 7px rgba(0,0,0,.3)); }
+.roll { display: inline-grid; }
+.roll > span { grid-area: 1 / 1; }
+
+/* Features on a wide screen: one stage stays put while the three stories scroll past it, playing the story you're
+   reading, with three dots for where you are. Each story is as tall as the stage, so the first lines up with it
+   as it pins and the last as it lets go. Phones and short windows keep each piece beside its own story. */
+.stage { display: none; }
+@media (min-width: 861px) and (min-height: 600px) {
+  .story.live { --story-h: min(78vh, 760px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; margin-top: 56px; }
+  .story.live > .stage {
+    grid-column: 1; grid-row: 1 / span 3; align-self: start;
+    position: sticky; top: calc((100vh - var(--story-h)) / 2); height: var(--story-h);
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+  }
+  .story.live > .feature { grid-column: 2; margin: 0; display: flex; align-items: center; min-height: var(--story-h); }
+  .story.live > .feature:nth-of-type(1) { grid-row: 1; }
+  .story.live > .feature:nth-of-type(2) { grid-row: 2; }
+  .story.live > .feature:nth-of-type(3) { grid-row: 3; }
+  /* Each story keeps its own piece, out of sight, so screen readers still get its description; the stage draws it. */
+  .story.live > .feature > .act { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .story.live > .feature > .copy { opacity: .3; transition: opacity var(--t-dim) var(--ease-out); }
+  .story.live > .feature.on > .copy { opacity: 1; }
+
+  /* The three pieces in one place, one showing. Turning to the next is the tour's page turn: the old one is gone
+     halfway through, drifting the way you scroll, while the next glides in from the other side. Short windows
+     draw them narrower, so the tallest (the climb post) still fits. */
+  .stage .acts { display: grid; width: min(380px, calc((var(--story-h) - 158px) * .8)); }
+  .stage .acts > .act { grid-area: 1 / 1; align-self: center; max-width: none; margin: 0; opacity: 0; translate: 24px 0; scale: .98;
+    transition: opacity 160ms linear, translate var(--t-page) var(--ease-out), scale var(--t-page) var(--ease-out); }
+  .stage .acts > .act.past { translate: -24px 0; }
+  .stage .acts > .act.on { opacity: 1; translate: none; scale: none;
+    transition: opacity 520ms var(--ease-out) 90ms, translate var(--t-page) var(--ease-out), scale var(--t-page) var(--ease-out); }
+  /* Where you are: the current story's dot stretches into a pill, like the tour's dots. (Height, on three 6px dots:
+     the others make room the way the tour's do.) */
+  .stage .dots { display: grid; gap: 6px; justify-items: center; }
+  .stage .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text); opacity: .3;
+    transition: height var(--t-page) var(--ease-out), opacity var(--t-page) var(--ease-out); }
+  .stage .dots i.on { height: 22px; opacity: 1; }
+}
+@supports (height: 1svh) {
+  @media (min-width: 861px) and (min-height: 600px) {
+    .story.live { --story-h: min(78svh, 760px); }
+    .story.live > .stage { top: calc((100svh - var(--story-h)) / 2); }
+  }
 }
