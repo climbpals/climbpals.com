@@ -1,5 +1,5 @@
 // Motion for the home page, in the app's own motion. Pieces rise into place as they scroll in, and the app's pieces
-// act out their moments the way the welcome tour does: you host, you join, you give props, a ticket sells. On a wide
+// act out their moments the way the welcome tour does: you host, you join, you give props, you share a climb, a ticket sells. On a wide
 // screen one stage stays put beside the features and plays the story you're reading.
 // Nothing here runs for visitors who ask for less motion, and the page reads the same without it: each piece's HTML
 // is how its moment ends.
@@ -42,7 +42,7 @@
   var WIDE = matchMedia('(min-width: 861px) and (min-height: 600px)');
 
   // ---------- The features' stage ----------
-  // One stage beside the three stories (CSS pins it on wide screens), playing the story nearest the middle of the
+  // One stage beside the four stories (CSS pins it on wide screens), playing the story nearest the middle of the
   // screen. Scrolling on turns the page forward, scrolling back turns it back.
   function story() {
     var box = home.querySelector('.story');
@@ -267,6 +267,32 @@
       },
     },
 
+    // The share screen: the picture starts with who posted it and the grade. A fingertip turns on Place, and the
+    // place rises onto the picture; then Climbed with, and the faces join it (the app's Celebration share screen).
+    share: {
+      reset: function (a) {
+        ['place', 'crew'].forEach(function (k) {
+          var chip = a.$('[data-chip="' + k + '"]');
+          set(chip, { scale: '1' });
+          chip.classList.remove('on');
+          a.$('[data-part="' + k + '"]').hidden = true;
+        });
+      },
+      steps: function (a) {
+        var place = a.$('[data-chip="place"]'), crew = a.$('[data-chip="crew"]');
+        return [
+          [START - 260, function () { aim(a, place); finger(a, true); }],
+          [START, function () { tap(a, 0); go(place, { scale: '.94' }, 110, IN_OUT); }],
+          [START + 110, function () { pick(a, place, 'place'); }],
+          [START + 420, function () { finger(a, false); }],
+          [START + 900, function () { aim(a, crew); finger(a, true); }],
+          [START + 1160, function () { tap(a, 1); go(crew, { scale: '.94' }, 110, IN_OUT); }],
+          [START + 1270, function () { pick(a, crew, 'crew'); }],
+          [START + 1580, function () { finger(a, false); }],
+        ];
+      },
+    },
+
     // A climber taps Get ticket; the receipt shows the split; the club's total goes up by the full $10.
     earn: {
       reset: function (a) {
@@ -305,6 +331,23 @@
     }
     roll(a, a.$('[data-count]'), n + 1 + '/6');
     a.$('[data-said]').textContent = n + (n === 1 ? ' climber joined' : ' climbers joined');
+  }
+
+  // Share: a switch turns on, and its part rises onto the picture while what's above glides up to make room.
+  function pick(a, chip, key) {
+    chip.style.transition = ['scale 260ms', 'background-color 200ms', 'color 200ms', 'box-shadow 200ms']
+      .map(function (t) { return t + ' ' + EASE; }).join(', ');
+    chip.style.scale = '1';
+    chip.classList.add('on');
+    var part = a.$('[data-part="' + key + '"]');
+    var above = a.$$('.pic .stats > [data-part]:not([hidden])');
+    var tops = above.map(function (el) { return el.getBoundingClientRect().top; });
+    part.hidden = false;
+    above.forEach(function (el, i) {
+      var d = tops[i] - el.getBoundingClientRect().top;
+      if (d) a.anims.push(el.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 420, easing: EASE }));
+    });
+    a.anims.push(part.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE }));
   }
 
   // ---------- Moves ----------

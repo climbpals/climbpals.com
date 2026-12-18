@@ -24,7 +24,7 @@
 <meta name="apple-itunes-app" content="app-id=6845299582">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="stylesheet" href="/styles.css?v=7">
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -100,10 +100,23 @@
     </div>
   </div>
 
+  <!-- Each phone in both looks; the page's theme shows one (styles.css), and the hidden one is never downloaded. -->
   <section class="shots wrap" aria-label="Inside the app">
-    <figure><img src="/assets/shots/home.jpg?v=2" alt="Home: Sunday’s sessions, a club day outside and a top-rope day at Rattlesnake Point" width="600" height="1304" decoding="async"><figcaption>Find your next session</figcaption></figure>
-    <figure class="mid"><img src="/assets/shots/chat.jpg?v=2" alt="Group chat for Crimp night: replies, props and plans for ramen after" width="600" height="1304" decoding="async"><figcaption>Chat with your group</figcaption></figure>
-    <figure><img src="/assets/shots/social.jpg?v=2" alt="Social: a bouldering day at Buffalo Crag with 26 props and the people who climbed together" width="600" height="1304" decoding="async"><figcaption>See who you climbed with</figcaption></figure>
+    <figure>
+      <img class="dark" src="/assets/shots/home-dark.jpg?v=3" alt="Home: Sunday’s sessions, an outdoor club day and a top-rope day at Rattlesnake Point" width="600" height="1304" loading="lazy" decoding="async">
+      <img class="light" src="/assets/shots/home-light.jpg?v=3" alt="Home: Sunday’s sessions, an outdoor club day and a top-rope day at Rattlesnake Point" width="600" height="1304" loading="lazy" decoding="async">
+      <figcaption>Find your next session</figcaption>
+    </figure>
+    <figure class="mid">
+      <img class="dark" src="/assets/shots/ticket-dark.jpg?v=3" alt="A club session, Tuesday Crimp Clinic: Get a ticket for $16.31, a $15.00 ticket plus a $1.31 service fee" width="600" height="1304" loading="lazy" decoding="async">
+      <img class="light" src="/assets/shots/ticket-light.jpg?v=3" alt="A club session, Tuesday Crimp Clinic: Get a ticket for $16.31, a $15.00 ticket plus a $1.31 service fee" width="600" height="1304" loading="lazy" decoding="async">
+      <figcaption>Get a ticket for club events</figcaption>
+    </figure>
+    <figure>
+      <img class="dark" src="/assets/shots/social-dark.jpg?v=3" alt="Social: a V5 at Buffalo Crag, climbed with you and 3 others" width="600" height="1304" loading="lazy" decoding="async">
+      <img class="light" src="/assets/shots/social-light.jpg?v=3" alt="Social: a V5 at Buffalo Crag, climbed with you and 3 others" width="600" height="1304" loading="lazy" decoding="async">
+      <figcaption>See who you climbed with</figcaption>
+    </figure>
   </section>
 
   <section class="steps wrap" aria-label="How it works">
@@ -120,7 +133,7 @@
 
     <!-- Each story has the app's own piece beside it, acting out its moment the way the welcome tour does: you host,
          you join, you give props. The HTML is how each moment ends, so that is what shows without motion.
-         On wide screens, motion.js pins one stage beside the three and plays the story you're reading. -->
+         On wide screens, motion.js pins one stage beside the four and plays the story you're reading. -->
     <div class="story">
     <article class="feature">
       <div class="act host" data-act="host" role="img" aria-label="Hosting a session: you tap Host, three climbers join, and hosting earns 225 XP.">
@@ -214,6 +227,39 @@
         <div class="over">Social</div>
         <h3>Every climb, kept.</h3>
         <p>Post your sends. Friends give props.</p>
+      </div>
+    </article>
+
+    <article class="feature flip">
+      <div class="act share" data-act="share" role="img" aria-label="Sharing a climb as a picture: you turn on Place and Climbed with, and each one appears on the picture, which is signed Presented by ClimbPals.">
+        <div class="photo pic" data-pic>
+          <img src="/assets/demo/climb.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
+          <div class="by"><span class="face s32" style="--tint:#8EC5F0"><span>M</span></span><b>Maya</b></div>
+          <div class="stats">
+            <div data-part="grade"><strong>V5</strong><small>Hardest climb</small></div>
+            <div data-part="place"><strong>Eastside Bouldering</strong><small>Gym</small></div>
+            <div class="foot">
+              <div class="people" data-part="crew">
+                <div class="faces"><span class="face" style="--tint:#F08FA8"><span>J</span></span></div>
+                <span class="glass">Climbed with&nbsp;<b>Jordan</b></span>
+              </div>
+              <div class="brand"><small>Presented by</small><b>ClimbPals</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip on"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>You</span>
+          <span class="chip on"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Hardest climb</span>
+          <span class="chip on" data-chip="place"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Place</span>
+          <span class="chip on" data-chip="crew"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Climbed with</span>
+        </div>
+        <div class="sends"><span class="badge">Save</span><span class="press">Share</span></div>
+        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
+      </div>
+      <div class="copy">
+        <div class="over">Share</div>
+        <h3>Your climb, as a picture.</h3>
+        <p>Pick what shows on it. Share it anywhere.</p>
       </div>
     </article>
     </div>
@@ -371,6 +417,6 @@
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;
   })();
 </script>
-<script src="/motion.js?v=2"></script>
+<script src="/motion.js?v=3"></script>
 </body>
 </html>
