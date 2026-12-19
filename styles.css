@@ -487,9 +487,9 @@ section[id] { scroll-margin-top: 24px; }
 .pic .by b { font: 600 15px/20px var(--font); letter-spacing: -.2px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
 .pic .foot { justify-self: stretch; display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
 .pic .foot .people { min-width: 0; }
-.brand { flex: none; margin-left: auto; display: grid; justify-items: end; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
-.stats .brand small { font: 400 10px/13px var(--font); letter-spacing: 0; color: rgba(255,255,255,.78); }
-.brand b { font: 700 14px/18px var(--font); letter-spacing: -.2px; }
+.pic .signed { flex: none; margin-left: auto; display: grid; justify-items: end; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
+.pic .signed small { font: 400 10px/13px var(--font); letter-spacing: 0; color: rgba(255,255,255,.78); }
+.pic .signed b { font: 700 14px/18px var(--font); letter-spacing: -.2px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); color: var(--text);
