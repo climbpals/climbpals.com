@@ -24,7 +24,7 @@
 <meta name="apple-itunes-app" content="app-id=6845299582">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/styles.css?v=8">
+<link rel="stylesheet" href="/styles.css?v=11">
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -75,47 +75,19 @@
     <p class="fine">Free on iPhone.</p>
   </section>
 
-  <div class="mascots" aria-hidden="true">
-    <div class="row">
-      <div class="mascot" style="--tint:#B8A79C;--img:url(/assets/mascots/sloth.png)"></div>
-      <div class="mascot" style="--tint:#B7E84A;--img:url(/assets/mascots/tree-frog.png)"></div>
-      <div class="mascot" style="--tint:#F0A060;--img:url(/assets/mascots/squirrel.png)"></div>
-      <div class="mascot" style="--tint:#B7AEE0;--img:url(/assets/mascots/koala.png)"></div>
-      <div class="mascot" style="--tint:#E8743A;--img:url(/assets/mascots/red-panda.png)"></div>
-      <div class="mascot" style="--tint:#6ED8BE;--img:url(/assets/mascots/gecko.png)"></div>
-      <div class="mascot" style="--tint:#8EC5F0;--img:url(/assets/mascots/bighorn-sheep.png)"></div>
-      <div class="mascot" style="--tint:#F08FA8;--img:url(/assets/mascots/monkey.png)"></div>
-      <div class="mascot" style="--tint:#8A8496;--img:url(/assets/mascots/giant-panda.png)"></div>
-      <div class="mascot" style="--tint:#D9CFC6;--img:url(/assets/mascots/snow-leopard.png)"></div>
-      <div class="mascot" style="--tint:#B8A79C;--img:url(/assets/mascots/sloth.png)"></div>
-      <div class="mascot" style="--tint:#B7E84A;--img:url(/assets/mascots/tree-frog.png)"></div>
-      <div class="mascot" style="--tint:#F0A060;--img:url(/assets/mascots/squirrel.png)"></div>
-      <div class="mascot" style="--tint:#B7AEE0;--img:url(/assets/mascots/koala.png)"></div>
-      <div class="mascot" style="--tint:#E8743A;--img:url(/assets/mascots/red-panda.png)"></div>
-      <div class="mascot" style="--tint:#6ED8BE;--img:url(/assets/mascots/gecko.png)"></div>
-      <div class="mascot" style="--tint:#8EC5F0;--img:url(/assets/mascots/bighorn-sheep.png)"></div>
-      <div class="mascot" style="--tint:#F08FA8;--img:url(/assets/mascots/monkey.png)"></div>
-      <div class="mascot" style="--tint:#8A8496;--img:url(/assets/mascots/giant-panda.png)"></div>
-      <div class="mascot" style="--tint:#D9CFC6;--img:url(/assets/mascots/snow-leopard.png)"></div>
-    </div>
-  </div>
-
-  <!-- Each phone in both looks; the page's theme shows one (styles.css), and the hidden one is never downloaded. -->
+  <!-- Three real screens from the app, in its dark look. -->
   <section class="shots wrap" aria-label="Inside the app">
     <figure>
-      <img class="dark" src="/assets/shots/home-dark.jpg?v=3" alt="Home: Sunday’s sessions, an outdoor club day and a top-rope day at Rattlesnake Point" width="600" height="1304" loading="lazy" decoding="async">
-      <img class="light" src="/assets/shots/home-light.jpg?v=3" alt="Home: Sunday’s sessions, an outdoor club day and a top-rope day at Rattlesnake Point" width="600" height="1304" loading="lazy" decoding="async">
+      <img src="/assets/shots/sessions.jpg?v=1" alt="Sessions: two board nights today at Basecamp Climbing, filtered by grade, with who's going and a Join button" width="600" height="1304" loading="lazy" decoding="async">
       <figcaption>Find your next session</figcaption>
     </figure>
     <figure class="mid">
-      <img class="dark" src="/assets/shots/ticket-dark.jpg?v=3" alt="A club session, Tuesday Crimp Clinic: Get a ticket for $16.31, a $15.00 ticket plus a $1.31 service fee" width="600" height="1304" loading="lazy" decoding="async">
-      <img class="light" src="/assets/shots/ticket-light.jpg?v=3" alt="A club session, Tuesday Crimp Clinic: Get a ticket for $16.31, a $15.00 ticket plus a $1.31 service fee" width="600" height="1304" loading="lazy" decoding="async">
-      <figcaption>Get a ticket for club events</figcaption>
+      <img src="/assets/shots/grades.jpg?v=1" alt="Grades: hardest send V7, hardest flash V6, a 74% send rate, and a grade pyramid from V1 to V7" width="600" height="1304" loading="lazy" decoding="async">
+      <figcaption>See how you climb</figcaption>
     </figure>
     <figure>
-      <img class="dark" src="/assets/shots/social-dark.jpg?v=3" alt="Social: a V5 at Buffalo Crag, climbed with you and 3 others" width="600" height="1304" loading="lazy" decoding="async">
-      <img class="light" src="/assets/shots/social-light.jpg?v=3" alt="Social: a V5 at Buffalo Crag, climbed with you and 3 others" width="600" height="1304" loading="lazy" decoding="async">
-      <figcaption>See who you climbed with</figcaption>
+      <img src="/assets/shots/home.jpg?v=1" alt="Home: Riley's climb day at Basecamp Climbing, top send V7, 9 climbs and 3 flashes, posted to the feed" width="600" height="1304" loading="lazy" decoding="async">
+      <figcaption>Share your climb days</figcaption>
     </figure>
   </section>
 
@@ -133,7 +105,7 @@
 
     <!-- Each story has the app's own piece beside it, acting out its moment the way the welcome tour does: you host,
          you join, you give props. The HTML is how each moment ends, so that is what shows without motion.
-         On wide screens, motion.js pins one stage beside the four and plays the story you're reading. -->
+         They show their finished moment; the page has no scroll motion. -->
     <div class="story">
     <article class="feature">
       <div class="act host" data-act="host" role="img" aria-label="Hosting a session: you tap Host, three climbers join, and hosting earns 225 XP.">
@@ -201,27 +173,16 @@
     </article>
 
     <article class="feature">
-      <div class="act props" data-act="props" role="img" aria-label="Giving props: a double-tap on Maya’s climbing photo sends up the flame, and her props go from 12 to 13.">
+      <div class="act props" data-act="props" role="img" aria-label="A climb post: Maya’s photo with her caption, and 13 props under it.">
         <div class="post-head"><span class="face s32" style="--tint:#8EC5F0"><span>M</span></span><span class="name"><b>Maya</b><span>Today</span></span></div>
         <p class="caption">Finally sent the blue one.</p>
-        <div class="photo" data-photo>
+        <div class="photo clean" data-photo>
           <img src="/assets/demo/climb.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
-          <div class="stats">
-            <div><strong>V5</strong><small>Hardest climb</small></div>
-            <div class="people">
-              <div class="faces">
-                <span class="face" style="--tint:#F08FA8"><span>J</span></span>
-                <span class="face" style="--tint:#6ED8BE"><span>S</span></span>
-              </div>
-              <span class="glass">Climbed with&nbsp;<b>Jordan</b>&nbsp;and 1 other</span>
-            </div>
-          </div>
         </div>
         <div class="props-row">
           <span class="flame on" data-flame><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-flame-outline"/></svg><svg class="lit" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-flame"/></svg></span>
           <b data-count>13</b>
         </div>
-        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
       </div>
       <div class="copy">
         <div class="over">Social</div>
@@ -231,35 +192,43 @@
     </article>
 
     <article class="feature flip">
-      <div class="act share" data-act="share" role="img" aria-label="Sharing a climb as a picture: you turn on Place and Climbed with, and each one appears on the picture, which is signed Presented by ClimbPals.">
-        <div class="photo pic" data-pic>
-          <img src="/assets/demo/climb.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
-          <div class="by"><span class="face s32" style="--tint:#8EC5F0"><span>M</span></span><b>Maya</b></div>
-          <div class="stats">
-            <div data-part="grade"><strong>V5</strong><small>Hardest climb</small></div>
-            <div data-part="place"><strong>Eastside Bouldering</strong><small>Gym</small></div>
-            <div class="foot">
-              <div class="people" data-part="crew">
-                <div class="faces"><span class="face" style="--tint:#F08FA8"><span>J</span></span></div>
-                <span class="glass">Climbed with&nbsp;<b>Jordan</b></span>
-              </div>
-              <div class="signed"><small>Presented by</small><b>ClimbPals</b></div>
-            </div>
+      <div class="act day" data-act="day" role="img" aria-label="A logged climbing day as a picture: Tuesday, December 22 at Basecamp Climbing, top send V7, 9 climbs, 3 flashes, 1 hour 30 minutes, and sends by grade.">
+        <div class="card" style="--tint:#8EC5F0">
+          <div class="mark"><img src="/assets/icon.png?v=3" alt="" width="28" height="28">ClimbPals</div>
+          <small class="when">CLIMB DAY · TUE, DEC 22</small>
+          <strong class="place">Basecamp Climbing</strong>
+          <div class="top"><b>V7</b><small>Top send</small></div>
+          <div class="nums">
+            <div><b>9</b><small>Climbs</small></div>
+            <div><b>3</b><small>Flashes</small></div>
+            <div><b>1h 30m</b><small>Climbing</small></div>
           </div>
+          <div class="pyramid">
+            <div class="row"><b>V7</b><span class="bar" style="--w:0.333"><i style="--f:0.000"></i></span><small>1</small></div>
+            <div class="row"><b>V6</b><span class="bar" style="--w:0.333"><i style="--f:0.000"></i></span><small>1</small></div>
+            <div class="row"><b>V5</b><span class="bar" style="--w:1.000"><i style="--f:0.333"></i></span><small>3</small></div>
+            <div class="row"><b>V4</b><span class="bar" style="--w:1.000"><i style="--f:0.667"></i></span><small>3</small></div>
+          </div>
+          <small class="key">Sends by grade · white: flashed</small>
+          <img class="pal" src="/assets/mascots/bighorn-sheep.png" alt="" width="240" height="240" loading="lazy" decoding="async">
         </div>
-        <div class="chips">
-          <span class="chip on"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>You</span>
-          <span class="chip on"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Hardest climb</span>
-          <span class="chip on" data-chip="place"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Place</span>
-          <span class="chip on" data-chip="crew"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="yes" d="M3 8.5l3.2 3.2L13 4.8"/><path class="add" d="M8 3v10M3 8h10"/></svg>Climbed with</span>
-        </div>
-        <div class="sends"><span class="badge">Save</span><span class="press">Share</span></div>
-        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
       </div>
       <div class="copy">
-        <div class="over">Share</div>
-        <h3>Your climb, as a picture.</h3>
-        <p>Pick what shows on it. Share it anywhere.</p>
+        <div class="over">Climb log</div>
+        <h3>Log the day. Post the picture.</h3>
+        <p>Grades, sends and flashes in seconds. Your day becomes a picture to post or share.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="act door">
+        <img class="back" src="/assets/shots/ticket.jpg?v=1" alt="Your ticket: Tuesday Crimp Clinic at 7 PM, your name and photo, a QR code, the code 633-F12 and a live clock" width="600" height="1304" loading="lazy" decoding="async">
+        <img class="front" src="/assets/shots/check-in.jpg?v=1" alt="The host's check-in list: 3 of 9 in, each climber with their ticket code and a Check in button" width="600" height="1304" loading="lazy" decoding="async">
+      </div>
+      <div class="copy">
+        <div class="over">Door tickets</div>
+        <h3>Show your QR. Get checked in.</h3>
+        <p>Your ticket has a QR code and a live clock. The host scans it or finds your name, and taps you in.</p>
       </div>
     </article>
     </div>
@@ -269,6 +238,9 @@
     <div class="over span">Also in ClimbPals</div>
     <div class="item"><h3>Clubs</h3><p>Join local clubs and their events.</p></div>
     <div class="item"><h3>Your grades</h3><p>V or Font. Find people at your level.</p></div>
+    <div class="item"><h3>Your progress</h3><p>Your week, your months and who you climbed with.</p></div>
+    <div class="item"><h3>Monthly recap</h3><p>Your month in pictures to share.</p></div>
+    <div class="item"><h3>Home Screen widget</h3><p>This week’s climbs at a glance.</p></div>
     <div class="item"><h3>Calendar</h3><p>Your sessions and climbs in one place.</p></div>
     <div class="item"><h3>Share a session</h3><p>Send a link. It opens in the app.</p></div>
     <div class="item"><h3>Meet at the gym</h3><p>Scan a QR code to follow each other.</p></div>
@@ -290,22 +262,25 @@
         <ul class="ticks">
           <li>Find, join and host sessions</li>
           <li>Group chats, Social and your journal</li>
+          <li>Log your climbs and see your week</li>
+          <li>A home screen widget for your week</li>
           <li>Ten mascots to earn by levelling up</li>
           <li>Join club events</li>
         </ul>
       </div>
       <div class="plan">
-        <h3>Plus <span class="tag">Coming soon</span></h3>
-        <div class="price"><b>$2.99</b> once</div>
-        <p class="for">One payment. No subscription.</p>
+        <h3>Plus</h3>
+        <div class="price"><b>$2.99</b> a month</div>
+        <p class="for">Or $19.99 a year. See how you climb.</p>
         <ul class="ticks">
-          <li>All ten mascots, right away</li>
-          <li>Your mascot as the app icon</li>
-          <li>New looks as they come</li>
+          <li>Your grades: pyramid, send and flash rates</li>
+          <li>Your skills on one graph, type by type</li>
+          <li>Every month compared, and the full monthly recap</li>
+          <li>All ten mascots right away, and the app icon</li>
         </ul>
       </div>
       <div class="plan">
-        <h3>Host <span class="tag">Coming soon</span></h3>
+        <h3>Host</h3>
         <div class="price"><b>$9.99</b> a month</div>
         <p class="for">Or $99.99 a year. For running a club.</p>
         <ul class="ticks">
@@ -372,6 +347,10 @@
       <summary>How do you keep it safe?</summary>
       <p>18+ only. Block or report anyone, any time.</p>
     </details>
+    <details>
+      <summary>Does ClimbPals tell me how to train?</summary>
+      <p>No. Your stats show what you logged, as numbers. How hard and how often you climb is up to you.</p>
+    </details>
   </section>
 
   <section class="end wrap">
@@ -417,6 +396,5 @@
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;
   })();
 </script>
-<script src="/motion.js?v=3"></script>
 </body>
 </html>

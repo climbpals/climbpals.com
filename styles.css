@@ -122,13 +122,9 @@ img { display: block; max-width: 100%; }
 .hero .cta { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* Mascots: the one rich moment */
-.mascots { margin: 56px 0 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.mascots .row { display: flex; gap: 18px; width: max-content; animation: drift 60s linear infinite; will-change: transform; }
 .mascot { width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center; position: relative; flex: none; }
 .mascot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tint); opacity: .18; }
 .mascot::after { content: ""; position: absolute; inset: 12px; background: var(--img) center / contain no-repeat; }
-@keyframes drift { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .mascots .row { animation: none; } }
 
 /* Three things you do */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 56px; padding-bottom: 80px; }
@@ -140,7 +136,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) { .steps { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; } .step { padding: 24px; } }
 @media (max-width: 480px) {
   .hero { padding-top: 32px; }
-  .mascots { margin-top: 40px; }
   .mascot { width: 96px; height: 96px; } .mascot::after { inset: 9px; }
   .hero .cta .btn { width: 100%; }
   footer .wrap { flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
@@ -351,31 +346,6 @@ section[id] { scroll-margin-top: 24px; }
   --rise: 14px;
 }
 
-/* Rise in once, as it scrolls into view. Pieces that arrive together start --rv-delay apart.
-   `translate` (not transform) so pieces that already sit raised, like the middle phone, keep their place.
-   The transition sits on .in only: hiding a piece below the fold is instant, and only the arrival moves. */
-.rv { opacity: 0; translate: 0 var(--rise); }
-.rv.in {
-  opacity: 1; translate: none;
-  transition: opacity var(--t-fade) var(--ease-out) var(--rv-delay, 0ms), translate var(--t-rise) var(--ease-out) var(--rv-delay, 0ms);
-}
-
-/* The gecko at the end hops into place: up, then a small squash as it lands on its feet. */
-.end img { transform-origin: 50% 100%; }
-.end img.rv { translate: none; }
-.end img.rv.in { transition: none; animation: hop 760ms var(--rv-delay, 0ms) both; }
-@keyframes hop {
-  0%   { opacity: 0; translate: 0 26px; scale: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  42%  { opacity: 1; translate: 0 -12px; scale: .96 1.05; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  66%  { translate: 0 0; scale: 1.1 .9; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  84%  { scale: .98 1.02; }
-  100% { opacity: 1; translate: none; scale: none; }
-}
-
-/* Off screen, the mascots stop drifting. */
-.mascots.rest .row { animation-play-state: paused; }
-
-@media print { .rv { opacity: 1 !important; translate: none !important; } }
 
 /* ---- Acted pieces: the app's own session card, climb post and ticket sale, drawn in HTML at the app's sizes and
    colours (SessionTicket, PostCard, FramedAvatar), each acting out one moment the way the welcome tour does.
@@ -457,17 +427,6 @@ section[id] { scroll-margin-top: 24px; }
 .feature .act .caption { margin: 0; font: 400 16px/22px var(--font); color: var(--text); text-wrap: pretty; }
 .photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px; background: var(--surface-high); }
 .photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
-  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.22) 50%, rgba(0,0,0,0)); }
-.stats { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: grid; gap: 12px; justify-items: start; }
-.stats strong { display: block; font: 700 22px/28px var(--font); letter-spacing: -.35px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
-.stats small { display: block; font: 500 13px/18px var(--font); letter-spacing: .1px; color: rgba(255,255,255,.78); text-shadow: 0 0 6px rgba(0,0,0,.35); }
-.stats .people { max-width: 100%; }
-.glass { display: block; min-width: 0; height: 36px; margin-left: -18px; padding: 0 12px 0 22px; border-radius: 999px;
-  background: rgba(16,18,24,.22); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  font: 400 12px/36px var(--font); color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.glass b { font-weight: 600; color: #fff; }
 .props-row { display: flex; align-items: center; gap: 6px; min-height: 36px; }
 .props-row b { font: 600 17px/22px var(--font); letter-spacing: -.2px; font-variant-numeric: tabular-nums; }
 .flame { position: relative; width: 24px; height: 24px; }
@@ -477,29 +436,42 @@ section[id] { scroll-margin-top: 24px; }
 .flame.on .off { opacity: 0; }
 .flame.on .lit { opacity: 1; }
 
-/* Share: a climb as a picture, as the app's share screen makes it (PostPicture): square-cornered, who posted it at
-   the top, what you chose at the bottom, signed Presented by ClimbPals. Under it, a switch for each part. */
-.act.share { display: grid; gap: 12px; }
-.pic { border-radius: 4px; }
-.pic::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 110px; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,0)); }
-.pic .by { position: absolute; left: 16px; top: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; }
-.pic .by b { font: 600 15px/20px var(--font); letter-spacing: -.2px; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
-.pic .foot { justify-self: stretch; display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
-.pic .foot .people { min-width: 0; }
-.pic .signed { flex: none; margin-left: auto; display: grid; justify-items: end; color: #fff; text-shadow: 0 0 6px rgba(0,0,0,.35); }
-.pic .signed small { font: 400 10px/13px var(--font); letter-spacing: 0; color: rgba(255,255,255,.78); }
-.pic .signed b { font: 700 14px/18px var(--font); letter-spacing: -.2px; }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px 0 10px; border-radius: 17px;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); color: var(--text);
-  font: 600 13px/18px var(--font); white-space: nowrap; }
-.chip svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.chip .yes, .chip.on .add { display: none; }
-.chip.on .yes { display: inline; }
-.chip.on { background: var(--text); color: var(--on-accent); box-shadow: inset 0 0 0 1px var(--text); }
-.sends { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sends > * { display: flex; justify-content: center; align-items: center; height: 44px; font-size: 15px; }
+/* Climb log: the picture the app makes from a logged day (ShareCard's RecapCard), at the feed's 4:5. Always dark, as
+   the picture is: black grain, white type, the top send big, three numbers, sends by grade (flashes in white), and
+   the mascot's colour as the only colour. Sizes in cqi so it scales with the piece like the picture does. */
+.act.day .card { position: relative; isolation: isolate; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 20px;
+  padding: 7cqi; display: flex; flex-direction: column; color: #fff; background: #0B0B0C;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.act.day .card::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle at 80% 78%, color-mix(in srgb, var(--tint) 42%, transparent), transparent 62%); }
+.act.day .card::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.act.day .mark { display: flex; align-items: center; gap: 2.5cqi; font: 700 5.2cqi/1 var(--font); letter-spacing: -.1cqi; }
+.act.day .mark img { width: 8cqi; height: 8cqi; border-radius: 2cqi; }
+.act.day .when { margin-top: 6cqi; font: 600 3.4cqi/1.2 var(--font); letter-spacing: .3cqi; color: rgba(255,255,255,.7); }
+.act.day .place { margin-top: 1.5cqi; font: 800 6.4cqi/1.1 var(--font); letter-spacing: -.15cqi; }
+.act.day .top { margin-top: 2cqi; }
+.act.day .top b { display: block; font: 800 22cqi/.9 var(--font); letter-spacing: -.8cqi; margin-left: -.6cqi; }
+.act.day .top small { display: block; margin-top: 1.5cqi; font: 600 4cqi/1.2 var(--font); color: rgba(255,255,255,.75); }
+.act.day .nums { margin-top: 4cqi; display: grid; grid-template-columns: repeat(3, 1fr); }
+.act.day .nums b { display: block; font: 800 8.5cqi/1 var(--font); letter-spacing: -.3cqi; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act.day .nums small { display: block; margin-top: 1cqi; font: 600 3.4cqi/1.2 var(--font); color: rgba(255,255,255,.6); }
+.act.day .pyramid { margin-top: 4.5cqi; display: grid; gap: 1.5cqi; width: 60%; }
+.act.day .row { display: grid; grid-template-columns: 8cqi 1fr 4cqi; align-items: center; gap: 2cqi; }
+.act.day .row b { font: 700 3.8cqi/1 var(--font); }
+.act.day .row .bar { position: relative; display: block; height: 4cqi; }
+.act.day .row .bar::before, .act.day .row .bar i { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-radius: 1.2cqi; }
+.act.day .row .bar::before { width: max(1.5cqi, calc(var(--w) * 100%)); background: rgba(255,255,255,.32); }
+.act.day .row .bar i { width: calc(var(--w) * var(--f) * 100%); background: #fff; }
+.act.day .row small { font: 600 3.4cqi/1 var(--font); color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+.act.day .key { margin-top: 2.5cqi; font: 500 2.8cqi/1.2 var(--font); color: rgba(255,255,255,.5); }
+.act.day .pal { position: absolute; right: 0; bottom: 0; width: 30%; height: auto; }
+
+/* Door tickets: the guest's ticket behind, the host's check-in list in front, both real screens from the app. */
+.act.door { position: relative; aspect-ratio: 1 / 1.3; }
+.act.door img { position: absolute; width: 54%; height: auto; border-radius: 30px; border: 6px solid var(--surface);
+  background: var(--surface); box-shadow: 0 30px 60px -30px rgba(0,0,0,.45), 0 0 0 1px var(--surface-high); }
+.act.door .back { left: 0; top: 0; }
+.act.door .front { right: 0; bottom: 0; }
 
 /* Earn: a ticket sold, over the receipt, and the club's totals under it. */
 .sale { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -534,46 +506,3 @@ section[id] { scroll-margin-top: 24px; }
 .roll { display: inline-grid; }
 .roll > span { grid-area: 1 / 1; }
 
-/* Features on a wide screen: one stage stays put while the four stories scroll past it, playing the story you're
-   reading, with a dot for each story to show where you are. Each story is as tall as the stage, so the first lines up with it
-   as it pins and the last as it lets go. Phones and short windows keep each piece beside its own story. */
-.stage { display: none; }
-@media (min-width: 861px) and (min-height: 600px) {
-  .story.live { --story-h: min(78vh, 760px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; margin-top: 56px; }
-  .story.live > .stage {
-    grid-column: 1; grid-row: 1 / span 4; align-self: start;
-    position: sticky; top: calc((100vh - var(--story-h)) / 2); height: var(--story-h);
-    display: flex; align-items: center; justify-content: center; gap: 28px;
-  }
-  .story.live > .feature { grid-column: 2; margin: 0; display: flex; align-items: center; min-height: var(--story-h); }
-  .story.live > .feature:nth-of-type(1) { grid-row: 1; }
-  .story.live > .feature:nth-of-type(2) { grid-row: 2; }
-  .story.live > .feature:nth-of-type(3) { grid-row: 3; }
-  .story.live > .feature:nth-of-type(4) { grid-row: 4; }
-  /* Each story keeps its own piece, out of sight, so screen readers still get its description; the stage draws it. */
-  .story.live > .feature > .act { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .story.live > .feature > .copy { opacity: .3; transition: opacity var(--t-dim) var(--ease-out); }
-  .story.live > .feature.on > .copy { opacity: 1; }
-
-  /* The four pieces in one place, one showing. Turning to the next is the tour's page turn: the old one is gone
-     halfway through, drifting the way you scroll, while the next glides in from the other side. Short windows
-     draw them narrower, so the tallest (the climb post) still fits. */
-  .stage .acts { display: grid; width: min(380px, calc((var(--story-h) - 158px) * .8)); }
-  .stage .acts > .act { grid-area: 1 / 1; align-self: center; max-width: none; margin: 0; opacity: 0; translate: 24px 0; scale: .98;
-    transition: opacity 160ms linear, translate var(--t-page) var(--ease-out), scale var(--t-page) var(--ease-out); }
-  .stage .acts > .act.past { translate: -24px 0; }
-  .stage .acts > .act.on { opacity: 1; translate: none; scale: none;
-    transition: opacity 520ms var(--ease-out) 90ms, translate var(--t-page) var(--ease-out), scale var(--t-page) var(--ease-out); }
-  /* Where you are: the current story's dot stretches into a pill, like the tour's dots. (Height, on four 6px dots:
-     the others make room the way the tour's do.) */
-  .stage .dots { display: grid; gap: 6px; justify-items: center; }
-  .stage .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--text); opacity: .3;
-    transition: height var(--t-page) var(--ease-out), opacity var(--t-page) var(--ease-out); }
-  .stage .dots i.on { height: 22px; opacity: 1; }
-}
-@supports (height: 1svh) {
-  @media (min-width: 861px) and (min-height: 600px) {
-    .story.live { --story-h: min(78svh, 760px); }
-    .story.live > .stage { top: calc((100svh - var(--story-h)) / 2); }
-  }
-}
