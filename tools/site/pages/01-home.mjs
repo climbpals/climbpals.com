@@ -58,7 +58,7 @@ export default function home({ v }) {
   <dl class="wrap">
     <div><dt>climbing gyms to pick from</dt><dd class="wide num">${COUNT.gyms}</dd></div>
     <div><dt>countries</dt><dd class="wide num">${COUNT.countries}</dd></div>
-    <div><dt>follow us on <a class="link" href="${INSTAGRAM}" rel="noopener">Instagram</a></dt><dd class="wide num">17K+</dd></div>
+    <div><dt>follow us on <a class="link" href="${INSTAGRAM}" rel="noopener">Instagram</a></dt><dd class="wide num">20K+</dd></div>
     <div><dt>to log, post and host sessions</dt><dd class="wide num">FREE</dd></div>
   </dl>
 </section>

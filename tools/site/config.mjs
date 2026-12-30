@@ -23,7 +23,7 @@ export const FOOT = [
 ];
 
 // Real numbers only, rounded down. Where each comes from is in docs/design/website-2026-12-29/log.md (app repo).
-export const PROOF = { countries: '100+', followers: '17K+', views: '4M+' };
+export const PROOF = { countries: '100+', followers: '20K+', views: '4M+' };
 
 // Plans, as in the App Store listing for 1.3.
 export const PLANS = {
