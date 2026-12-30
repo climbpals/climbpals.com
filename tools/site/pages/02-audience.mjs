@@ -54,16 +54,17 @@ function creators() {
     ['Can I join with Android?', 'Not yet. ClimbPals is on iPhone for now, and the Android version is on its way.'],
     ['Where can I ask something else?', `Send us a message on <a class="link" href="${INSTAGRAM}" rel="noopener">Instagram</a>, or write to <a class="link" href="${mail('ClimbPals creators')}">${EMAIL}</a>.`],
   ];
-  const step = (n, h, p, shot, alt) => `<li><div class="stage on-paper">${paper(['ridges', 'layers', 'domes'][n - 1], [{ colour: 'plum', top: 0.3 }, { colour: 'plum', outer: 0.62 }, { colour: 'plum', density: 0.72 }][n - 1])}${phone({ shot, alt })}</div><h3><span class="wide">${n}</span>${h}</h3><p>${p}</p></li>`;
+  const step = (n, h, p, shot, alt) => `<li><div class="stage on-paper">${paper(['tiles', 'ridges', 'layers', 'domes'][n - 1], [{ colour: 'plum' }, { colour: 'plum', top: 0.3 }, { colour: 'plum', outer: 0.62 }, { colour: 'plum', density: 0.72 }][n - 1])}${phone({ shot, alt })}</div><h3><span class="wide">${n}</span>${h}</h3><p>${p}</p></li>`;
   return {
     path: '/creators/', title: `Creators: the first ${SPOTS}`, hero: true, description: `Post your climbing day on your Instagram story and mention @climbpals.app. The first ${SPOTS} climbing creators get 3 months of ClimbPals Plus, free.`,
     schema: [crumbs([['ClimbPals', '/'], ['Creators', '/creators/']]), faqSchema(faq.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]))],
     body: hero({ art: 'layers', h: `${SPOTS} creators wanted`, p: `Post your climbing day on your story. ${FULL ? 'All the spots are taken for now.' : `The first ${SPOTS} get 3 months of Plus, free.`}`, cta: `<a class="btn primary" href="#how">See how it works</a><a class="btn quiet" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a>`, shot: 'creator-story', alt: 'An Instagram story of a climber on an overhang, with their day from ClimbPals on it: hardest V4, 7 climbs, 7 sent, 18 tries.' }).replace('data-colour="teal"', 'data-colour="plum"') + `
 <section class="flow wrap" id="how"><h2 class="wide h2">How to join</h2>
   <ol>
-    ${step(1, 'Log your climbs', 'Open your day, tap Share, and pick a design.', 'share-templates', 'The Share page in ClimbPals, with a choice of designs for the day.')}
-    ${step(2, 'Add it to your story', 'Put it over your own photo or video. Mention @climbpals.app.', 'creator-editor', 'Making a story in Instagram: the day’s numbers over a climbing photo, with a mention of @climbpals.app.')}
-    ${step(3, 'Get your Plus', 'DM us your ClimbPals username. We turn on 3 months of Plus.', 'creator-ticket', 'A story with the ticket design from ClimbPals Plus: Wednesday, December 30, climb day, 7 climbs.')}
+    ${step(1, 'Log, then tap Share', 'The Share button is at the top of your log.', 'creator-log', 'A finished log in ClimbPals, with the Share button at the top right made bigger.')}
+    ${step(2, 'Pick a design', 'Tap Story to open Instagram with it, or Copy to paste it yourself.', 'share-templates', 'The Share page in ClimbPals, with a choice of designs for the day.')}
+    ${step(3, 'Add it to your story', 'Put it over your own photo or video, and mention @climbpals.app.', 'creator-editor', 'Making a story in Instagram: the day’s numbers over a climbing photo, with a mention of @climbpals.app.')}
+    ${step(4, 'Get your Plus', 'DM us your ClimbPals username. We turn on 3 months of Plus.', 'creator-ticket', 'A story with the ticket design from ClimbPals Plus: Wednesday, December 30, climb day, 7 climbs.')}
   </ol>
   <div class="cta">${storeButton()}</div>
 </section>
