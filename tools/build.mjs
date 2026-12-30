@@ -45,6 +45,14 @@ for (const p of pages) {
   write(p.path.endsWith('.html') ? p.path.slice(1) : path.join(p.path.slice(1), 'index.html'), page({ ...p, v }));
 }
 
+// City pages that no longer have three gyms, or got another name: send people on to the right page.
+const MOVED = { '/gyms/germany/aschaffenburg/': '/gyms/germany/', '/gyms/united-states/birmingham/': '/gyms/united-states/', '/gyms/vietnam/quan-tay-ho/': '/gyms/vietnam/hanoi/' };
+for (const [from, to] of Object.entries(MOVED)) {
+  if (seen.has(from)) continue; // it has a page of its own again
+  if (!seen.has(to)) throw new Error(`${from} is sent to ${to}, which doesn't exist`);
+  write(path.join(from.slice(1), 'index.html'), `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Climbing gyms</title><link rel="canonical" href="${ORIGIN}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">Climbing gyms</a></body></html>\n`);
+}
+
 // 3. For search engines.
 const listed = pages.filter((p) => !p.noindex && !p.path.endsWith('.html'));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${ORIGIN}${encodeURI(p.path)}</loc>${p.updated ? `<lastmod>${p.updated}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);

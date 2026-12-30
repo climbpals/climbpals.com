@@ -26,14 +26,14 @@ export default function ({ ROOT }) {
   ${worldMap(w, cityLink, 'Map of the world with ten climbing cities')}</div></section>
 <section class="rank wrap"><div class="say"><h2 class="wide h2">${esc(top[0].name)} has the most</h2><p class="lead">${top[0].n} gyms in a 15 km circle. We drew the same circle around every city, so where a city officially ends doesn’t matter.</p></div>
   ${bars(top.map((c) => ({ name: c.name === 'Tokyo' ? 'Tokyo and Yokohama' : c.name, v: c.n, text: c.n, url: cityLink(c) })), top[0].n)}</section>
-<section class="rank wrap"><div class="say"><h2 class="wide h2">${esc(per[0].name)} and ${esc(per[1].name)} lead per person</h2><p class="lead">Climbing gyms for every million people. The two are almost level. The United States has the most gyms of all, ${land('United States')}, but only ${per.find((c) => c.cc === 'US').per.toFixed(1)} per million.</p></div>
+<section class="rank wrap"><div class="say"><h2 class="wide h2">${esc(per[0].name)} and ${esc(per[1].name)} lead per person</h2><p class="lead">Climbing gyms for every million people.${per[0].per / per[1].per < 1.1 ? ' The two are almost level.' : ''} The United States has the most gyms of all, ${land('United States')}, but only ${per.find((c) => c.cc === 'US').per.toFixed(1)} per million.</p></div>
   ${bars(per.slice(0, 12).map((c) => ({ name: c.name, v: c.per, text: c.per.toFixed(1), url: link[c.cc] })), per[0].per)}</section>
 <section class="table wrap narrow"><h2 class="wide h2">Every country</h2>
   <div class="scroll"><table class="grades all"><thead><tr><th scope="col">Country</th><th scope="col">Gyms</th><th scope="col">Per million people</th></tr></thead><tbody>${w.countries.map((c) => `<tr><th scope="row"><a href="${link[c.cc]}">${esc(c.name)}</a></th><td>${c.n}</td><td>${c.people && c.n >= 20 ? (c.n / c.people * 1e6).toFixed(1) : ''}</td></tr>`).join('')}</tbody></table></div>
   <p class="fine">Per person only where we know 20 gyms or more. The World Bank has no number for Taiwan.</p></section>
 ${faqList('Questions', faq)}
 <section class="how wrap narrow" id="how"><h2 class="wide h2">How we counted</h2>
-  <ul><li>The gyms come from the list in the ClimbPals app, made from <a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>, <a class="link" href="https://github.com/aNorrah/OpenClimbingDatasets" rel="noopener">OpenClimbingDatasets</a> and <a class="link" href="https://overturemaps.org" rel="noopener">Overture Maps</a>. It includes public and club walls.</li>
+  <ul><li>The gyms come from the list in the ClimbPals app, made from <a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>, <a class="link" href="https://github.com/aNorrah/OpenClimbingDatasets" rel="noopener">OpenClimbingDatasets</a>, <a class="link" href="https://overturemaps.org" rel="noopener">Overture Maps</a> and our own search, country by country. It includes public and club walls.</li>
   <li>Gyms listed twice count once. Walls without a name of their own are left out here.</li>
   <li>A city is a circle of 15 km, placed where it holds the most gyms.</li>
   <li>The list is better for some places than for others, so a city can have more gyms than we know. It’s most likely missing some in Asia and South America.</li>

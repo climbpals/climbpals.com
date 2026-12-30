@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Makes tools/site/data/gyms.json, the gym list behind /gyms/. Input: a JSON array exported from the app's gyms table, one row each:
-// [name, address, city, country, country_code, lat, lng, bouldering 0/1, website]   (kind = 'gym' and active only, never people's own spots)
+// [name, address, city, country, country_code, lat, lng, bouldering 0/1, website, checked 0/1]   (kind = 'gym' and active only, never people's own spots)
+// checked = source 'manual': a person or our own research looked at it, so it is listed whatever it is called.
 //   node tools/site/make-gyms.mjs <export.json>
 // The app's list also holds crags, school halls and playgrounds. Only places that look like a real gym are listed on the web.
 import fs from 'node:fs';
@@ -13,22 +14,25 @@ const NAMES = { // the name people search for in English
   'Москва': 'Moscow', 'Санкт-Петербург': 'Saint Petersburg', 'Екатеринбург': 'Yekaterinburg', 'Владивосток': 'Vladivostok', 'Новосибирск': 'Novosibirsk', 'Казань': 'Kazan', 'Мінск': 'Minsk', 'Минск': 'Minsk', 'Београд': 'Belgrade', 'Beograd': 'Belgrade', 'Київ': 'Kyiv', 'Львів': 'Lviv', 'София': 'Sofia', 'Երեւան': 'Yerevan', 'Երևան': 'Yerevan', 'ქუთაისი': 'Kutaisi', 'თბილისი': 'Tbilisi', 'Θεσσαλονίκη': 'Thessaloniki', 'Αθήνα': 'Athens', 'ירושלים': 'Jerusalem', 'תל אביב-יפו': 'Tel Aviv',
   '台北市': 'Taipei', '臺北市': 'Taipei', '新北市': 'New Taipei', '桃園市': 'Taoyuan', '台中市': 'Taichung', '臺中市': 'Taichung', '台南市': 'Tainan', '臺南市': 'Tainan', '高雄市': 'Kaohsiung', '新竹市': 'Hsinchu', '서울특별시': 'Seoul', '서울': 'Seoul', '부산광역시': 'Busan', '대구광역시': 'Daegu', '인천광역시': 'Incheon', '대전광역시': 'Daejeon', '광주광역시': 'Gwangju', 'กรุงเทพมหานคร': 'Bangkok', 'Алматы': 'Almaty', '上海': 'Shanghai', '上海市': 'Shanghai', '北京': 'Beijing', '北京市': 'Beijing', '成都市': 'Chengdu', '深圳市': 'Shenzhen', '广州市': 'Guangzhou', '杭州市': 'Hangzhou',
   'Brooklyn': 'New York', 'Long Island City': 'New York', 'Queens': 'New York', 'Bronx': 'New York', 'Manhattan': 'New York', 'Staten Island': 'New York', 'New York City': 'New York',
-  'Kowloon': 'Hong Kong', 'New Territories': 'Hong Kong' };
-const JP = { '札幌': 'Sapporo', '仙台': 'Sendai', '千葉': 'Chiba', 'さいたま': 'Saitama', '横浜': 'Yokohama', '川崎': 'Kawasaki', '名古屋': 'Nagoya', '京都': 'Kyoto', '大阪': 'Osaka', '堺': 'Sakai', '神戸': 'Kobe', '広島': 'Hiroshima', '福岡': 'Fukuoka', '北九州': 'Kitakyushu', '静岡': 'Shizuoka', '浜松': 'Hamamatsu', '新潟': 'Niigata', '岡山': 'Okayama', '熊本': 'Kumamoto', '相模原': 'Sagamihara', '宇都宮': 'Utsunomiya', '松山': 'Matsuyama', '厚木': 'Atsugi', '八王子': 'Hachioji', '金沢': 'Kanazawa', '長野': 'Nagano', '那覇': 'Naha', '岐阜': 'Gifu', '高崎': 'Takasaki', '前橋': 'Maebashi', '水戸': 'Mito', 'つくば': 'Tsukuba' };
+  'Kowloon': 'Hong Kong', 'New Territories': 'Hong Kong',
+  'Красноярск': 'Krasnoyarsk', 'Челябинск': 'Chelyabinsk', 'دبي': 'Dubai', 'أبو ظبي': 'Abu Dhabi', 'วัฒนา': 'Bangkok', 'บางละมุง': 'Pattaya', 'Quận Tây Hồ': 'Hanoi', 'Hà Nội': 'Hanoi', '단원구': 'Ansan', '영통구': 'Suwon' };
+const JP = { '札幌': 'Sapporo', '仙台': 'Sendai', '千葉': 'Chiba', 'さいたま': 'Saitama', '横浜': 'Yokohama', '川崎': 'Kawasaki', '名古屋': 'Nagoya', '京都': 'Kyoto', '大阪': 'Osaka', '堺': 'Sakai', '神戸': 'Kobe', '広島': 'Hiroshima', '福岡': 'Fukuoka', '北九州': 'Kitakyushu', '静岡': 'Shizuoka', '浜松': 'Hamamatsu', '新潟': 'Niigata', '岡山': 'Okayama', '熊本': 'Kumamoto', '相模原': 'Sagamihara', '宇都宮': 'Utsunomiya', '松山': 'Matsuyama', '厚木': 'Atsugi', '八王子': 'Hachioji', '金沢': 'Kanazawa', '長野': 'Nagano', '那覇': 'Naha', '岐阜': 'Gifu', '高崎': 'Takasaki', '前橋': 'Maebashi', '水戸': 'Mito', 'つくば': 'Tsukuba', '伊勢崎': 'Isesaki', '伊那': 'Ina', '倉敷': 'Kurashiki', '函館': 'Hakodate', '加古川': 'Kakogawa', '姫路': 'Himeji', '小田原': 'Odawara', '川口': 'Kawaguchi', '新座': 'Niiza', '春日部': 'Kasukabe', '立川': 'Tachikawa', '船橋': 'Funabashi', '越谷': 'Koshigaya', '高松': 'Takamatsu' };
+const WARDS = /^(千代田|中央|港|新宿|文京|台東|墨田|江東|品川|目黒|大田|世田谷|渋谷|中野|杉並|豊島|北|荒川|板橋|練馬|足立|葛飾|江戸川)区$/; // Tokyo
 const COUNTRY = { 'Kingdom of the Netherlands': 'Netherlands', 'Kingdom of Denmark': 'Denmark', 'Republic of Ireland': 'Ireland', 'Republic of Cyprus': 'Cyprus' };
 // Big cities whose gyms are filed under many suburbs: everything this close (km) counts as the city.
 const METRO = [['PH', 'Manila', 14.6, 121.04, 21], ['AU', 'Sydney', -33.87, 151.15, 26], ['AU', 'Melbourne', -37.82, 145.0, 26], ['JP', 'Tokyo', 35.69, 139.72, 13], ['SG', 'Singapore', 1.35, 103.82, 40], ['CN', 'Hong Kong', 22.36, 114.13, 30], ['KR', 'Seoul', 37.56, 126.99, 15]];
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * 6371; };
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '');
 
-let list = rows.map(([name, address, city, country, cc, lat, lng, b, web]) => ({ name: name.replace(/\s+/g, ' ').trim(), address: address.replace(/\s+/g, ' ').trim(), city: city.trim(), country: COUNTRY[country] || country, cc, lat: +lat, lng: +lng, b: +b, web: web.trim() }))
-  .filter((g) => g.name.length > 1 && !OUTDOOR.test(g.name) && !CHAIN.test(g.name) && (g.web || ((g.b || g.address) && GYMNAME.test(g.name))));
+let list = rows.map(([name, address, city, country, cc, lat, lng, b, web, ok]) => ({ name: name.replace(/\s+/g, ' ').trim(), address: address.replace(/\s+/g, ' ').trim(), city: city.trim(), country: COUNTRY[country] || country, cc, lat: +lat, lng: +lng, b: +b, web: web.trim(), ok: !!ok }))
+  .filter((g) => g.name.length > 1 && (g.ok || !OUTDOOR.test(g.name) && !CHAIN.test(g.name) && (g.web || ((g.b || g.address) && GYMNAME.test(g.name)))));
 // A few rows have no country: take it from another gym in the same city, when only one country has that city.
 const where = {}; for (const g of list) if (g.cc && g.city) (where[g.city] ||= new Set()).add(g.cc + '|' + g.country);
 list = list.filter((g) => { if (g.cc) return true; const s = where[g.city]; if (s?.size !== 1) return false; [g.cc, g.country] = [...s][0].split('|'); return true; });
 for (const g of list) {
   g.local = g.city;
   let c = g.city; const jp = g.cc === 'JP' && c.match(/^(.+?)市/); if (jp && JP[jp[1]]) c = JP[jp[1]];
+  if (g.cc === 'JP' && WARDS.test(c) && (!g.lat || g.lat > 35.4 && g.lat < 35.9 && g.lng > 139.5 && g.lng < 140)) c = 'Tokyo';
   c = NAMES[c] || c; if (c && c === c.toUpperCase() && /^[A-Z .'-]+$/.test(c) && c.length > 3) c = c.toLowerCase().replace(/(^|[ '-])([a-z])/g, (m, a, x) => a + x.toUpperCase());
   if (/^[a-z]/.test(c)) c = c[0].toUpperCase() + c.slice(1);
   if (g.lat || g.lng) for (const [cc, n, la, ln, r] of METRO) if (cc === g.cc && km(g.lat, g.lng, la, ln) < r) c = n;

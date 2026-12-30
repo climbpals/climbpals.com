@@ -14,6 +14,7 @@ const placed = (g) => g.lat || g.lng, mid = (l, k) => l.map((g) => g[k]).sort((a
 
 // A city: a pin on every gym. The list under the map says the same, so readers and the Tab key skip the pins.
 export function cityMap(id, gyms, label, src) {
+  if (!by.has(id)) return ''; // no gym here has a place on the map yet
   const p = by.get(id), on = gyms.filter(placed).map((g) => [g, ...at(p, g.lng, g.lat)]).filter(([, x, y]) => x > 0 && x < W && y > 40 && y < H).sort((a, b) => a[2] - b[2]);
   return box(id, label, on.map(([g, x, y]) => `<a class="pin" href="#${g.id || ''}" title="${attr(g.name)}" tabindex="-1" aria-hidden="true" style="${pos(x, y)}">${PIN}</a>`).join(''), { src });
 }
@@ -41,6 +42,7 @@ function fit({ s, half, tall, max, z }, groups, one) {
   return sides;
 }
 export function countryMap(c, label) {
+  if (!by.has(c.slug)) return '';
   const p = by.get(c.slug), xy = (g) => { const [x, y] = at(p, g.lng, g.lat); return { x, y }; };
   const groups = [...c.cities].map(([name, all]) => { const page = c.pages.find((q) => q.name === name), l = all.filter(placed); const n = page ? page.gyms.length : all.length, spread = page || !l.length ? 0 : Math.max(...l.map((g) => Math.hypot(g.lat - l[0].lat, g.lng - l[0].lng))); if (n < (c.gyms.length > 40 && c.pages.length > 3 ? 3 : 2) || !l.length || spread > 0.6) return null; return { name, n, r: Math.min(20, 11 + 2 * Math.sqrt(n)), href: page ? page.path : '#' + all[0].id, ...xy(page || { lat: mid(l, 'lat'), lng: mid(l, 'lng') }) }; }).filter(Boolean).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'en'));
   const one = c.gyms.length > 40 ? [] : c.gyms.filter((g) => placed(g) && !(c.cities.get(g.city)?.length > 1)).map((g) => ({ g, ...xy(g) }));
