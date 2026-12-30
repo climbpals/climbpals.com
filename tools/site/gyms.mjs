@@ -1,11 +1,14 @@
 // The gym list, grouped into countries and cities, with their web addresses.
 import fs from 'node:fs';
 const rows = JSON.parse(fs.readFileSync(new URL('./data/gyms.json', import.meta.url), 'utf8'));
+// Old gym addresses that now show a casino, a domain for sale or someone else's page: no link, or the gym's new address.
+const dead = JSON.parse(fs.readFileSync(new URL('./data/dead-links.json', import.meta.url), 'utf8'));
+const live = (u) => { try { return dead[new URL(u).hostname.toLowerCase().replace(/^www\./, '')] ?? u; } catch { return u; } };
 export const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/ø/g, 'o').replace(/Ø/g, 'O').replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/đ/g, 'd').replace(/ı/g, 'i').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const km = (a, b) => { const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.hypot(x, y) * 6371; };
 const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
 
-export const gyms = rows.map(([name, address, city, country, cc, lat, lng, b, web]) => ({ name, address, city, country, cc, lat, lng, b: !!b, web }));
+export const gyms = rows.map(([name, address, city, country, cc, lat, lng, b, web]) => ({ name, address, city, country, cc, lat, lng, b: !!b, web: live(web) }));
 const byC = new Map();
 for (const g of gyms) { if (!byC.has(g.cc)) byC.set(g.cc, { cc: g.cc, name: g.country, slug: slug(g.country), gyms: [], cities: new Map() }); const c = byC.get(g.cc); c.gyms.push(g); if (g.city) { if (!c.cities.has(g.city)) c.cities.set(g.city, []); c.cities.get(g.city).push(g); } }
 export const countries = [...byC.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));

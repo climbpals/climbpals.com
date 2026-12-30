@@ -8,7 +8,7 @@ const ROOT = new URL('../../', import.meta.url), by = new Map(places.map((p) => 
 const pos = (x, y) => `left:${r1(x / W * 100)}%;top:${r1(y / H * 100)}%`;
 const picture = (id, src) => { const f = new URL(`assets/maps/${id}.svg`, ROOT); return `<img src="${src || `/assets/maps/${id}.svg?v=${crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`}" width="${W}" height="${H}" alt="" fetchpriority="high" decoding="async">`; };
 const credit = '<a class="map-from" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a>';
-const box = (id, label, on, { cls = '', src } = {}) => `<div class="map-box${cls}" role="group" aria-label="${attr(label)}"><div class="stage">${picture(id, src)}${on}</div>${src ? '' : credit}<div class="map-card" aria-live="polite" hidden></div></div>`;
+const box = (id, label, on, { cls = '', src } = {}) => `<div class="map-box${cls}" role="group" aria-label="${attr(label)}"><div class="map-stage">${picture(id, src)}${on}</div>${src ? '' : credit}<div class="map-card" aria-live="polite" hidden></div></div>`;
 const PIN = '<svg viewBox="0 0 32 44" width="32" height="44" aria-hidden="true"><path d="M16 43C16 43 31 28 31 16A15 15 0 1 0 1 16C1 28 16 43 16 43Z" fill="#fff"/><circle cx="16" cy="16" r="5.5" fill="#153256"/></svg>';
 const placed = (g) => g.lat || g.lng, mid = (l, k) => l.map((g) => g[k]).sort((a, b) => a - b)[l.length >> 1];
 

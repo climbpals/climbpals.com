@@ -53,6 +53,13 @@ console.log(`${pages.length} pages (${wrote} files written, ${same} unchanged)`)
 
 // 4. Links that go nowhere.
 if (process.argv.includes('--check')) {
+  // A bare class set in two style parts means one page's look leaks into another (it hid the home page's phones once).
+  const owner = {};
+  for (const f of fs.readdirSync(path.join(SITE, 'css')).filter((n) => n.endsWith('.css')).sort()) {
+    const text = fs.readFileSync(path.join(SITE, 'css', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, sel] of text.matchAll(/([^{}]+)\{/g)) for (const c of sel.split(',').map((x) => x.trim()).filter((x) => /^\.[\w-]+$/.test(x))) (owner[c] ??= new Set()).add(f);
+  }
+  for (const [c, f] of Object.entries(owner)) if (f.size > 1) { console.log(`Style name ${c} is used in ${[...f].join(' and ')}`); process.exitCode = 1; }
   let bad = 0;
   const exists = (href) => { const clean = decodeURI(href.split('#')[0].split('?')[0]); const f = path.join(ROOT, clean); return fs.existsSync(clean.endsWith('/') ? path.join(f, 'index.html') : f); };
   for (const p of pages) {
