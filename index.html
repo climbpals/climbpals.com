@@ -3,375 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClimbPals: Climbing Socials</title>
-<meta name="description" content="Share your climbs, give props, and join a session when you want company, at the gym or outdoors. Free on iPhone.">
-<meta property="og:title" content="ClimbPals">
-<meta property="og:description" content="Share your climbs, give props, and join a session when you want company.">
-<meta property="og:image" content="https://climbpals.com/assets/preview.jpg?v=1">
+<title>ClimbPals: Climb. Track. Share.</title>
+<meta name="description" content="The app for climbers. Log every climb, see how you climb, and find people to climb with. Free on iPhone.">
+<link rel="canonical" href="https://climbpals.com/">
+<meta name="apple-itunes-app" content="app-id=6845299582">
+<meta property="og:site_name" content="ClimbPals">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClimbPals: Climb. Track. Share.">
+<meta property="og:description" content="The app for climbers. Log every climb, see how you climb, and find people to climb with. Free on iPhone.">
+<meta property="og:url" content="https://climbpals.com/">
+<meta property="og:image" content="https://climbpals.com/assets/og/home.jpg?v=092a0685">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Climbing Socials: share your climbs, give props, and join a session when you want company. The app on two phones, over a climber on red rock.">
-<meta property="og:site_name" content="ClimbPals">
+<meta property="og:image:alt" content="ClimbPals: Climb. Track. Share.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ClimbPals">
-<meta name="twitter:description" content="Share your climbs, give props, and join a session when you want company.">
-<meta name="twitter:image" content="https://climbpals.com/assets/preview.jpg?v=1">
-<meta property="og:url" content="https://climbpals.com/">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
-<meta name="color-scheme" content="dark light">
-<meta name="apple-itunes-app" content="app-id=6845299582">
+<meta name="twitter:image" content="https://climbpals.com/assets/og/home.jpg?v=092a0685">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/styles.css?v=11">
-<script src="/theme.js"></script>
+<link rel="preload" href="/assets/fonts/wide-black.woff2?v=d7727f40" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=fa153e40">
+<script>(function(d){d.className+=' js';try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)d.className+=' still';if(!m&&!sessionStorage.getItem('cp-intro')){d.className+=' intro';sessionStorage.setItem('cp-intro','1')}else d.className+=' no-intro-load';}catch(e){}})(document.documentElement)</script>
+<script src="/assets/js/paper.js?v=cfb255f6" defer></script>
+<script src="/assets/js/site.js?v=8df39625" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ClimbPals","url":"https://climbpals.com/","logo":"https://climbpals.com/assets/icon.png","sameAs":["https://www.instagram.com/climbpals.app/","https://apps.apple.com/app/id6845299582"],"email":"climbpalsapp@gmail.com"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ClimbPals","url":"https://climbpals.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"ClimbPals","operatingSystem":"iOS","applicationCategory":"SportsApplication","url":"https://climbpals.com/","installUrl":"https://apps.apple.com/app/id6845299582","image":"https://climbpals.com/assets/icon.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ClimbPals free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and what’s free stays free. Plus and Host only add extras."}},{"@type":"Question","name":"I’m new to climbing. Is it for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Log from your very first climb, and filter sessions by grade to find ones at your level."}},{"@type":"Question","name":"Can I use it for outdoor climbing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick Outdoors or Hike instead of a gym, and drop a pin."}},{"@type":"Question","name":"Which phones does it work on?","acceptedAnswer":{"@type":"Answer","text":"iPhone, for now. The Android version is on its way."}},{"@type":"Question","name":"What if my gym isn’t in the app?","acceptedAnswer":{"@type":"Answer","text":"Tell us from the gym search with “Can’t find your gym?”. We check it and add it."}},{"@type":"Question","name":"How do you keep it safe?","acceptedAnswer":{"@type":"Answer","text":"ClimbPals is for people 18 and older. You can block or report anyone at any time, and we review reports within 24 hours."}},{"@type":"Question","name":"Does ClimbPals tell me how to train?","acceptedAnswer":{"@type":"Answer","text":"No. Your stats show what you logged, as numbers. How hard and how often you climb is up to you."}}]}</script>
 </head>
-<body>
-<!-- Icons the acted pieces draw: the app's own (Ionicons flame, flame-outline, checkmark-circle). -->
-<svg class="icons" aria-hidden="true" focusable="false">
-  <symbol id="i-flame" viewBox="0 0 512 512"><path d="M201 34Q212 28 242 38Q286 52 326 93Q396 162 412 267Q420 317 413 351Q401 410 353 447Q296 491 225 477Q172 466 136.5 425.5Q101 385 97 332Q94 305 104 276Q113 249 145 199Q158 179 165 168Q203 106 194 58Q191 46 193.5 41Q196 36 201 34ZM251 268Q251 268 251 268Q245 264 241 268Q239 270 236 279Q233 288 225 306Q208 343 208 368Q208 403 225 419Q237 432 256 432Q291 432 301 394Q303 385 303 370Q303 355 301 346Q295 322 280 299Q265 277 251 268Z"/></symbol>
-  <symbol id="i-flame-outline" viewBox="0 0 512 512"><path d="M201 34Q204 32 210 32Q237 32 269.5 49.5Q302 67 330 96Q400 169 413 276Q417 308 415 332Q411 391 369 433Q327 475 267 480Q216 483 172 456Q139 436 119 403Q99 370 97 332Q94 294 113 253Q123 234 149 193.5Q175 153 184.5 131.5Q194 110 195 88Q197 71 193 56Q191 47 194 41Q196 36 201 34ZM239 71Q231 67 229.5 67Q228 67 228 83Q227 106 220 128Q210 157 177 208Q139 268 132 294Q123 326 135 361Q148 398 178 422Q193 433 192 430Q192 430 187 422Q164 375 186 317Q189 309 196 293Q210 262 209 246Q208 234 213 229Q217 224 226 224Q249 224 275.5 246.5Q302 269 319 303Q330 324 333 342Q342 388 324 423Q320 430 320 430.5Q320 431 322 429.5Q324 428 327 426Q330 424 334 422Q372 393 381 347Q386 322 382 286Q378 250 367 217Q350 167 315 127Q280 87 239 71ZM249 266Q249 266 249 266Q244 263 243 262Q241 261 240.5 262Q240 263 239 269Q237 279 225 307Q209 341 208 364Q207 401 225 419Q237 432 256 432Q275 432 287 419.5Q299 407 303 386Q305 368 302 353Q298 329 283 304.5Q268 280 249 266Z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 512 512"><path d="M242 49Q312 44 370 82Q387 94 403 110Q453 159 463 232Q464 239 464 256Q464 273 463 280Q453 353 403 403Q353 453 280 463Q273 464 256 464Q239 464 232 463Q159 453 109 403Q59 353 50 281Q40 206 82 142Q110 101 151.5 76.5Q193 52 242 49ZM359 162Q359 162 359 162Q352 159 345 162Q342 164 274 244Q220 308 218.5 310Q217 312 194.5 287Q172 262 168.5 259Q165 256 160.5 256Q156 256 154 257Q148 259 145 265Q144 267 144 272Q144 277 146 279Q148 284 178 316.5Q208 349 210 350Q214 352 217 352Q223 352 232 342.5Q241 333 296 267Q365 186 366 183Q369 177 367 171Q365 165 359 162Z"/></symbol>
-</svg>
-<header class="top">
+<body class="has-hero">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/icon.png?v=3" alt="" width="32" height="32">ClimbPals</a>
-    <nav class="links" aria-label="On this page"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav>
+    <a class="brand" href="/" aria-label="ClimbPals home"><svg class="mark" viewBox="0 0 934 1000" fill="currentColor" aria-hidden="true"><use href="/assets/img/mark.svg#m"/></svg><span>ClimbPals</span></a>
+    <nav class="links" aria-label="Main"><a href="/#features">Features</a><a href="/gyms/">Gyms</a><a href="/guides/">Guides</a><a href="/plus/">Plus</a></nav>
     <div class="actions">
-      <button class="theme" type="button" aria-label="Switch light or dark mode">
-        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <a class="btn secondary small" href="https://apps.apple.com/app/id6845299582">Get the app</a>
+      <a class="btn primary small" href="https://apps.apple.com/app/id6845299582">Get the app</a>
+      <details class="menu">
+        <summary aria-label="Menu"><i></i><i></i></summary>
+        <nav class="sheet" aria-label="All pages"><div><p>App</p><a href="/#features">Features</a><a href="/#pricing">Plans</a><a href="/plus/">ClimbPals Plus</a><a href="/hosts/">For hosts and clubs</a></div><div><p>Explore</p><a href="/gyms/">Climbing gyms</a><a href="/guides/">Guides</a><a href="/grade-converter/">Grade converter</a><a href="/blog/">Blog</a></div><div><p>Community</p><a href="/creators/">Creators</a><a href="https://www.instagram.com/climbpals.app/">Instagram</a><a href="/support/">Help</a></div><div><p>Legal</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a class="btn primary" href="https://apps.apple.com/app/id6845299582"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg><span>Download on the App Store</span></a></nav>
+      </details>
     </div>
   </div>
 </header>
+<div id="main" tabindex="-1"></div>
+<main>
 
-<!-- Someone shared a session or a profile: open it in the app, or offer the App Store. -->
-<main class="invite" id="invite" hidden>
+<div id="home">
+<section class="hero on-paper">
+  <div class="paper" data-paper="layers" data-colour="year" data-play="load" data-anchor="#hero-phone" data-ay="0.5" data-outer="0.6" data-outer-small="0.42"></div>
+  <div class="wrap">
+    <div class="words">
+      <h1 class="wide display"><span class="sr">Climb. Track. Share.</span><span class="letters" aria-hidden="true"><span class="line"><i style="--n:0">C</i><i style="--n:1">l</i><i style="--n:2">i</i><i style="--n:3">m</i><i style="--n:4">b</i><i style="--n:5;margin-left:-0.005em">.</i></span><span class="line"><i style="--n:6">T</i><i style="--n:7;margin-left:-0.013em">r</i><i style="--n:8">a</i><i style="--n:9">c</i><i style="--n:10">k</i><i style="--n:11">.</i></span><span class="line"><i style="--n:12">S</i><i style="--n:13;margin-left:0.003em">h</i><i style="--n:14;margin-left:0.01em">a</i><i style="--n:15">r</i><i style="--n:16">e</i><i style="--n:17;margin-left:-0.005em">.</i></span></span></h1>
+      <p class="lead">The app for climbers. Log every climb, see how you climb, and find people to climb with.</p>
+      <div class="cta"><a class="btn primary " href="https://apps.apple.com/app/id6845299582"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg><span>Download on the App Store</span></a><button class="btn quiet" type="button" data-film="#hero-phone" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Watch the film</span></button></div>
+      <div class="get"><img src="/assets/img/qr.svg" width="88" height="88" alt="QR code to ClimbPals on the App Store"><p class="fine">Free on iPhone. Coming to Android.<span> Scan to get it on your phone.</span></p></div>
+    </div>
+    <div class="hero-phone" id="hero-phone"><div class="phone "><div class="glass"><img class="screen" src="/assets/app/track.webp" srcset="/assets/app/track-480.webp 480w, /assets/app/track.webp 804w" sizes="(min-width: 900px) 330px, 62vw" width="804" height="1748" alt="Your climbing in ClimbPals: 2 climb days, 17 climbs and 16 sends this week, a 20-week streak and a calendar of every climb day." fetchpriority="high"><i class="island"></i></div></div></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="ClimbPals in numbers">
+  <dl class="wrap">
+    <div><dt>climbing gyms to pick from</dt><dd class="wide num">5,100+</dd></div>
+    <div><dt>countries</dt><dd class="wide num">100+</dd></div>
+    <div><dt>follow us on <a class="link" href="https://www.instagram.com/climbpals.app/" rel="noopener">Instagram</a></dt><dd class="wide num">17K+</dd></div>
+    <div><dt>to log, post and host sessions</dt><dd class="wide num">$0</dd></div>
+  </dl>
+</section>
+
+<section class="try" aria-labelledby="try-title" data-card>
+  <div class="wrap">
+    <div class="words"><h2 class="wide h1" id="try-title">What did you climb today?</h2><p class="lead">Tap a hold for each climb. Every climb adds a sheet of paper to your card, like in the app.</p>
+      <div class="wall" role="group" aria-label="Grades"><button type="button" data-g="0" aria-label="Add a V0"><img src="/assets/holds/jug-green.webp" width="200" height="200" alt="" loading="lazy"><span>V0</span></button><button type="button" data-g="1" aria-label="Add a V1"><img src="/assets/holds/jug-blue.webp" width="200" height="200" alt="" loading="lazy"><span>V1</span></button><button type="button" data-g="2" aria-label="Add a V2"><img src="/assets/holds/pebble-green.webp" width="200" height="200" alt="" loading="lazy"><span>V2</span></button><button type="button" data-g="3" aria-label="Add a V3"><img src="/assets/holds/block-pink.webp" width="200" height="200" alt="" loading="lazy"><span>V3</span></button><button type="button" data-g="4" aria-label="Add a V4"><img src="/assets/holds/pinch-blue.webp" width="200" height="200" alt="" loading="lazy"><span>V4</span></button><button type="button" data-g="5" aria-label="Add a V5"><img src="/assets/holds/sloper-yellow.webp" width="200" height="200" alt="" loading="lazy"><span>V5</span></button><button type="button" data-g="6" aria-label="Add a V6"><img src="/assets/holds/pinch-yellow.webp" width="200" height="200" alt="" loading="lazy"><span>V6</span></button><button type="button" data-g="7" aria-label="Add a V7"><img src="/assets/holds/crimp-pink.webp" width="200" height="200" alt="" loading="lazy"><span>V7</span></button><button type="button" data-g="8" aria-label="Add a V8"><img src="/assets/holds/sloper-pink.webp" width="200" height="200" alt="" loading="lazy"><span>V8</span></button><button type="button" data-g="9" aria-label="Add a V9"><img src="/assets/holds/crimp-blue.webp" width="200" height="200" alt="" loading="lazy"><span>V9</span></button></div>
+    </div>
+    <div class="made"><canvas width="1080" height="1350" role="img" aria-label="Your climbing day as a paper card"></canvas>
+      <div class="cta"><button class="btn primary" type="button" data-save>Save the picture</button><button class="btn quiet" type="button" data-clear>Start over</button></div></div>
+  </div>
+</section>
+
+<section class="story" id="features" aria-label="What you can do">
+  <article class="chapter" id="log">
+    <div class="stage on-paper"><div class="paper" data-paper="stairs" data-colour="plum"></div><div class="phone " data-clip="log"><div class="glass"><img class="screen still" src="/assets/film/log.webp" width="720" height="1566" alt="A finished log: six climbs from V3 to V7 at Northside Walls, all sent." loading="lazy" decoding="async"><video class="screen clip" muted playsinline preload="none" data-src="/assets/film/log.mp4" aria-hidden="true" tabindex="-1"></video><i class="island"></i></div></div><button class="replay" type="button" hidden aria-label="Play: A finished log: six climbs from V3 to V7 at Northside Walls, all sent."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div class="words"><h2 class="wide h1">Log every climb</h2><p class="lead">Tap a grade for each climb you did. Add your tries, the type of climb, or a video that stays on your phone.</p><a class="more" href="/guides/how-to-log-a-climbing-session/">How to log a session</a></div>
+  </article>
+  <article class="chapter" id="props">
+    <div class="stage on-paper"><div class="paper" data-paper="layers" data-colour="bone" data-outer="0.62" data-hi="0.5"></div><div class="phone " data-clip="props"><div class="glass"><img class="screen still" src="/assets/film/props.webp" width="720" height="1566" alt="The Home feed: Riley’s V7 climb day with 24 props." loading="lazy" decoding="async"><video class="screen clip" muted playsinline preload="none" data-src="/assets/film/props.mp4" aria-hidden="true" tabindex="-1"></video><i class="island"></i></div></div><button class="replay" type="button" hidden aria-label="Play: The Home feed: Riley’s V7 climb day with 24 props."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div class="words"><h2 class="wide h1">Cheer each other on</h2><p class="lead">Post your climb day to the feed. Give props, and leave a comment.</p></div>
+  </article>
+  <article class="chapter" id="progress">
+    <div class="stage on-paper"><div class="paper" data-paper="tiles" data-colour="green"></div><div class="phone " data-clip="progress"><div class="glass"><img class="screen still" src="/assets/film/progress.webp" width="720" height="1566" alt="Skills: a graph of the types of climb you send, from slab to overhang." loading="lazy" decoding="async"><video class="screen clip" muted playsinline preload="none" data-src="/assets/film/progress.mp4" aria-hidden="true" tabindex="-1"></video><i class="island"></i></div></div><button class="replay" type="button" hidden aria-label="Play: Skills: a graph of the types of climb you send, from slab to overhang."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div class="words"><h2 class="wide h1">See your progress</h2><p class="lead">Climb days, sends and your streak, counted from your own logs. Plus adds every grade and your skills.</p><a class="more" href="/plus/">What Plus adds</a></div>
+  </article>
+  <article class="chapter" id="people">
+    <div class="stage on-paper"><div class="paper" data-paper="domes" data-colour="purple" data-density="0.72"></div><div class="phone " data-clip="people"><div class="glass"><img class="screen still" src="/assets/film/people.webp" width="720" height="1566" alt="A session called Wednesday night boulders: five people going, and a group chat." loading="lazy" decoding="async"><video class="screen clip" muted playsinline preload="none" data-src="/assets/film/people.mp4" aria-hidden="true" tabindex="-1"></video><i class="island"></i></div></div><button class="replay" type="button" hidden aria-label="Play: A session called Wednesday night boulders: five people going, and a group chat."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div class="words"><h2 class="wide h1">Find people to climb with</h2><p class="lead">Sessions by grade and by day, from VB to V17. Join one, or host your own, and plan it in the group chat.</p><a class="more" href="/guides/how-to-host-a-climbing-meetup/">How to host a meetup</a></div>
+  </article>
+  <article class="chapter" id="year">
+    <div class="stage on-paper"><div class="paper" data-paper="ridges" data-colour="amber" data-top="0.3"></div><div class="phone " data-clip="year"><div class="glass"><img class="screen still" src="/assets/film/year.webp" width="720" height="1566" alt="The last page of a year recap: 60 climb days, hardest send V7, 420 climbs sent, 35 pals." loading="lazy" decoding="async"><video class="screen clip" muted playsinline preload="none" data-src="/assets/film/year.mp4" aria-hidden="true" tabindex="-1"></video><i class="island"></i></div></div><button class="replay" type="button" hidden aria-label="Play: The last page of a year recap: 60 climb days, hardest send V7, 420 climbs sent, 35 pals."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+    <div class="words"><h2 class="wide h1">Look back on your year</h2><p class="lead">A recap made from your own climbs, for every month and the whole year. Share it as a picture or a video. The full recap comes with Plus.</p><a class="more" href="/guides/share-your-climbing-recap/">How to share your recap</a></div>
+  </article>
+</section>
+
+<section class="shelf" aria-labelledby="more-title">
+  <div class="wrap"><h2 class="wide h2" id="more-title">More in the app</h2></div>
+  <ul class="row">
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/grades.webp" srcset="/assets/app/grades-480.webp 480w, /assets/app/grades.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="Grades: hardest send V7, a 75% send rate and a grade pyramid." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">Know your grades <span class="tag">Plus</span></h3><p>Send and flash rate for each grade.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/skills.webp" srcset="/assets/app/skills-480.webp 480w, /assets/app/skills.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="Skills: a graph of eight types of climb, sent and tried." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">See your skills <span class="tag">Plus</span></h3><p>Every type of climb on one graph.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/activities.webp" srcset="/assets/app/activities-480.webp 480w, /assets/app/activities.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="Activities: a month calendar with the days climbed filled in." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">Every day in one calendar</h3><p>Open a day to see or change it.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/widgets.webp" srcset="/assets/app/widgets-480.webp 480w, /assets/app/widgets.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="ClimbPals widgets on an iPhone Home Screen." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">On your Home Screen</h3><p>Your week, month and hardest climb.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/challenges.webp" srcset="/assets/app/challenges-480.webp 480w, /assets/app/challenges.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="Challenges for December." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">Monthly challenges</h3><p>Three to join, a badge for each.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/share-templates.webp" srcset="/assets/app/share-templates-480.webp 480w, /assets/app/share-templates.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="Share designs for a climb day." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">Stickers for your story</h3><p>Your day over your own photo.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/game.webp" srcset="/assets/app/game-480.webp 480w, /assets/app/game.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="The game Remember the route: a board with lit holds." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">Remember the route</h3><p>A game for the rest between climbs.</p></li>
+    <li><div class="phone flat"><div class="glass"><img class="screen" src="/assets/app/topout.webp" srcset="/assets/app/topout-480.webp 480w, /assets/app/topout.webp 804w" sizes="(min-width: 1100px) 240px, 230px" width="804" height="1748" alt="TOP OUT, episode 8." loading="lazy" decoding="async"><i class="island"></i></div></div><h3 class="h3">TOP OUT</h3><p>Our climbing anime, in the app.</p></li>
+  </ul>
+</section>
+
+<section class="places on-paper">
+  <div class="paper" data-paper="stacks" data-colour="blue" data-lo="0" data-hi="0.86"></div>
+  <div class="wrap"><div class="card">
+    <h2 class="wide h2">Find your gym</h2>
+    <p class="lead">5,100+ climbing gyms in 101 countries. Pick yours, or drop a pin outdoors.</p>
+    <ul class="chips"><li><a href="/gyms/canada/toronto/">Toronto</a></li><li><a href="/gyms/canada/vancouver/">Vancouver</a></li><li><a href="/gyms/united-states/new-york/">New York</a></li><li><a href="/gyms/philippines/manila/">Manila</a></li><li><a href="/gyms/united-kingdom/london/">London</a></li><li><a href="/gyms/singapore/singapore/">Singapore</a></li><li><a href="/gyms/south-korea/seoul/">Seoul</a></li><li><a href="/gyms/japan/tokyo/">Tokyo</a></li><li><a href="/gyms/australia/sydney/">Sydney</a></li><li><a href="/gyms/australia/melbourne/">Melbourne</a></li><li><a href="/gyms/canada/montreal/">Montreal</a></li><li><a href="/gyms/united-states/salt-lake-city/">Salt Lake City</a></li></ul>
+    <a class="btn secondary" href="/gyms/">Find your city</a>
+  </div></div>
+</section>
+
+<section class="pricing wrap" id="pricing">
+  <h2 class="wide h1">Free stays free</h2>
+  <p class="lead">Plus and Host only add extras.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="price wide">$0</p><p class="per">For every climber</p>
+      <ul class="ticks"><li>Log every climb and keep your calendar</li><li>Your week, your streak and your climbs per week</li><li>Find, join and host sessions</li><li>Group chats, the feed and comments</li><li>Monthly challenges</li><li>Widgets for your week, your month and your hardest climb</li><li>Ten mascots to earn</li></ul></div>
+    <div class="plan"><h3>Plus</h3><p class="price wide">$2.99</p><p class="per">a month, or $19.99 a year</p><p class="note">First month free for new members</p>
+      <ul class="ticks"><li>Every grade, with send and flash rates</li><li>Your full skills graph</li><li>Every month compared</li><li>The full month and year recap</li><li>More share designs and three more widgets</li><li>Every mascot, and mascot app icons</li></ul>
+      <a class="more" href="/plus/">More about Plus</a></div>
+    <div class="plan"><h3>Host</h3><p class="price wide">$9.99</p><p class="per">a month, or $99.99 a year</p><p class="note">In Canada only, for now</p>
+      <ul class="ticks"><li>Start a club</li><li>Sell tickets and cash out through Stripe</li><li>Check guests in at the door</li><li>Events of up to 100 people</li><li>Everything in Plus</li></ul>
+      <a class="more" href="/hosts/">More about hosting</a></div>
+  </div>
+  <p class="fine">Prices in US or Canadian dollars. The App Store shows the price in your country. You subscribe in the app, and can cancel any time in your Apple settings.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2 class="wide h1">Questions</h2>
+  <div class="list"><details><summary>Is ClimbPals free?</summary><p>Yes, and what’s free stays free. Plus and Host only add extras.</p></details><details><summary>I’m new to climbing. Is it for me?</summary><p>Yes. Log from your very first climb, and filter sessions by grade to find ones at your level.</p></details><details><summary>Can I use it for outdoor climbing?</summary><p>Yes. Pick Outdoors or Hike instead of a gym, and drop a pin.</p></details><details><summary>Which phones does it work on?</summary><p>iPhone, for now. The Android version is on its way.</p></details><details><summary>What if my gym isn’t in the app?</summary><p>Tell us from the gym search with “Can’t find your gym?”. We check it and add it.</p></details><details><summary>How do you keep it safe?</summary><p>ClimbPals is for people 18 and older. You can block or report anyone at any time, and we review reports within 24 hours.</p></details><details><summary>Does ClimbPals tell me how to train?</summary><p>No. Your stats show what you logged, as numbers. How hard and how often you climb is up to you.</p></details>
+  <p class="fine">Something else? <a class="link" href="mailto:climbpalsapp@gmail.com">climbpalsapp@gmail.com</a></p></div>
+</section>
+
+<section class="end on-paper">
+  <div class="paper" data-paper="rings" data-colour="year" data-play="view" data-shape="M524,2C472,5 420,17 370,37C364,40 359,41 358,41C358,41 355,38 352,34C347,24 339,17 328,12C311,3 294,4 275,13C246,27 231,48 233,74L233,82L213,93C135,132 76,184 40,243C25,268 8,305 3,325C0,339 0,378 4,397C11,431 23,464 40,491C46,503 77,552 87,566C98,584 105,598 104,600C104,601 95,620 84,642C74,663 64,685 62,691C55,710 55,727 63,743C69,753 71,753 90,737C99,730 116,716 129,705C151,687 191,654 210,638C215,634 220,629 220,629C220,628 216,617 211,605C174,510 161,472 151,424C147,404 147,399 147,382C146,358 149,349 157,337C173,315 196,312 267,323C279,325 300,329 301,330C302,331 294,342 290,346C289,346 284,353 277,360C270,367 261,378 255,384C244,396 241,401 239,407C238,411 237,416 232,445C228,467 227,484 228,488C232,495 237,492 273,464C291,450 350,406 361,398C367,394 377,387 383,383C389,379 402,370 412,364C421,358 436,348 445,342C463,331 471,323 476,313C480,304 481,292 478,284C476,276 467,264 458,257C447,250 425,239 408,233C396,229 361,220 338,215C322,212 322,212 334,201C374,163 436,130 496,115C524,107 538,106 571,106C601,106 613,107 636,113C671,121 714,141 711,148C705,160 702,173 702,183C702,192 703,194 706,202C711,212 717,218 726,222C736,226 742,227 753,224L763,222L766,226C782,249 810,254 830,239C840,233 845,224 848,209C849,203 850,202 853,201C870,197 879,192 886,183C900,164 895,135 875,121C869,116 869,116 870,113C872,107 871,92 867,86C863,77 856,71 847,66C839,63 837,62 826,63C815,63 806,65 789,72C785,74 784,73 768,63C726,35 675,16 617,7C586,2 551,0 524,2ZM577,40C609,42 628,45 661,54C697,64 729,79 756,97C773,109 778,111 784,111C785,111 791,109 797,106C815,97 826,94 833,98C839,101 839,106 831,116C827,122 825,129 828,134C831,138 838,142 842,142C850,142 861,151 861,158C861,161 854,167 849,169C845,170 843,170 839,168C831,165 827,166 821,169C817,171 815,173 814,177C812,182 812,183 814,189C818,198 818,201 816,206C810,220 793,215 788,198C785,186 780,181 770,181C765,181 763,182 758,187C749,195 739,195 736,186C734,180 736,173 743,158C754,137 751,131 720,110C709,103 685,91 670,86C593,59 509,63 422,101C395,112 359,133 335,151C304,174 279,199 276,210C272,222 277,234 288,241C294,245 308,249 331,254C394,268 423,278 433,289C437,295 437,296 434,301C430,306 430,305 405,323C361,353 330,375 298,400C281,413 280,414 280,412C280,411 303,384 333,352C360,322 362,320 357,311C353,304 347,301 323,295C257,278 199,271 173,278C143,287 120,309 110,340C105,359 105,388 110,419C117,459 141,528 172,598C176,606 179,614 179,616C179,617 172,624 158,635C147,645 130,659 120,667C111,676 103,682 103,682C103,682 105,677 108,671C131,627 142,603 143,598C144,592 142,589 113,541C82,489 69,465 61,447C48,417 43,393 42,364C41,348 41,344 44,334C53,294 82,246 118,208C156,169 208,134 260,112C278,104 283,96 277,83C273,74 273,69 275,62C280,48 298,39 311,44C320,47 324,54 325,67C326,75 327,77 329,80C331,82 335,84 338,85C344,86 348,85 372,76C449,47 511,36 577,40ZM659,251C651,254 645,257 638,264C631,270 630,270 627,270C613,264 593,270 584,282C579,289 575,299 575,307C575,312 575,313 570,316C558,324 553,334 552,346C552,356 555,362 563,369L570,374L570,385C570,393 570,397 572,400C581,417 603,421 626,410C630,408 638,403 646,398C653,392 659,388 660,388C663,388 683,397 696,405C729,423 762,453 776,477C783,489 783,488 773,489C748,491 726,507 715,530C700,561 709,594 737,612C742,615 742,615 741,617C738,621 728,626 724,626C720,626 699,623 665,616C605,605 567,603 533,609C495,616 480,626 476,647C473,658 479,678 494,713C509,749 548,816 566,837C585,860 617,856 628,830C635,813 637,796 633,770C630,751 630,751 632,751C633,751 642,753 653,756C663,758 679,762 687,764C696,766 707,769 712,770C717,771 721,773 721,774C721,775 710,794 702,805C693,817 674,835 662,843C639,858 620,865 580,871C531,878 462,876 409,866C397,863 367,856 360,853C338,845 309,832 310,830C310,829 312,824 314,819C318,811 318,808 318,798C318,790 318,786 316,781C310,769 294,756 284,756C279,756 276,754 274,747C270,736 261,725 249,720C243,717 241,716 229,716C218,716 216,717 209,720C195,726 186,738 181,754C179,759 178,762 178,762C178,763 175,763 171,764C154,767 139,778 133,792C126,808 130,828 143,843C147,847 147,847 145,852C144,854 142,858 142,859C140,864 140,881 143,887C148,900 157,908 170,913C181,917 199,917 213,912C219,911 225,909 227,908C229,908 234,911 246,919C296,954 370,980 459,993C510,1000 557,1000 606,991C701,975 777,928 840,847C889,784 917,719 930,639C934,620 934,560 932,538C926,490 917,460 896,428C873,391 838,358 794,333C779,324 744,307 728,301C714,295 713,294 713,290C713,278 701,261 688,255C681,251 666,249 659,251ZM672,286C676,288 679,294 679,304C679,309 679,314 681,316C683,321 690,327 694,327C697,327 730,341 750,352C813,385 857,429 876,479C893,522 898,583 889,637C882,679 869,718 849,757C836,782 827,797 812,817C754,894 684,938 596,951C545,959 501,958 445,949C368,937 296,910 253,877C240,868 239,867 232,867C227,867 223,869 213,873C195,881 184,882 179,875C176,872 176,871 178,866C179,863 182,858 184,855C192,847 193,842 189,834C188,832 184,828 180,825C173,821 167,813 167,808C167,805 173,800 178,799C180,798 183,799 186,800C192,803 205,803 210,800C216,797 219,787 216,777C214,771 216,760 220,756C230,745 244,755 242,771C241,779 243,784 249,788C253,790 255,791 265,790C277,789 277,789 280,792C282,794 283,797 283,799C283,804 277,817 273,821C269,825 266,833 266,838C266,849 285,864 321,879C356,895 392,905 445,912C487,917 557,916 598,909C645,901 681,884 710,855C730,836 744,815 759,785C767,768 768,765 768,759C768,751 766,747 760,742C758,741 747,737 734,735C721,732 700,727 686,723C660,717 651,715 629,711C604,705 599,706 593,713C589,716 586,725 587,728C590,736 596,795 595,802C594,806 594,806 592,804C586,800 558,751 544,723C534,703 522,672 521,665C520,661 521,659 523,656C531,647 575,644 619,650C628,651 653,655 675,660C721,668 731,669 742,665C752,662 768,648 781,633C799,611 803,603 797,594C793,587 789,585 777,584C764,583 760,581 754,572C749,564 748,558 751,549C758,526 783,520 801,536C818,552 835,543 832,521C828,483 810,450 775,416C751,392 721,373 684,357C660,347 652,348 631,365C621,373 607,381 605,380C605,379 605,377 606,375C610,368 611,363 610,358C608,352 605,350 596,347C591,346 587,345 587,344C587,342 592,340 599,339C604,338 606,337 610,333C616,327 616,322 612,312C610,306 610,305 611,303C613,301 614,301 624,305C639,312 648,310 655,296C658,291 660,288 663,287C668,284 667,284 672,286Z" data-box="934 1000" data-size="0.25" data-cy="0.32" data-step="62"></div>
+  <div class="wrap"><h2 class="wide h1">See you on the wall</h2><a class="btn primary " href="https://apps.apple.com/app/id6845299582"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg><span>Download on the App Store</span></a><p class="fine">Free on iPhone. Coming to Android.</p></div>
+</section>
+</div>
+
+<section class="invite" id="invite" hidden>
   <div class="card">
     <img id="invite-mascot" src="/assets/mascots/koala.png" alt="" width="112" height="112">
-    <h1 id="invite-title">Climb with me on ClimbPals</h1>
+    <h1 class="wide h2" id="invite-title">Climb with me on ClimbPals</h1>
     <p id="invite-sub">Share your climbs and join sessions with other climbers.</p>
-    <div class="actions">
+    <div class="cta">
       <a class="btn primary" id="open" href="climbpals://">Open in ClimbPals</a>
       <a class="btn secondary" href="https://apps.apple.com/app/id6845299582">Get ClimbPals</a>
     </div>
-    <small>Already have the app? Tap “Open in ClimbPals”.</small>
+    <p class="fine">Already have the app? Tap “Open in ClimbPals”.</p>
   </div>
-</main>
-
-<main id="home">
-  <section class="hero wrap">
-    <h1>Climbing Socials.</h1>
-    <p>Share your climbs, give props, and join a session when you want company.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://apps.apple.com/app/id6845299582">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg>
-        Download on the App Store
-      </a>
-    </div>
-    <p class="fine">Free on iPhone.</p>
-  </section>
-
-  <!-- Three real screens from the app, in its dark look. -->
-  <section class="shots wrap" aria-label="Inside the app">
-    <figure>
-      <img src="/assets/shots/sessions.jpg?v=1" alt="Sessions: two board nights today at Basecamp Climbing, filtered by grade, with who's going and a Join button" width="600" height="1304" loading="lazy" decoding="async">
-      <figcaption>Find your next session</figcaption>
-    </figure>
-    <figure class="mid">
-      <img src="/assets/shots/grades.jpg?v=1" alt="Grades: hardest send V7, hardest flash V6, a 74% send rate, and a grade pyramid from V1 to V7" width="600" height="1304" loading="lazy" decoding="async">
-      <figcaption>See how you climb</figcaption>
-    </figure>
-    <figure>
-      <img src="/assets/shots/home.jpg?v=1" alt="Home: Riley's climb day at Basecamp Climbing, top send V7, 9 climbs and 3 flashes, posted to the feed" width="600" height="1304" loading="lazy" decoding="async">
-      <figcaption>Share your climb days</figcaption>
-    </figure>
-  </section>
-
-  <section class="steps wrap" aria-label="How it works">
-    <div class="step"><div class="over">Host</div><h3>Plan a session</h3><p>Pick a place, a time and the grades.</p></div>
-    <div class="step"><div class="over">Join</div><h3>Climb together</h3><p>See who’s going. Meet at the wall.</p></div>
-    <div class="step"><div class="over">Level up</div><h3>Earn your mascot</h3><p>Every climb earns XP. Ten mascots to unlock.</p></div>
-  </section>
-
-  <section class="features wrap" id="features">
-    <div class="head">
-      <div class="over">Features</div>
-      <h2>Made for climbing with people.</h2>
-    </div>
-
-    <!-- Each story has the app's own piece beside it, acting out its moment the way the welcome tour does: you host,
-         you join, you give props. The HTML is how each moment ends, so that is what shows without motion.
-         They show their finished moment; the page has no scroll motion. -->
-    <div class="story">
-    <article class="feature">
-      <div class="act host" data-act="host" role="img" aria-label="Hosting a session: you tap Host, three climbers join, and hosting earns 225 XP.">
-        <div class="bar"><span>New session</span><span class="press" data-host>Host</span></div>
-        <div class="slot">
-          <div class="ticket" style="--tint:#6ED8BE">
-            <div class="art"><span class="glow"></span><img src="/assets/mascots/gecko.png" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-            <div class="who">
-              <span class="face s36" style="--tint:#B7E84A"><span>Y</span></span>
-              <span class="name"><b>You</b><small>Hosting</small></span>
-            </div>
-            <div class="what"><small>SUN · 10:00 AM</small><strong>Sunday sends</strong><span>Northside Boulders</span></div>
-            <div class="going">
-              <div class="people">
-                <div class="faces">
-                  <span class="face" style="--tint:#B7E84A"><span>Y</span></span>
-                  <span class="face" style="--tint:#F08FA8" data-joiner><span>J</span></span>
-                  <span class="face" style="--tint:#6ED8BE" data-joiner><span>S</span></span>
-                </div>
-                <span class="pill"><b data-more>+1 · </b><b data-count>4/6</b> going · V1–V5</span>
-              </div>
-            </div>
-          </div>
-          <span class="xpbox"><span class="xp" data-xp>+225 XP</span></span>
-        </div>
-        <div class="note" data-note><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-check"/></svg><span data-said>3 climbers joined</span></div>
-        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
-      </div>
-      <div class="copy">
-        <div class="over">Sessions</div>
-        <h3>Gym, crag or trail.</h3>
-        <p>Host a session. Climbers nearby join.</p>
-      </div>
-    </article>
-
-    <article class="feature flip">
-      <div class="act join" data-act="join" role="img" aria-label="Joining a session: you tap Join, the card says Joined, and you’re one of three going.">
-        <div class="ticket" style="--tint:#B7AEE0">
-          <div class="art"><span class="glow"></span><img src="/assets/mascots/koala.png" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
-          <div class="who">
-            <span class="face s36" style="--tint:#B7AEE0"><span>A</span></span>
-            <span class="name"><b>Aisha</b><small>Hosting</small></span>
-            <span class="badge" data-badge><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-check"/></svg>Joined</span>
-          </div>
-          <div class="what"><small>THU · 7:00 PM</small><strong>Crimp night</strong><span>Eastside Bouldering</span></div>
-          <div class="going">
-            <div class="people">
-              <div class="faces">
-                <span class="face" style="--tint:#B7AEE0"><span>A</span></span>
-                <span class="face" style="--tint:#F08FA8"><span>J</span></span>
-                <span class="face" style="--tint:#B7E84A" data-me><span>Y</span></span>
-              </div>
-              <span class="pill"><b data-count>3/8</b> going · V2–V6</span>
-            </div>
-            <span class="press join-btn" data-join>Join</span>
-          </div>
-        </div>
-        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
-      </div>
-      <div class="copy">
-        <div class="over">Your group</div>
-        <h3>Know who’s going.</h3>
-        <p>Every session gets its own page and group chat.</p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <div class="act props" data-act="props" role="img" aria-label="A climb post: Maya’s photo with her caption, and 13 props under it.">
-        <div class="post-head"><span class="face s32" style="--tint:#8EC5F0"><span>M</span></span><span class="name"><b>Maya</b><span>Today</span></span></div>
-        <p class="caption">Finally sent the blue one.</p>
-        <div class="photo clean" data-photo>
-          <img src="/assets/demo/climb.jpg" alt="" width="720" height="900" loading="lazy" decoding="async">
-        </div>
-        <div class="props-row">
-          <span class="flame on" data-flame><svg class="off" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-flame-outline"/></svg><svg class="lit" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-flame"/></svg></span>
-          <b data-count>13</b>
-        </div>
-      </div>
-      <div class="copy">
-        <div class="over">Social</div>
-        <h3>Every climb, kept.</h3>
-        <p>Post your sends. Friends give props.</p>
-      </div>
-    </article>
-
-    <article class="feature flip">
-      <div class="act day" data-act="day" role="img" aria-label="A logged climbing day as a picture: Tuesday, December 22 at Basecamp Climbing, top send V7, 9 climbs, 3 flashes, 1 hour 30 minutes, and sends by grade.">
-        <div class="card" style="--tint:#8EC5F0">
-          <div class="mark"><img src="/assets/icon.png?v=3" alt="" width="28" height="28">ClimbPals</div>
-          <small class="when">CLIMB DAY · TUE, DEC 22</small>
-          <strong class="place">Basecamp Climbing</strong>
-          <div class="top"><b>V7</b><small>Top send</small></div>
-          <div class="nums">
-            <div><b>9</b><small>Climbs</small></div>
-            <div><b>3</b><small>Flashes</small></div>
-            <div><b>1h 30m</b><small>Climbing</small></div>
-          </div>
-          <div class="pyramid">
-            <div class="row"><b>V7</b><span class="bar" style="--w:0.333"><i style="--f:0.000"></i></span><small>1</small></div>
-            <div class="row"><b>V6</b><span class="bar" style="--w:0.333"><i style="--f:0.000"></i></span><small>1</small></div>
-            <div class="row"><b>V5</b><span class="bar" style="--w:1.000"><i style="--f:0.333"></i></span><small>3</small></div>
-            <div class="row"><b>V4</b><span class="bar" style="--w:1.000"><i style="--f:0.667"></i></span><small>3</small></div>
-          </div>
-          <small class="key">Sends by grade · white: flashed</small>
-          <img class="pal" src="/assets/mascots/bighorn-sheep.png" alt="" width="240" height="240" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <div class="copy">
-        <div class="over">Climb log</div>
-        <h3>Log the day. Post the picture.</h3>
-        <p>Grades, sends and flashes in seconds. Your day becomes a picture to post or share.</p>
-      </div>
-    </article>
-
-    <article class="feature">
-      <div class="act door">
-        <img class="back" src="/assets/shots/ticket.jpg?v=1" alt="Your ticket: Tuesday Crimp Clinic at 7 PM, your name and photo, a QR code, the code 633-F12 and a live clock" width="600" height="1304" loading="lazy" decoding="async">
-        <img class="front" src="/assets/shots/check-in.jpg?v=1" alt="The host's check-in list: 3 of 9 in, each climber with their ticket code and a Check in button" width="600" height="1304" loading="lazy" decoding="async">
-      </div>
-      <div class="copy">
-        <div class="over">Door tickets</div>
-        <h3>Show your QR. Get checked in.</h3>
-        <p>Your ticket has a QR code and a live clock. The host scans it or finds your name, and taps you in.</p>
-      </div>
-    </article>
-    </div>
-  </section>
-
-  <section class="more wrap" aria-label="More in the app">
-    <div class="over span">Also in ClimbPals</div>
-    <div class="item"><h3>Clubs</h3><p>Join local clubs and their events.</p></div>
-    <div class="item"><h3>Your grades</h3><p>V or Font. Find people at your level.</p></div>
-    <div class="item"><h3>Your progress</h3><p>Your week, your months and who you climbed with.</p></div>
-    <div class="item"><h3>Monthly recap</h3><p>Your month in pictures to share.</p></div>
-    <div class="item"><h3>Home Screen widget</h3><p>This week’s climbs at a glance.</p></div>
-    <div class="item"><h3>Calendar</h3><p>Your sessions and climbs in one place.</p></div>
-    <div class="item"><h3>Share a session</h3><p>Send a link. It opens in the app.</p></div>
-    <div class="item"><h3>Meet at the gym</h3><p>Scan a QR code to follow each other.</p></div>
-    <div class="item"><h3>Privacy and safety</h3><p>You choose who sees what. 18+ only.</p></div>
-  </section>
-
-  <section class="pricing wrap" id="pricing">
-    <div class="head">
-      <div class="over">Pricing</div>
-      <h2>Everything free stays free.</h2>
-      <p>Plus and Host only add extras.</p>
-    </div>
-
-    <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price"><b>$0</b></div>
-        <p class="for">For every climber.</p>
-        <ul class="ticks">
-          <li>Find, join and host sessions</li>
-          <li>Group chats, Social and your journal</li>
-          <li>Log your climbs and see your week</li>
-          <li>A home screen widget for your week</li>
-          <li>Ten mascots to earn by levelling up</li>
-          <li>Join club events</li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3>Plus</h3>
-        <div class="price"><b>$2.99</b> a month</div>
-        <p class="for">Or $19.99 a year. See how you climb.</p>
-        <ul class="ticks">
-          <li>Your grades: pyramid, send and flash rates</li>
-          <li>Your skills on one graph, type by type</li>
-          <li>Every month compared, and the full monthly recap</li>
-          <li>All ten mascots right away, and the app icon</li>
-        </ul>
-      </div>
-      <div class="plan">
-        <h3>Host</h3>
-        <div class="price"><b>$9.99</b> a month</div>
-        <p class="for">Or $99.99 a year. For running a club.</p>
-        <ul class="ticks">
-          <li>A club page with members and admins</li>
-          <li>Events for up to 100</li>
-          <li>Sell tickets and cash out to your bank</li>
-          <li>Everything in Plus</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="fee">
-      <div>
-        <h3>Selling tickets</h3>
-        <p>Clubs keep the full ticket price. Buyers pay 3.5% plus the card fee. Free events cost nothing.</p>
-        <p class="fine">Paid tickets are coming soon.</p>
-      </div>
-      <!-- A $10 ticket sold, start to end: a climber taps Get ticket, the receipt splits it, the club's total goes up.
-           The event and the totals are a picture of that (hidden from screen readers); the receipt is the real words. -->
-      <div class="ledger" data-act="earn">
-        <div class="sale" aria-hidden="true">
-          <span class="club">S</span>
-          <span class="name"><b>Comp night</b><small>Slab Society</small></span>
-          <span class="swap"><span class="press get" data-get>Get ticket</span><span class="badge" data-badge><svg viewBox="0 0 512 512"><use href="#i-check"/></svg>Joined</span></span>
-        </div>
-        <dl class="receipt">
-          <div><dt>Ticket</dt><dd>$10.00</dd></div>
-          <div><dt>Service fee, paid by the buyer</dt><dd>$0.97</dd></div>
-          <div class="sum"><dt>Buyer pays</dt><dd>$10.97</dd></div>
-          <div class="sum"><dt>Club gets</dt><dd>$10.00</dd></div>
-        </dl>
-        <div class="earned" aria-hidden="true">
-          <span><b data-earned>$50.00</b><small>Earned</small></span>
-          <span><b data-sold>5</b><small>Tickets sold</small></span>
-        </div>
-        <span class="tap" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="tip"><span><i></i></span></span></span>
-      </div>
-    </div>
-    <p class="fine center">Prices in US or Canadian dollars. Elsewhere, the App Store shows your local price.</p>
-  </section>
-
-  <section class="faq wrap" id="faq">
-    <div class="head">
-      <div class="over">FAQ</div>
-      <h2>Questions</h2>
-    </div>
-    <details>
-      <summary>Is ClimbPals free?</summary>
-      <p>Yes, and it stays free. Plus and Host only add extras.</p>
-    </details>
-    <details>
-      <summary>I’m new to climbing. Is it for me?</summary>
-      <p>Yes. Filter by grade to find sessions at your level.</p>
-    </details>
-    <details>
-      <summary>Can I climb outside or go hiking?</summary>
-      <p>Yes. Pick Outdoors or Hike, and drop a pin.</p>
-    </details>
-    <details>
-      <summary>Where can I use it?</summary>
-      <p>Anywhere, on iPhone. Nothing near you? Host the first one.</p>
-    </details>
-    <details>
-      <summary>How do you keep it safe?</summary>
-      <p>18+ only. Block or report anyone, any time.</p>
-    </details>
-    <details>
-      <summary>Does ClimbPals tell me how to train?</summary>
-      <p>No. Your stats show what you logged, as numbers. How hard and how often you climb is up to you.</p>
-    </details>
-  </section>
-
-  <section class="end wrap">
-    <img src="/assets/mascots/gecko.png" alt="" width="112" height="112" loading="lazy" decoding="async">
-    <h2>See who’s climbing this week.</h2>
-    <div class="cta">
-      <a class="btn primary" href="https://apps.apple.com/app/id6845299582">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg>
-        Download on the App Store
-      </a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 ClimbPals</span>
-    <nav><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
-  </div>
-</footer>
-
+</section>
 <script>
   // Shared links look like ?s=<session id> or ?p=<person id>. With the app installed, iOS opens them in the app
   // before this page loads; if not, show the invite and try the app once.
@@ -393,8 +191,29 @@
     document.getElementById('invite').hidden = false;
     document.getElementById('open').href = deep;
     document.title = 'ClimbPals';
+    document.body.className = '';
     if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;
   })();
 </script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" aria-label="ClimbPals home"><svg class="mark" viewBox="0 0 934 1000" fill="currentColor" aria-hidden="true"><use href="/assets/img/mark.svg#m"/></svg><span>ClimbPals</span></a>
+      <p>Climb. Track. Share.</p>
+      <p class="fine">Free on iPhone. Coming to Android.</p>
+    </div>
+    <nav class="cols" aria-label="Site">
+      <div><h2>App</h2><ul><li><a href="/#features">Features</a></li><li><a href="/#pricing">Plans</a></li><li><a href="/plus/">ClimbPals Plus</a></li><li><a href="/hosts/">For hosts and clubs</a></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="/gyms/">Climbing gyms</a></li><li><a href="/guides/">Guides</a></li><li><a href="/grade-converter/">Grade converter</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="/creators/">Creators</a></li><li><a href="https://www.instagram.com/climbpals.app/" rel="noopener">Instagram</a></li><li><a href="/support/">Help</a></li></ul></div>
+      <div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <span>© 2026 ClimbPals</span>
+    <span>Apple and App Store are trademarks of Apple Inc.</span>
+  </div>
+</footer>
 </body>
 </html>

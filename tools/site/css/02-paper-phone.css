@@ -1,0 +1,35 @@
+/* Cut paper (assets/js/paper.js draws it). Sheets arrive lowest first and then stay still. */
+.paper { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--ground); }
+.paper svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.paper .grain { position: absolute; inset: 0; background: url("/assets/img/grain.webp") 0 0 / var(--grain, 120px) var(--grain, 120px); }
+.paper.is-waiting .sheet { opacity: 0; }
+.paper.is-playing .sheet { will-change: transform, opacity; animation: paper-fade 1.2s var(--fade-open) var(--at, 0s) both, paper-open 1.2s var(--spring) var(--at, 0s) both; }
+.paper.is-playing .sheet.is-up { animation-name: paper-fade, paper-up; animation-timing-function: var(--fade-up), var(--spring); }
+.paper.is-playing .sheet.is-rise { animation-name: paper-fade, paper-up; animation-timing-function: var(--fade-rise), var(--spring); }
+.paper.is-playing .sheet.is-drop { animation-name: paper-fade, paper-drop; animation-timing-function: var(--fade-rise), var(--spring); }
+.paper.is-playing .sheet.is-fade { animation: paper-fade .4s ease var(--at, 0s) both; }
+@keyframes paper-fade { from { opacity: 0; } }
+@keyframes paper-open { from { transform: scale(.72); } }
+@keyframes paper-up { from { transform: translateY(var(--by, 10px)); } }
+@keyframes paper-drop { from { transform: translateY(calc(var(--by, 22px) * -1)); } }
+.on-paper { position: relative; isolation: isolate; }
+.on-paper > :not(.paper) { position: relative; z-index: 1; }
+
+/* A phone: the top sheet of the stack, so its shadow is cut the same way (offset copies, no blur). --w is the screen's width. */
+.phone { --w: 300px; --u: calc(var(--w) / 402); --bez: calc(var(--u) * 8); position: relative; flex: none; width: calc(var(--w) + var(--bez) * 2); padding: var(--bez); border-radius: calc(var(--u) * 63 + var(--bez)); background: #0E0E10;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), -1px -1.5px 0 #34343A, 8px 11px 0 rgba(0,0,0,.2), 17px 26px 0 rgba(0,0,0,.11), 27px 42px 0 rgba(0,0,0,.08); }
+.phone .glass { position: relative; aspect-ratio: 402 / 874; overflow: hidden; border-radius: calc(var(--u) * 63); background: var(--ground); isolation: isolate; }
+.phone .screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone .island { position: absolute; z-index: 3; left: 50%; top: calc(var(--u) * 11); width: calc(var(--u) * 124); height: calc(var(--u) * 36.5); margin-left: calc(var(--u) * -62); border-radius: 999px; background: #000; }
+.phone.flat { box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), -1px -1.5px 0 #34343A, 5px 7px 0 rgba(0,0,0,.22), 11px 16px 0 rgba(0,0,0,.12); }
+
+/* A film clip in a phone. It plays once when it comes into view and stays on its last frame. Without script, with
+   reduced motion, or when the phone won't play it by itself, the last frame is shown as a picture, with a Play button. */
+.phone .clip { z-index: 2; opacity: 0; transition: opacity .25s ease; }
+.phone.is-live .clip { opacity: 1; }
+.js:not(.still) .phone[data-clip]:not(.is-still) .still { opacity: 0; }
+.phone .still { transition: opacity .25s ease; }
+.replay { position: absolute !important; z-index: 4; right: 16px; bottom: 16px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--line-2), 4px 6px 0 rgba(0,0,0,.2); transition: transform .15s var(--ease), background-color .15s ease; }
+.replay svg { width: 22px; height: 22px; margin-left: 2px; }
+.replay:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .replay:hover { background: var(--high); } }

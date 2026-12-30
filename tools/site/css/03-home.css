@@ -1,0 +1,108 @@
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+@media (hover: hover) and (pointer: fine) { .more:hover { text-decoration-color: var(--text); } }
+.tag { display: inline-block; margin-left: 4px; padding: 4px 8px; border-radius: 999px; background: var(--high); font: 600 .75rem/1 var(--sans); letter-spacing: 0; color: var(--text); vertical-align: 2px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Hero: the phone stands on the summit of the paper. */
+.hero { padding-top: calc(var(--top) + 32px); overflow: hidden; }
+.hero .words > .lead { max-width: 27em; margin: 20px 0 24px; color: var(--text); }
+.hero h1 .line { display: block; white-space: nowrap; }
+.hero h1 i { display: inline-block; font-style: normal; }
+.intro .hero h1 i { animation: letter .96s var(--spring) calc(.1s + var(--n) * .022s) both; }
+@keyframes letter { from { opacity: 0; transform: translateY(26px); } }
+.intro .hero .words > :not(h1) { animation: letter .96s var(--spring) .55s both; }
+.intro .hero-phone { animation: stand 1.2s var(--spring) .85s both; }
+@keyframes stand { from { opacity: 0; transform: translateY(90px); } 30% { opacity: 1; } }
+.hero .btn.quiet { background: rgba(11,11,12,.55); }
+.hero .get { margin-top: 16px; } .hero .get img, .hero .get span { display: none; } .hero .get .fine { color: var(--text); }
+.hero-phone { display: flex; justify-content: center; padding: 48px 0 64px; }
+.hero-phone .phone { --w: min(270px, 68vw); }
+.phone .film { z-index: 4; background: var(--ground); }
+@media (min-width: 900px) {
+  .hero > .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: max(660px, min(100svh, 920px)); gap: 32px; padding-right: clamp(16px, 5vw, 88px); }
+  .hero { padding-top: 0; }
+  .hero > .wrap { padding-top: calc(var(--top) + 16px); padding-bottom: 40px; }
+  .hero .display { font-size: clamp(4.5rem, 7.9vw, 7rem); }
+  .hero .words > .lead { max-width: 21em; margin: 28px 0 28px; }
+  .hero-phone { padding: 0; } .hero-phone .phone { --w: clamp(262px, min(24vw, calc((100svh - var(--top) - 100px) * .455)), 350px); }
+  .hero .get { display: flex; align-items: center; gap: 16px; margin-top: 32px; } .hero .get img { display: block; width: 88px; border-radius: 10px; } .hero .get span { display: block; } .hero .get .fine { max-width: none; }
+}
+
+.proof { position: relative; z-index: 1; border-bottom: 1px solid var(--line); }
+.proof dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px; padding: 48px 0; }
+.proof dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.proof dd { font-size: clamp(1.625rem, 6.6vw, 2.5rem); line-height: 1; white-space: nowrap; }
+.proof dt { font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+@media (min-width: 900px) { .proof dl { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+
+/* Story: five things you do, each shown being done. */
+.story { padding: 64px 0 32px; display: grid; gap: 72px; }
+.chapter { width: min(100% - 2 * var(--pad), var(--wrap)); margin-inline: auto; display: grid; gap: 28px; scroll-margin-top: 80px; }
+.stage { overflow: hidden; border-radius: var(--r-sheet); display: flex; justify-content: center; padding: 40px 0 48px; }
+.stage .phone { --w: min(262px, 62vw); }
+.chapter .words { display: grid; gap: 16px; justify-items: start; } .chapter .lead { max-width: 27em; } .chapter .more { margin-top: -4px; }
+@media (min-width: 900px) {
+  .story { padding: 128px 0 64px; gap: 128px; }
+  .chapter { grid-template-columns: 1.24fr 1fr; align-items: center; gap: clamp(40px, 6vw, 88px); }
+  .chapter:nth-child(even) { grid-template-columns: 1fr 1.24fr; } .chapter:nth-child(even) .stage { order: 2; }
+  .stage { padding: 56px 0 64px; } .stage .phone { --w: 310px; }
+  .chapter .words { gap: 20px; }
+}
+
+/* More of the app, side by side. */
+.shelf { padding: 64px 0; }
+.shelf .row { display: flex; gap: 28px; margin-top: 32px; padding: 4px var(--pad) 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.shelf .row::-webkit-scrollbar { display: none; }
+.shelf li { flex: none; width: 246px; scroll-snap-align: start; } .shelf .phone { --w: 224px; }
+.shelf .h3 { margin-top: 28px; font-size: 1.125rem; } .shelf p { margin-top: 4px; color: var(--muted); font-size: .9375rem; }
+@media (min-width: 1100px) {
+  .shelf { padding: 64px 0 128px; }
+  .shelf .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 64px 24px; width: min(100% - 2 * var(--pad), var(--wrap)); margin: 48px auto 0; padding: 0; overflow: visible; }
+  .shelf li { width: auto; } .shelf .phone { --w: min(236px, 18.5vw); }
+}
+
+.places { padding: 72px 0; overflow: hidden; }
+.card { padding: 28px 24px; border-radius: var(--r-sheet); background: var(--bg); box-shadow: -1px -1.5px 0 #34343A, 8px 11px 0 rgba(0,0,0,.2), 17px 26px 0 rgba(0,0,0,.11), 27px 42px 0 rgba(0,0,0,.08); }
+.places .card { max-width: 600px; } .places .lead { margin: 16px 0 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chips a, .chips button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-2); font-size: .9375rem; font-weight: 500; color: var(--text); transition: background-color .15s ease; }
+@media (hover: hover) and (pointer: fine) { .chips a:hover { background: var(--high); } }
+@media (min-width: 900px) { .places { padding: 128px 0 140px; } .card { padding: 48px; } }
+
+.pricing { padding: 80px 0 64px; } .pricing > .lead { margin-top: 12px; }
+.plans { display: grid; margin: 32px 0 24px; border-radius: var(--r-sheet); background: var(--surface); }
+.plan { padding: 28px 24px; } .plan + .plan { border-top: 1px solid var(--line); }
+.plan h3 { font: 600 1.0625rem/1.2 var(--sans); color: var(--text); }
+.price { font-size: 2.5rem; margin-top: 16px; line-height: 1; } .per { margin-top: 8px; color: var(--muted); font-size: .9375rem; }
+.note { margin-top: 12px; font-weight: 600; font-size: .9375rem; color: var(--text); }
+.ticks { margin-top: 24px; display: grid; gap: 12px; } .ticks li { position: relative; padding-left: 28px; font-size: .9375rem; line-height: 1.45; }
+.ticks li::before { content: ""; position: absolute; left: 3px; top: 3px; width: 6px; height: 11px; border: solid var(--text); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.plan .more { margin-top: 16px; }
+@media (min-width: 900px) { .pricing { padding: 128px 0 96px; } .plans { grid-template-columns: repeat(3, 1fr); margin-top: 48px; } .plan { padding: 40px 36px; } .plan + .plan { border-top: 0; border-left: 1px solid var(--line); } }
+
+.faq { padding: 48px 0 80px; }
+.list { margin-top: 24px; } .list details { border-top: 1px solid var(--line); } .list details:last-of-type { border-bottom: 1px solid var(--line); }
+.list summary { list-style: none; position: relative; display: flex; align-items: center; min-height: 64px; padding: 16px 48px 16px 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; color: var(--text); cursor: pointer; }
+.list summary::-webkit-details-marker { display: none; }
+.list summary::before, .list summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 14px; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--text); transition: transform .2s var(--ease); }
+.list summary::after { transform: rotate(90deg); } .list details[open] summary::after { transform: none; }
+.list details p { padding: 0 48px 24px 0; max-width: 40em; } .list > .fine { margin-top: 24px; }
+@media (min-width: 900px) { .faq { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; padding: 64px 0 128px; } .faq .list { margin-top: 0; } }
+
+.end { overflow: hidden; text-align: center; padding: min(118vw, 520px) 0 72px; }
+.end .wrap { display: grid; justify-items: center; gap: 24px; } .end .fine { color: var(--text); margin-top: -8px; }
+@media (min-width: 900px) { .end { padding: 620px 0 96px; } }
+
+.invite { min-height: 82svh; display: grid; place-items: center; padding: 48px var(--pad); }
+.invite .card { max-width: 480px; text-align: center; display: grid; justify-items: center; gap: 16px; } .invite .cta { justify-content: center; margin-top: 8px; } .invite img { width: 112px; height: 112px; object-fit: contain; }
+
+/* Make your own card: a wall of holds, and the paper card they build. */
+.try { padding: 64px 0; } .try .wrap { display: grid; gap: 32px; } .try .lead { margin-top: 16px; max-width: 27em; }
+.wall { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 4px; margin-top: 24px; padding: 16px 8px; border-radius: var(--r-sheet); background: radial-gradient(circle, rgba(0,0,0,.55) 0 2px, transparent 2.5px) 0 0 / 22px 22px, var(--high); }
+.wall button { display: grid; justify-items: center; gap: 2px; padding: 4px 0 6px; color: var(--text); font-weight: 600; font-size: .9375rem; font-variant-numeric: tabular-nums; border-radius: 14px; }
+.wall button:nth-child(even) { transform: translateY(6px); }
+.wall img { width: min(56px, 100%); height: auto; filter: drop-shadow(3px 5px 0 rgba(0,0,0,.28)); transition: transform .15s var(--ease); } .wall button:active img { transform: scale(.92); }
+.made { display: grid; gap: 20px; justify-items: center; } .made canvas { width: min(100%, 320px); height: auto; border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--line-2), 8px 12px 0 rgba(0,0,0,.35); } .made .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .made [disabled] { opacity: .4; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .wall button:hover img { transform: rotate(-6deg); } .wall button:hover:active img { transform: scale(.92); } }
+@media (min-width: 900px) { .try { padding: 128px 0; } .try .wrap { grid-template-columns: 1.24fr 1fr; align-items: center; gap: clamp(40px, 6vw, 88px); } .wall { padding: 28px 20px 32px; gap: 16px 12px; margin-top: 36px; } .wall img { width: 84px; } .made canvas { width: min(100%, 400px); } }
