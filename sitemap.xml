@@ -326,7 +326,6 @@
   <url><loc>https://climbpals.com/gyms/south-korea/daejeon/</loc></url>
   <url><loc>https://climbpals.com/gyms/south-korea/incheon/</loc></url>
   <url><loc>https://climbpals.com/gyms/south-korea/seoul/</loc></url>
-  <url><loc>https://climbpals.com/gyms/south-korea/wonju/</loc></url>
   <url><loc>https://climbpals.com/gyms/spain/alcorcon/</loc></url>
   <url><loc>https://climbpals.com/gyms/spain/barcelona/</loc></url>
   <url><loc>https://climbpals.com/gyms/spain/burgos/</loc></url>
@@ -391,7 +390,6 @@
   <url><loc>https://climbpals.com/gyms/united-kingdom/swindon/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-kingdom/tunbridge-wells/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/albuquerque/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/arlington/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/asheville/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/atlanta/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/austin/</loc></url>
@@ -406,10 +404,8 @@
   <url><loc>https://climbpals.com/gyms/united-states/chattanooga/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/chicago/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/cincinnati/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/cleveland/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/colorado-springs/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/columbus/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/concord/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/dallas/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/denver/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/flagstaff/</loc></url>
@@ -419,11 +415,8 @@
   <url><loc>https://climbpals.com/gyms/united-states/huntsville/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/indianapolis/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/kennesaw/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/lakewood/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/las-vegas/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/lincoln/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/los-angeles/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/louisville/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/milwaukee/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/minneapolis/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/nashville/</loc></url>
@@ -436,19 +429,16 @@
   <url><loc>https://climbpals.com/gyms/united-states/phoenix/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/pittsburgh/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/portland/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/redmond/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/richmond/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/saint-paul/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/salt-lake-city/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/san-diego/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/san-francisco/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/san-jose/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/san-marcos/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/seattle/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/spokane/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/tampa/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/tempe/</loc></url>
-  <url><loc>https://climbpals.com/gyms/united-states/washington/</loc></url>
   <url><loc>https://climbpals.com/gyms/united-states/watertown/</loc></url>
   <url><loc>https://climbpals.com/gyms/vietnam/quan-tay-ho/</loc></url>
   <url><loc>https://climbpals.com/grade-converter/</loc></url>
@@ -467,4 +457,5 @@
   <url><loc>https://climbpals.com/support/</loc></url>
   <url><loc>https://climbpals.com/blog/</loc></url>
   <url><loc>https://climbpals.com/blog/welcome-to-climbpals/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://climbpals.com/climbing-gym-map/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

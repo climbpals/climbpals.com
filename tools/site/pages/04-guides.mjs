@@ -70,7 +70,7 @@ export const guides = [
 <section><h2 id="us">Work with us</h2><p>Write to <a href="mailto:${EMAIL}?subject=Creating%20with%20ClimbPals">${EMAIL}</a> with where you climb and one video you like. When we work together you get a year of the app: the Host plan in Canada, Plus everywhere else. A video is welcome, never required. More on the <a href="/creators/">creators page</a>.</p></section>` },
 ];
 const GROUPS = ['Start climbing', 'Use the app', 'Host', 'Create'];
-const url = (g) => (g.slug === 'grade-converter' ? '/grade-converter/' : `/guides/${g.slug}/`);
+const url = (g) => (g.page ? g.page : `/guides/${g.slug}/`);
 const long = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const photo = (g, eager) => `<img src="/assets/guides/${g.slug}.webp" width="900" height="600" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
@@ -79,9 +79,10 @@ export default function ({ ROOT }) {
   const all = [...posts(ROOT, shot).sort((a, b) => b.date.localeCompare(a.date)), ...guides.map((g) => ({ date: DATE, updated: DATE, ...g }))];
   const by = Object.fromEntries(all.map((g) => [g.slug, g]));
   for (const g of all) { if (!fs.existsSync(`${ROOT}/assets/guides/${g.slug}.webp`)) throw new Error(`${g.slug}: no cover in assets/guides`); for (const n of g.next) if (!by[n]) throw new Error(`${g.slug}: "next" names ${n}, which isn't a guide`); }
-  const tool = { slug: 'grade-converter', group: 'Start climbing', title: 'Grade converter', sum: 'From V to Font, and back.' };
+  const tool = { slug: 'grade-converter', page: '/grade-converter/', group: 'Start climbing', title: 'Grade converter', sum: 'From V to Font, and back.' };
   const card = (g, i) => `<li data-group="${g.group}"${i ? '' : ' class="first"'}><a href="${url(g)}">${photo(g, !i)}<div><span>${g.group}</span><h2>${g.title}</h2><p>${g.sum}</p></div></a></li>`;
-  const list = [...all.slice(0, 4), tool, ...all.slice(4)];
+  const map = { slug: 'climbing-gym-map', page: '/climbing-gym-map/', group: 'Start climbing', title: 'The world’s climbing gyms, mapped', sum: 'Which city has the most, and which country has the most for its size.' };
+  const list = [map, ...all.slice(0, 4), tool, ...all.slice(4)];
   const index = {
     path: '/guides/', title: 'Climbing guides', hero: false, description: 'Short guides for climbers: your first session, grades, climbing words, finding people to climb with, hosting a meetup, and using ClimbPals.',
     schema: [crumbs([['ClimbPals', '/'], ['Guides', '/guides/']])],

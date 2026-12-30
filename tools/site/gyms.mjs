@@ -12,10 +12,13 @@ export const countries = [...byC.values()].sort((a, b) => a.name.localeCompare(b
 export const cities = [];
 for (const c of countries) {
   c.pages = [];
-  for (const [name, list] of c.cities) {
+  for (const [name, all] of c.cities) {
+    // Two towns can share a name (Portland in Oregon and in Maine): the page is for the one with the most gyms.
+    const placed = all.filter((g) => g.lat || g.lng), around = placed.map((g) => placed.filter((o) => km(g, o) < 60)).sort((a, b) => b.length - a.length)[0] || [];
+    const list = all.filter((g) => !(g.lat || g.lng) || around.includes(g));
     // A city gets its own page from three gyms up, when its name can be written in Latin letters.
     if (list.length < 3 || /[^\u0000-\u024f\u1e00-\u1eff’]/.test(name)) continue;
-    const on = list.filter((g) => g.lat || g.lng);
+    const on = around;
     const p = { name, slug: slug(name), country: c, gyms: list, lat: on.length ? med(on.map((g) => g.lat)) : 0, lng: on.length ? med(on.map((g) => g.lng)) : 0 };
     if (!p.slug || c.pages.some((o) => o.slug === p.slug)) continue;
     p.path = `/gyms/${c.slug}/${p.slug}/`; c.pages.push(p); cities.push(p);

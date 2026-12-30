@@ -4,13 +4,15 @@ import { paper, storeButton, crumbs, esc, attr } from '../layout.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gyms, slug, countries, cities, near, FIRST, COUNT } from '../gyms.mjs';
+import { cityMap, countryMap, mapScript } from '../papermap.mjs';
 import { closing, faqList, faqSchema } from '../parts.mjs';
 
 const n = (x, one, many) => `${x.toLocaleString('en-US')} ${x === 1 ? one : many}`;
 const the = (name) => (/^(United|Netherlands|Philippines|Czech Republic|Bahamas|Maldives)/.test(name) ? 'the ' : '') + name;
-const top = ({ trail, h, p, extra = '' }) => `<section class="page-top on-paper">
-  ${paper('stacks', { colour: 'blue', hi: 0.42 })}
+const top = ({ trail, h, p, extra = '', real }) => `<section class="page-top ${real ? ' with-map' : ' on-paper'}">
+  ${real ? '' : paper('stacks', { colour: 'blue', hi: 0.42 })}
   <div class="wrap">${trail ? `<nav class="trail" aria-label="Where you are">${trail.map(([t, u]) => `<a href="${u}">${esc(t)}</a>`).join('')}</nav>` : ''}<h1 class="wide h1">${h}</h1><p class="lead">${p}</p>${extra}</div>
+  ${real ? `<div class="wrap">${real}</div>` : ''}
 </section>`;
 const map = (g) => `https://maps.apple.com/?q=${encodeURIComponent(g.name)}${g.lat || g.lng ? `&amp;ll=${g.lat},${g.lng}` : `&amp;near=${encodeURIComponent(g.city || g.country)}`}`;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'Website'; } };
@@ -36,6 +38,7 @@ function index() {
 <div id="browse"><section class="cities wrap" id="cities"><h2 class="wide h2">Cities</h2>
   <ul class="grid-links">${[...FIRST, ...big.filter((c) => !firsts.has(c))].map((c, i) => `<li ${i >= 48 ? ' class="more-city"' : ''}><a href="${c.path}"><b>${esc(c.name)}</b><span>${n(c.gyms.length, 'gym', 'gyms')}${(firsts.has(c) && !['Hong Kong', c.country.name].includes(c.name)) || cities.some((o) => o !== c && o.name === c.name) ? ` · ${esc(c.country.name)}` : ''}</span></a></li>`).join('')}</ul>
   <button class="btn quiet" type="button" id="all-cities" hidden>All ${cities.length} cities</button>
+  <a class="more" href="/climbing-gym-map/">See the world map</a>
 </section>
 <section class="cities wrap"><h2 class="wide h2">Countries</h2>
   <ul class="grid-links">${countries.map((c) => `<li><a href="${c.path}"><b>${esc(c.name)}</b><span>${n(c.gyms.length, 'gym', 'gyms')}</span></a></li>`).join('')}</ul>
@@ -45,14 +48,14 @@ ${closing('Yours isn’t here?', 'Tell us which gym is missing. We check it, the
   };
 }
 function country(c) {
-  const groups = [...c.cities.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en')), rest = c.gyms.filter((g) => !g.city), page = new Map(c.pages.map((p) => [p.name, p]));
+  const groups = [...c.cities.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en')), rest = c.gyms.filter((g) => !g.city), paged = new Set(c.pages.flatMap((p) => p.gyms));
   // Cities with their own page are linked, not repeated here.
-  const small = groups.filter(([name]) => !page.has(name));
+  const small = groups.map(([name, l]) => [name, l.filter((g) => !paged.has(g))]).filter(([, l]) => l.length);
   const thin = c.gyms.length < 3;
   return {
     path: c.path, title: `Climbing gyms in ${the(c.name)}`, hero: true, noindex: thin, description: `${n(c.gyms.length, 'climbing gym', 'climbing gyms')} in ${the(c.name)}${c.pages.length ? `, including ${c.pages.slice(0, 3).map((p) => p.name).join(', ')}` : ''}. Addresses, websites and which ones have bouldering.`,
     schema: [crumbs([['ClimbPals', '/'], ['Gyms', '/gyms/'], [c.name, c.path]])],
-    body: `${top({ trail: [['Gyms', '/gyms/']], h: `Climbing gyms in ${esc(the(c.name))}`, p: `${n(c.gyms.length, 'gym', 'gyms')}.` })}
+    body: `${top({ trail: [['Gyms', '/gyms/']], h: `Climbing gyms in ${esc(the(c.name))}`, p: `${n(c.gyms.length, 'gym', 'gyms')}.`, real: countryMap(c, `Map of the climbing gyms in ${the(c.name)}`) })}
 ${c.pages.length ? `<section class="cities wrap"><h2 class="wide h2">Cities</h2><ul class="grid-links">${c.pages.map((p) => `<li><a href="${p.path}"><b>${esc(p.name)}</b><span>${n(p.gyms.length, 'gym', 'gyms')}</span></a></li>`).join('')}</ul></section>` : ''}
 <section class="gyms wrap"><h2 class="wide h2">${c.pages.length ? 'Everywhere else' : 'All gyms'}</h2>
   ${small.length ? `<ul class="gym-list">${small.flatMap(([, l]) => l.map((g) => row(g, true))).join('')}${rest.map((g) => row(g, true)).join('')}</ul>` : rest.length ? `<ul class="gym-list">${rest.map((g) => row(g, true)).join('')}</ul>` : '<p class="lead">Every gym we know here is in one of the cities above.</p>'}
@@ -61,12 +64,14 @@ ${c.pages.length ? `<section class="cities wrap"><h2 class="wide h2">Cities</h2>
 ${get(the(c.name))}`,
   };
 }
+// Two short facts from the list itself.
+const facts = (p) => { const b = p.gyms.filter((g) => g.b).length; return `${p.gyms.length} gyms${b > 1 ? `, ${b} with bouldering listed` : ''}.`; };
 function cityPage(p) {
   const close = near(p);
   return {
     path: p.path, title: `Climbing gyms in ${p.name}${p.name === p.country.name ? '' : `, ${p.country.name}`}`, hero: true, description: `${p.gyms.length} climbing gyms in ${p.name}: ${p.gyms.slice(0, 3).map((g) => g.name).join(', ')} and more. Addresses, websites and bouldering.`.slice(0, 200),
     schema: [crumbs([['ClimbPals', '/'], ['Gyms', '/gyms/'], [p.country.name, p.country.path], [p.name, p.path]]), list(p.gyms, p.path)],
-    body: `${top({ trail: [['Gyms', '/gyms/'], [p.country.name, p.country.path]], h: `Climbing gyms in ${esc(p.name)}`, p: `${p.gyms.length} gyms.` })}
+    body: `${top({ trail: [['Gyms', '/gyms/'], [p.country.name, p.country.path]], h: `Climbing gyms in ${esc(p.name)}`, p: facts(p), real: cityMap(`${p.country.slug}/${p.slug}`, p.gyms, `Map of the climbing gyms in ${p.name}`) })}
 <section class="gyms wrap"><h2 class="sr">All gyms in ${esc(p.name)}</h2><ul class="gym-list">${p.gyms.map((g) => row(g)).join('')}</ul>${credit}</section>
 ${get(p.name)}
 ${close.length ? `<section class="cities wrap"><h2 class="wide h2">Close by</h2><ul class="grid-links">${close.map((x) => `<li><a href="${x.city.path}"><b>${esc(x.city.name)}</b><span>${n(x.city.gyms.length, 'gym', 'gyms')} · ${x.km} km</span></a></li>`).join('')}</ul></section>` : ''}`,
@@ -124,10 +129,10 @@ const add = () => ({
 });
 // What the search on /gyms/ looks through: [name, city, country number, page number, spot, lat, lng, bouldering].
 function searchData(ROOT) {
-  const pages = [], at = new Map(), cs = countries.map((c) => c.name), no = new Map(countries.map((c, i) => [c.cc, i])), ofCity = new Map(cities.map((c) => [c.country.cc + c.name, c]));
-  const g = gyms.map((x) => { const p = (ofCity.get(x.cc + x.city) || countries[no.get(x.cc)]).path; if (!at.has(p)) { at.set(p, pages.length); pages.push(p); } return [x.name, x.city, no.get(x.cc), at.get(p), x.id, +(+x.lat).toFixed(3), +(+x.lng).toFixed(3), x.b ? 1 : 0]; });
+  const pages = [], at = new Map(), cs = countries.map((c) => c.name), no = new Map(countries.map((c, i) => [c.cc, i])), ofCity = new Map(cities.flatMap((c) => c.gyms.map((g) => [g, c])));
+  const g = gyms.map((x) => { const p = (ofCity.get(x) || countries[no.get(x.cc)]).path; if (!at.has(p)) { at.set(p, pages.length); pages.push(p); } return [x.name, x.city, no.get(x.cc), at.get(p), x.id, +(+x.lat).toFixed(3), +(+x.lng).toFixed(3), x.b ? 1 : 0]; });
   const file = path.join(ROOT, 'assets/data/gyms.json'), text = JSON.stringify({ countries: cs.map((n, i) => [n, countries[i].path, countries[i].gyms.length]), cities: cities.map((c) => [c.name, no.get(c.country.cc), c.path, c.gyms.length]), pages, gyms: g });
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text);
 }
-export default ({ ROOT }) => (searchData(ROOT), [index(), add(), ...countries.map(country), ...cities.map(cityPage), converter()]);
+export default ({ ROOT, v }) => (searchData(ROOT), [index(), add(), ...[...countries.map(country), ...cities.map(cityPage)].map((p) => ({ ...p, paper: false, script: mapScript(v) })), converter()]);

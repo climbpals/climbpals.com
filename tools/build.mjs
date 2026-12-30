@@ -29,7 +29,7 @@ const css = fs.readdirSync(path.join(SITE, 'css')).filter((f) => f.endsWith('.cs
 write('assets/css/site.css', `/* Made by tools/build.mjs from tools/site/css. Edit those files, not this one. */\n${css}`);
 
 const fileHash = (f) => (fs.existsSync(path.join(ROOT, f)) ? hash(fs.readFileSync(path.join(ROOT, f))) : '0');
-const v = { css: hash(css), paper: fileHash('assets/js/paper.js'), js: fileHash('assets/js/site.js'), font: fileHash('assets/fonts/wide-black.woff2'), og: fileHash('assets/og/home.jpg') };
+const v = { css: hash(css), paper: fileHash('assets/js/paper.js'), js: fileHash('assets/js/site.js'), map: fileHash('assets/js/map.js'), font: fileHash('assets/fonts/wide-black.woff2'), og: fileHash('assets/og/home.jpg') };
 
 // 2. The pages.
 const ctx = { ROOT, read, v };

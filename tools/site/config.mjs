@@ -17,7 +17,7 @@ export const NAV = [
 // The columns at the bottom of every page.
 export const FOOT = [
   ['App', [['Features', '/#features'], ['Plans', '/#pricing'], ['ClimbPals Plus', '/plus/'], ['For hosts and clubs', '/hosts/']]],
-  ['Explore', [['Climbing gyms', '/gyms/'], ['Guides', '/guides/'], ['Grade converter', '/grade-converter/'], ['Blog', '/blog/']]],
+  ['Explore', [['Climbing gyms', '/gyms/'], ['Climbing gym map', '/climbing-gym-map/'], ['Guides', '/guides/'], ['Grade converter', '/grade-converter/'], ['Blog', '/blog/']]],
   ['Community', [['Creators', '/creators/'], ['Instagram', INSTAGRAM], ['Help', '/support/']]],
   ['Legal', [['Privacy', '/privacy/'], ['Terms', '/terms/']]],
 ];

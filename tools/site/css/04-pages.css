@@ -86,3 +86,12 @@
 @media (hover: hover) and (pointer: fine) { .stories a:hover h2, .next-cards a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
 .guide .opening { margin-top: 28px; } .guide .opening p { font-size: 1.125rem; }
 .words { width: 100%; border-collapse: collapse; text-align: left; } .words th, .words td { padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; } .words thead th { font-size: .875rem; font-weight: 500; color: var(--muted); } .words tbody th { padding-right: 20px; font-weight: 600; color: var(--text); } .words th:first-child { width: 30%; } .words td { color: var(--body); }
+
+/* The climbing gym map. */
+.world { padding-top: calc(var(--top) + 32px); } .world .lead { margin-top: 12px; }
+@media (min-width: 900px) { .world { padding-top: calc(var(--top) + 56px); } }
+.rank { display: grid; gap: 32px; padding-block: 64px; } .rank .lead { margin-top: 16px; }
+@media (min-width: 900px) { .rank { grid-template-columns: 5fr 7fr; gap: 64px; padding-block: 96px; } .rank .say { position: sticky; top: calc(var(--top) + 48px); align-self: start; } }
+.bars { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .bars a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface); overflow: hidden; isolation: isolate; }
+.bars i { position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 14px; background: #255C9B; } .bars li:first-child i { background: #3F86CF; } .bars b { font-weight: 600; } .bars span { font-size: 1.125rem; }
+.grades.all th a { color: var(--text); } .grades.all td { font-variant-numeric: tabular-nums; } .how ul { display: grid; gap: 12px; margin: 24px 0 40px; padding: 0; list-style: none; color: var(--body); line-height: 1.55; } .how h3 { margin-bottom: 8px; } .how { padding-block: 32px 64px; } .close .pair { display: flex; flex-wrap: wrap; gap: 12px; }

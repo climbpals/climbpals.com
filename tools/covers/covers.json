@@ -1,0 +1,97 @@
+{
+ "climbing-terms-explained": {
+  "kind": "word",
+  "colour": "teal",
+  "text": "BETA",
+  "size": 300
+ },
+ "v-grades-and-font-grades-compared": {
+  "kind": "steps",
+  "colour": "pink",
+  "rows": [
+   [
+    "V1",
+    "5"
+   ],
+   [
+    "V2",
+    "5+"
+   ],
+   [
+    "V3",
+    "6A"
+   ],
+   [
+    "V4",
+    "6B"
+   ],
+   [
+    "V5",
+    "6C"
+   ],
+   [
+    "V6",
+    "7A"
+   ]
+  ]
+ },
+ "grade-converter": {
+  "kind": "word",
+  "colour": "pink",
+  "text": [
+   "V5",
+   "6C"
+  ],
+  "size": 290
+ },
+ "your-first-bouldering-session": {
+  "kind": "word",
+  "colour": "green",
+  "text": "1st",
+  "size": 470
+ },
+ "find-people-to-climb-with-in-toronto": {
+  "kind": "map",
+  "place": "canada/toronto"
+ },
+ "how-to-host-a-climbing-meetup": {
+  "kind": "screens",
+  "colour": "purple",
+  "shots": [
+   "sessions",
+   "session"
+  ]
+ },
+ "how-to-run-a-climbing-club": {
+  "kind": "word",
+  "colour": "purple",
+  "text": "CLUB",
+  "size": 300
+ },
+ "how-to-log-a-climbing-session": {
+  "kind": "screens",
+  "colour": "green",
+  "shots": [
+   "climb"
+  ]
+ },
+ "share-your-climbing-recap": {
+  "kind": "word",
+  "colour": "year",
+  "text": "2026",
+  "size": 330,
+  "light": 0.92
+ },
+ "how-to-become-a-climbpals-creator": {
+  "kind": "screens",
+  "colour": "amber",
+  "shots": [
+   "share-templates",
+   "share"
+  ]
+ },
+ "climbing-gym-map": {
+  "kind": "map",
+  "place": "world"
+ }
+}
