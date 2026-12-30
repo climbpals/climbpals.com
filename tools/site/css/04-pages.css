@@ -95,3 +95,9 @@
 .bars { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .bars a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface); overflow: hidden; isolation: isolate; }
 .bars i { position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 14px; background: #255C9B; } .bars li:first-child i { background: #3F86CF; } .bars b { font-weight: 600; } .bars span { font-size: 1.125rem; }
 .grades.all th a { color: var(--text); } .grades.all td { font-variant-numeric: tabular-nums; } .how ul { display: grid; gap: 12px; margin: 24px 0 40px; padding: 0; list-style: none; color: var(--body); line-height: 1.55; } .how h3 { margin-bottom: 8px; } .how { padding-block: 32px 64px; } .close .pair { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Creators: three steps, each with its picture. */
+.flow { padding-top: 64px; padding-bottom: 32px; scroll-margin-top: 32px; } .flow ol { list-style: none; margin: 28px 0 40px; padding: 0; display: grid; gap: 56px; } .flow li { max-width: 440px; } .flow .stage { padding: 32px 0 40px; margin-bottom: 20px; }
+.flow h3 { display: flex; align-items: baseline; gap: 12px; font: 700 1.375rem/1.25 var(--sans); letter-spacing: -.015em; color: var(--text); } .flow h3 .wide { font-size: 1.5rem; color: #E5709F; } .flow p { margin-top: 8px; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+@media (min-width: 700px) { .flow ol { grid-template-columns: repeat(3, 1fr); gap: 24px; } .flow li { max-width: none; } .flow .stage .phone { --w: min(262px, 23vw); } }
+@media (min-width: 900px) { .flow { padding-top: 96px; } .flow ol { gap: 32px; margin: 40px 0 48px; } .facts.three dl { grid-template-columns: repeat(3, 1fr); gap: 48px; } }

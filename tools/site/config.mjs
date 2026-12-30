@@ -13,6 +13,7 @@ export const NAV = [
   ['Gyms', '/gyms/'],
   ['Guides', '/guides/'],
   ['Plus', '/plus/'],
+  ['Creators', '/creators/'],
 ];
 // The columns at the bottom of every page.
 export const FOOT = [

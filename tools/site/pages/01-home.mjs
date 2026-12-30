@@ -87,6 +87,11 @@ export default function home({ v }) {
   </ul>
 </section>
 
+<section class="story creators" aria-labelledby="creators-title"><article class="chapter">
+  <div class="stage on-paper">${paper('layers', { colour: 'plum', outer: 0.62 })}${phone({ shot: 'creator-story', alt: 'An Instagram story of a climber, with their day from ClimbPals on it: hardest V4, 7 climbs, 7 sent.' })}</div>
+  <div class="words"><h2 class="wide h1" id="creators-title">100 creators wanted</h2><p class="lead">Post your climbing day on your story and mention us. The first 100 get 3 months of Plus, free.</p><a class="btn primary" href="/creators/">See how to join</a></div>
+</article></section>
+
 <section class="places on-paper">
   ${paper('stacks', { colour: 'blue', lo: 0, hi: 0.86 })}
   <div class="wrap"><div class="card">

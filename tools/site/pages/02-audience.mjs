@@ -41,32 +41,44 @@ ${closing('Try it for a month', 'Get ClimbPals, then open Plus from your profile
   };
 }
 
+/** The creator program. SPOTS is how many get the free months; change FULL to true once they're gone. */
+const SPOTS = 100, FULL = false;
 function creators() {
   const faq = [
-    ['Do I need a lot of followers?', 'No. We look for people who love climbing and film it, not for a number.'],
-    ['Do I have to make a video?', 'No. Use the app first. If you like it and want to make something with us, tell us.'],
-    ['Where are you looking first?', 'Toronto, Vancouver and New York. If you climb somewhere else, write to us anyway.'],
+    ['Do I need a lot of followers?', 'No. If you climb and post about it, you’re who we’re looking for. Your account only has to be public, so we can see your story.'],
+    ['What does my story need?', 'A real climbing day you logged, one of the share designs on it, and a mention of @climbpals.app. It stays up for its full 24 hours.'],
+    ['Do I have to say I get Plus for it?', 'Yes, in your own words. “Thanks ClimbPals for the Plus” is enough.'],
+    ['Do I have to say nice things?', 'No. Post your day as it was. If something in the app annoys you, tell us.'],
+    ['What happens after the 3 months?', 'Plus turns off by itself. We never ask for a card, and everything you logged stays.'],
+    ['I already pay for Plus. Can I join?', 'Yes. Cancel your plan in your Apple settings first, so you don’t pay for the months you get from us.'],
+    ['Can I join with Android?', 'Not yet. ClimbPals is on iPhone for now, and the Android version is on its way.'],
+    ['Where can I ask something else?', `Send us a message on <a class="link" href="${INSTAGRAM}" rel="noopener">Instagram</a>, or write to <a class="link" href="${mail('ClimbPals creators')}">${EMAIL}</a>.`],
   ];
+  const step = (n, h, p, shot, alt) => `<li><div class="stage on-paper">${paper(['ridges', 'layers', 'domes'][n - 1], [{ colour: 'plum', top: 0.3 }, { colour: 'plum', outer: 0.62 }, { colour: 'plum', density: 0.72 }][n - 1])}${phone({ shot, alt })}</div><h3><span class="wide">${n}</span>${h}</h3><p>${p}</p></li>`;
   return {
-    path: '/creators/', title: 'Creators', hero: true, description: 'You film your climbing. We give you a year of ClimbPals and share what you make. How to work with ClimbPals as a climbing creator.',
-    schema: [crumbs([['ClimbPals', '/'], ['Creators', '/creators/']]), faqSchema(faq)],
-    body: hero({ art: 'layers', h: 'Film your climbing with us', p: 'Climb, log it, and put the day over your own video. When we work together, you get a year of the app from us.', cta: `<a class="btn primary" href="${mail('Creating with ClimbPals')}">Write to us</a><a class="btn quiet" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a>`, shot: 'share-templates', alt: 'Share designs in ClimbPals: a climbing day as stickers for a story.' }).replace('data-colour="teal"', 'data-colour="plum"') + `
-<section class="facts wrap"><h2 class="wide h2">What you get</h2>
-  <dl><div><dt>In Canada</dt><dd>A year of <b>Host</b>, which includes Plus. Normally ${PLANS.host.year}.</dd></div>
-  <div><dt>Anywhere else</dt><dd>A year of <b>Plus</b>. Normally ${PLANS.plus.year}.</dd></div>
-  <div><dt>Our feed</dt><dd>We share videos we love with everyone who follows <a class="link" href="${INSTAGRAM}" rel="noopener">@climbpals.app</a>.</dd></div>
-  <div><dt>A say in the app</dt><dd>You talk to the people who build it. Tell us what’s missing.</dd></div></dl>
+    path: '/creators/', title: `Creators: the first ${SPOTS}`, hero: true, description: `Post your climbing day on your Instagram story and mention @climbpals.app. The first ${SPOTS} climbing creators get 3 months of ClimbPals Plus, free.`,
+    schema: [crumbs([['ClimbPals', '/'], ['Creators', '/creators/']]), faqSchema(faq.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]))],
+    body: hero({ art: 'layers', h: `${SPOTS} creators wanted`, p: `Post your climbing day on your story. ${FULL ? 'All the spots are taken for now.' : `The first ${SPOTS} get 3 months of Plus, free.`}`, cta: `<a class="btn primary" href="#how">See how it works</a><a class="btn quiet" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a>`, shot: 'creator-story', alt: 'An Instagram story of a climber on an overhang, with their day from ClimbPals on it: hardest V4, 7 climbs, 7 sent, 18 tries.' }).replace('data-colour="teal"', 'data-colour="plum"') + `
+<section class="flow wrap" id="how"><h2 class="wide h2">How to join</h2>
+  <ol>
+    ${step(1, 'Log your climbs', 'Open your day, tap Share, and pick a design.', 'share-templates', 'The Share page in ClimbPals, with a choice of designs for the day.')}
+    ${step(2, 'Add it to your story', 'Put it over your own photo or video. Mention @climbpals.app.', 'creator-editor', 'Making a story in Instagram: the day’s numbers over a climbing photo, with a mention of @climbpals.app.')}
+    ${step(3, 'Get your Plus', 'DM us your ClimbPals username. We turn on 3 months of Plus.', 'creator-ticket', 'A story with the ticket design from ClimbPals Plus: Wednesday, December 30, climb day, 7 climbs.')}
+  </ol>
+  <div class="cta">${storeButton()}</div>
 </section>
-<section class="story">
-  ${chapter({ h: 'Your day, over your video', p: 'Log the session, tap Share, and pick a design. Copy it onto your reel, or send it straight to your story.', shot: 'share', alt: 'A V4 day at Basecamp Climbing as a paper card in the feed.', art: 'ridges', o: { colour: 'amber', top: 0.3 }, more: ['How to share your climbing', '/guides/share-your-climbing-recap/'] })}
-  ${chapter({ h: 'Bring people to the wall', p: 'Host a session at your gym and post it. People who watch you can join and climb with you.', shot: 'session', alt: 'A session in ClimbPals with the people going.', art: 'domes', o: { colour: 'purple', density: 0.72 }, more: ['How to host a meetup', '/guides/how-to-host-a-climbing-meetup/'] })}
+<section class="facts three wrap"><h2 class="wide h2">What you get</h2>
+  <dl><div><dt>3 months of Plus</dt><dd>Five more share designs like the ticket, every grade, your skills and the full recap. Normally ${PLANS.plus.month} a month.</dd></div>
+  <div><dt>Our story</dt><dd>We share the stories we love with everyone who follows <a class="link" href="${INSTAGRAM}" rel="noopener">@climbpals.app</a>.</dd></div>
+  <div><dt>A say in the app</dt><dd>You talk to the person who builds it. Tell us what’s missing.</dd></div></dl>
 </section>
+<section class="offer wrap"><div class="card"><h2 class="wide h2">10,000 followers or more? Get a year</h2><p class="lead">Post a reel about ClimbPals and send it to us. You get a year of Plus, or a year of Host if you’re in Canada.</p><a class="btn primary" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a></div></section>
 <section class="also wrap"><h2 class="wide h2">Ideas that work well</h2>
-  <ol class="steps"><li><b>One session, start to finish.</b> Warm up, project, send, and the day’s card at the end.</li><li><b>How to use it.</b> Log a climb, find a session, share a day. Thirty seconds is enough.</li><li><b>Climb with someone new.</b> Join a session through the app and film who you meet.</li><li><b>A month in review.</b> Your recap, with the climbs behind the numbers.</li></ol>
+  <ol class="steps"><li><b>One session, start to finish.</b> Warm up, project, send, and your day’s numbers at the end.</li><li><b>The climb that won.</b> Your tries on it, and what you’ll change next time.</li><li><b>Climb with someone new.</b> Join a session through the app and film who you meet, if they’re happy to be filmed.</li><li><b>A month in review.</b> Your recap, with the climbs behind the numbers.</li></ol>
   <a class="more" href="/guides/how-to-become-a-climbpals-creator/">Read the full guide</a>
 </section>
 ${faqList('Questions from creators', faq)}
-${closing('Say hi', 'Tell us where you climb and send one video you like.', `<a class="btn primary" href="${mail('Creating with ClimbPals')}">Write to us</a>`)}`,
+${closing('Your next climb counts', 'Log it, post it, and mention us.')}`,
   };
 }
 
