@@ -33,7 +33,7 @@ const faq = [
   ['I’m new to climbing. Is it for me?', 'Yes. Log from your very first climb, and filter sessions by grade to find ones at your level.'],
   ['Can I use it for outdoor climbing?', 'Yes. Pick Outdoors or Hike instead of a gym, and drop a pin.'],
   ['Which phones does it work on?', 'iPhone, for now. The Android version is on its way.'],
-  ['What if my gym isn’t in the app?', 'Tell us from the gym search with “Can’t find your gym?”. We check it and add it.'],
+  ['What if my gym isn’t in the app?', '<a class="link" href="/gym/">Tell us which one</a>, here or from the gym search in the app. We check it and add it.'],
   ['How do you keep it safe?', 'ClimbPals is for people 18 and older. You can block or report anyone at any time, and we review reports within 24 hours.'],
   ['Does ClimbPals tell me how to train?', 'No. Your stats show what you logged, as numbers. How hard and how often you climb is up to you.'],
 ];
@@ -59,7 +59,7 @@ export default function home({ v }) {
     <div><dt>climbing gyms to pick from</dt><dd class="wide num">${COUNT.gyms}</dd></div>
     <div><dt>countries</dt><dd class="wide num">${COUNT.countries}</dd></div>
     <div><dt>follow us on <a class="link" href="${INSTAGRAM}" rel="noopener">Instagram</a></dt><dd class="wide num">17K+</dd></div>
-    <div><dt>to log, post and host sessions</dt><dd class="wide num">$0</dd></div>
+    <div><dt>to log, post and host sessions</dt><dd class="wide num">FREE</dd></div>
   </dl>
 </section>
 

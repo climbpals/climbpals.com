@@ -48,16 +48,98 @@
     });
   });
 
-  /* Find a city: filters links that are already on the page. */
-  $$('[data-find]').forEach(function (box) {
-    var input = $('input', box), list = $(box.dataset.find), items = $$('[data-name]', list), none = $('.none', list), fold = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
-    items.forEach(function (i) { i.__n = fold(i.dataset.name); }); box.hidden = false;
-    function run() {
-      var q = fold(input.value.trim()), n = 0;
-      items.forEach(function (i) { var on = q ? i.__n.split('|').some(function (w) { return w.indexOf(q) === 0 || w.indexOf(' ' + q) > 0; }) : !i.dataset.more; i.hidden = !on; if (on) n++; });
-      if (none) none.hidden = n > 0;
+  /* Find a gym: by name, city or country, or the closest ones. The list is fetched the first time someone searches; where they are never leaves the page. */
+  var gf = $('#gym-find');
+  if (gf) (function () {
+    var input = $('#q'), nearBtn = $('#near'), found = $('#found'), browse = $('#browse'), say = $('#found-say'), inCities = $('#found-cities'), inGyms = $('#found-gyms'), addLink = $('#found-add'), all = $('#all-cities');
+    var data = null, loading = null, me = null, turn = 0, SHOW = 40;
+    function fold(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+    function load() {
+      return loading || (loading = fetch(gf.dataset.src || '/assets/data/gyms.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        d.gyms.forEach(function (g) { g.n = ' ' + fold(g[0]); g.t = g.n + ' ' + fold(g[1]) + ' ' + fold(d.countries[g[2]][0]); });
+        d.cities.forEach(function (c) { c.n = ' ' + fold(c[0]); }); d.countries.forEach(function (c) { c.n = ' ' + fold(c[0]); });
+        return (data = d);
+      }).catch(function (e) { loading = null; throw e; }));
     }
-    input.addEventListener('input', run); box.addEventListener('submit', function (e) { e.preventDefault(); var a = items.filter(function (i) { return !i.hidden; })[0]; a = a && (a.matches('a') ? a : $('a', a)); if (a && input.value.trim()) location.href = a.href; }); run();
+    function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+    function count(n) { return n.toLocaleString('en-US') + (n === 1 ? ' gym' : ' gyms'); }
+    function place(name, note, href) { var li = el('li'), a = el('a'); a.href = href; a.appendChild(el('b', name)); a.appendChild(el('span', note)); li.appendChild(a); return li; }
+    function km(g) { var r = Math.PI / 180, x = (g[6] - me.lng) * r * Math.cos((g[5] + me.lat) / 2 * r), y = (g[5] - me.lat) * r; return Math.hypot(x, y) * 6371; }
+    function gym(g, d) {
+      var li = el('li'), a = el('a', undefined, 'hit'), act = el('p', undefined, 'act'); a.href = data.pages[g[3]] + '#' + g[4];
+      a.appendChild(el('h3', g[0])); a.appendChild(el('p', [g[1], data.countries[g[2]][0]].filter(function (x, i, l) { return x && l.indexOf(x) === i; }).join(', ') + (d === undefined ? '' : ' · ' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km')));
+      if (g[7]) { act.appendChild(el('span', 'Bouldering', 'tag')); a.appendChild(act); } li.appendChild(a); return li;
+    }
+    function run() {
+      var typed = input.value.trim(), q = fold(typed), mine = ++turn, on = !!(q || me);
+      if (history.replaceState) history.replaceState(null, '', q ? '?q=' + encodeURIComponent(typed) : location.pathname);
+      if (!on) { found.hidden = true; browse.hidden = false; return; }
+      load().then(function () {
+        if (mine !== turn) return;
+        var words = q.split(' ').map(function (w) { return ' ' + w; }), full = ' ' + q, cs = [], hits;
+        if (q && !me) {
+          data.countries.forEach(function (c) { if (c.n.indexOf(full) === 0) cs.push([c[0], count(c[2]), c[1], 1e6]); });
+          data.cities.forEach(function (c) { if (c.n.indexOf(full) === 0) cs.push([c[0], count(c[3]) + ' · ' + data.countries[c[1]][0], c[2], c[3]]); });
+          cs.sort(function (a, b) { return b[3] - a[3]; });
+        }
+        hits = data.gyms.filter(function (g) { return (!q || words.every(function (w) { return g.t.indexOf(w) >= 0; })) && (!me || g[5] || g[6]); }).map(function (g) {
+          return me ? [km(g), g] : [g.n.indexOf(full) === 0 ? 0 : g.n.indexOf(full) > 0 ? 1 : words.every(function (w) { return g.n.indexOf(w) >= 0; }) ? 2 : 3, g];
+        }).sort(function (a, b) { return a[0] - b[0] || (a[1][0] < b[1][0] ? -1 : 1); });
+        inCities.textContent = ''; inGyms.textContent = '';
+        cs.slice(0, 8).forEach(function (c) { inCities.appendChild(place(c[0], c[1], c[2])); }); inCities.hidden = !cs.length;
+        hits.slice(0, SHOW).forEach(function (h) { inGyms.appendChild(gym(h[1], me ? h[0] : undefined)); });
+        say.textContent = !hits.length ? 'No gym called “' + typed + '” yet.' : me ? (q ? 'Closest to you, for “' + typed + '”.' : 'Closest to you.') : count(hits.length) + (hits.length > SHOW ? '. Here are the first ' + SHOW + '.' : '.');
+        addLink.href = '/gym/' + (q ? '?name=' + encodeURIComponent(typed) : '');
+        found.hidden = false; browse.hidden = true;
+      }).catch(function () { if (mine === turn) { say.textContent = 'The gym list didn’t load. Check your connection and try again.'; inCities.textContent = inGyms.textContent = ''; found.hidden = false; } });
+    }
+    var wait; input.addEventListener('focus', function () { load().catch(function () {}); }, { once: true });
+    input.addEventListener('input', function () { clearTimeout(wait); wait = setTimeout(run, 90); });
+    gf.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(wait); run(); input.blur(); });
+    function nearOff() { me = null; nearBtn.setAttribute('aria-pressed', 'false'); }
+    nearBtn.addEventListener('click', function () {
+      if (me) { nearOff(); return run(); }
+      nearBtn.disabled = true; load().catch(function () {});
+      navigator.geolocation.getCurrentPosition(function (p) { nearBtn.disabled = false; me = { lat: p.coords.latitude, lng: p.coords.longitude }; nearBtn.setAttribute('aria-pressed', 'true'); run(); },
+        function (e) { nearBtn.disabled = false; browse.hidden = false; found.hidden = false; inCities.textContent = inGyms.textContent = ''; say.textContent = e.code === 1 ? 'Your browser didn’t share where you are. Type your city instead.' : 'We couldn’t find where you are. Type your city instead.'; }, { maximumAge: 600000, timeout: 12000 });
+    });
+    if (!navigator.geolocation) nearBtn.hidden = true;
+    browse.classList.add('short'); all.hidden = false; all.addEventListener('click', function () { browse.classList.remove('short'); all.hidden = true; });
+    gf.hidden = false;
+    var start = new URLSearchParams(location.search).get('q'); if (start) { input.value = start; run(); }
+  })();
+
+  /* Can't find your gym? Sends to the gym-request function in the app's backend, which saves it and tells support. A copy of the site on this computer sends to the local one. */
+  var ask = $('#ask');
+  if (ask) (function () {
+    var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:56321/functions/v1/gym-request' : 'https://nhbdwcbptxvlyqjapabj.supabase.co/functions/v1/gym-request';
+    var sent = $('#sent'), status = $('#ask-status'), button = $('button[type=submit]', ask), F = ['name', 'city', 'details', 'note'], text = $('#sent-text'), first = text.textContent;
+    var WORDS = { name_required: ['name', 'Add the gym’s name.'], name_too_long: ['name', 'Keep the name under 120 characters.'], city_required: ['city', 'Add the city it’s in.'], city_too_long: ['city', 'Keep the city under 80 characters.'],
+      details_too_long: ['details', 'Keep the address or link under 500 characters.'], note_too_long: ['note', 'Keep the note under 500 characters.'], slow_down: [null, 'That’s 5 gyms today. Send more tomorrow.'], busy: [null, 'Lots of gyms came in today. Try again tomorrow.'] };
+    function say(t, field) { status.textContent = t || ''; F.forEach(function (k) { var e = ask.elements[k]; if (t && k === field) { e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', 'ask-status'); } else { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); } }); if (t && field) ask.elements[field].focus(); }
+    function value(k) { return ask.elements[k].value.trim(); }
+    function busy(on) { button.disabled = on; button.textContent = on ? 'Sending…' : 'Send'; F.forEach(function (k) { ask.elements[k].readOnly = on; }); }
+    ask.addEventListener('input', function () { if (status.textContent) say(''); });
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault(); if (button.disabled) return;
+      if (value('name').length < 2) return say(WORDS.name_required[1], 'name');
+      if (!value('city')) return say(WORDS.city_required[1], 'city');
+      busy(true); say('');
+      var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal, body: JSON.stringify({ name: value('name'), city: value('city'), details: value('details'), note: value('note'), website: ask.elements.trap.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (r.ok) return done(b && b.status === 'already_sent'); var w = WORDS[b && b.error]; say(w ? w[1] : 'It didn’t send. What you typed is still here: try again in a moment.', w && w[0]); }); },
+          function () { say(navigator.onLine === false ? 'You’re offline. What you typed is still here: send it once you’re back.' : 'It didn’t send. What you typed is still here: try again in a moment.'); })
+        .then(function () { clearTimeout(timer); busy(false); });
+    });
+    function done(already) { text.textContent = already ? 'You told us about this one already. It’s on our list.' : first; ask.reset(); ask.hidden = true; sent.hidden = false; sent.focus(); }
+    $('#again').addEventListener('click', function () { sent.hidden = true; ask.hidden = false; say(''); ask.elements.name.focus(); });
+    var name = new URLSearchParams(location.search).get('name'); if (name) ask.elements.name.value = name.slice(0, 120);
+  })();
+
+  /* Guides: show one topic. */
+  $$('.topics').forEach(function (bar) {
+    var cards = $$('[data-group]', bar.parentNode), keys = $$('button', bar); bar.hidden = false;
+    keys.forEach(function (k) { k.addEventListener('click', function () { keys.forEach(function (o) { o.setAttribute('aria-pressed', String(o === k)); }); var seen = 0; cards.forEach(function (c) { var on = !k.dataset.topic || c.dataset.group === k.dataset.topic; c.hidden = !on; c.classList.toggle('first', on && !seen); if (on) seen++; }); }); });
   });
 
   /* Grade converter */

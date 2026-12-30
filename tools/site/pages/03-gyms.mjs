@@ -1,7 +1,9 @@
 // Gyms: all countries, one page a country, one page a city with three gyms or more. And the grade converter.
 import { EMAIL } from '../config.mjs';
 import { paper, storeButton, crumbs, esc, attr } from '../layout.mjs';
-import { countries, cities, near, FIRST, COUNT } from '../gyms.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { gyms, slug, countries, cities, near, FIRST, COUNT } from '../gyms.mjs';
 import { closing, faqList, faqSchema } from '../parts.mjs';
 
 const n = (x, one, many) => `${x.toLocaleString('en-US')} ${x === 1 ? one : many}`;
@@ -12,8 +14,11 @@ const top = ({ trail, h, p, extra = '' }) => `<section class="page-top on-paper"
 </section>`;
 const map = (g) => `https://maps.apple.com/?q=${encodeURIComponent(g.name)}${g.lat || g.lng ? `&amp;ll=${g.lat},${g.lng}` : `&amp;near=${encodeURIComponent(g.city || g.country)}`}`;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'Website'; } };
-const row = (g, withCity) => `<li><h3>${esc(g.name)}</h3><p>${esc([g.address, withCity && !g.address.includes(g.city) ? g.city : ''].filter(Boolean).join(', ')) || (g.city ? esc(g.city) : 'See the map for the place')}</p><p class="act">${g.b ? '<span class="tag">Bouldering</span>' : ''}${g.web ? `<a class="link" href="${attr(g.web)}" rel="nofollow noopener">${esc(host(g.web))}</a>` : ''}<a class="link" href="${map(g)}" rel="nofollow noopener" aria-label="Map of ${attr(g.name)}">Map</a></p></li>`;
-const credit = `<p class="fine credit">The list is made from <a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>, <a class="link" href="https://github.com/aNorrah/OpenClimbingDatasets" rel="noopener">OpenClimbingDatasets</a> and <a class="link" href="https://overturemaps.org" rel="noopener">Overture Maps</a>, and can be out of date. Check the gym’s own website before you go. Something wrong or missing? Write to <a class="link" href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
+// Every gym has its own spot on its page (#g-name), so search can take people straight to it.
+const taken = new Set();
+for (const g of gyms) { const base = `g-${slug(g.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gym'}`; let id = base, i = 2; while (taken.has(g.cc + id)) id = `${base}-${i++}`; taken.add(g.cc + id); g.id = id; }
+const row = (g, withCity) => `<li id="${g.id}"><h3>${esc(g.name)}</h3><p>${esc([g.address, withCity && !g.address.includes(g.city) ? g.city : ''].filter(Boolean).join(', ')) || (g.city ? esc(g.city) : 'See the map for the place')}</p><p class="act">${g.b ? '<span class="tag">Bouldering</span>' : ''}${g.web ? `<a class="link" href="${attr(g.web)}" rel="nofollow noopener">${esc(host(g.web))}</a>` : ''}<a class="link" href="${map(g)}" rel="nofollow noopener" aria-label="Map of ${attr(g.name)}">Map</a></p></li>`;
+const credit = `<p class="fine credit">The list is made from <a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>, <a class="link" href="https://github.com/aNorrah/OpenClimbingDatasets" rel="noopener">OpenClimbingDatasets</a> and <a class="link" href="https://overturemaps.org" rel="noopener">Overture Maps</a>, and can be out of date. Check the gym’s own website before you go. A gym missing? <a class="link" href="/gym/">Tell us</a>. Something wrong? Write to <a class="link" href="mailto:${EMAIL}">${EMAIL}</a>.</p>`;
 const PALS = ['koala', 'red-panda', 'sloth', 'snow-leopard', 'tree-frog', 'squirrel', 'giant-panda', 'monkey', 'gecko', 'bighorn-sheep'];
 const get = (where) => `<section class="get-app wrap"><div class="card"><img class="sit" src="/assets/mascots/${PALS[[...where].reduce((a, c) => a + c.charCodeAt(0), 0) % PALS.length]}.png" width="160" height="160" alt="" loading="lazy"><h2 class="wide h2">Climbing in ${esc(where)}?</h2><p class="lead">Log your climbs at any of these gyms, and find or host a session there.</p>${storeButton()}</div></section>`;
 const list = (gyms, path) => ({ '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: gyms.length, itemListElement: gyms.slice(0, 60).map((g, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ExerciseGym', name: g.name, ...(g.web ? { url: g.web } : {}), address: { '@type': 'PostalAddress', ...(g.address ? { streetAddress: g.address } : {}), ...(g.city ? { addressLocality: g.city } : {}), addressCountry: g.cc }, ...(g.lat || g.lng ? { geo: { '@type': 'GeoCoordinates', latitude: g.lat, longitude: g.lng } } : {}) } })) });
@@ -24,16 +29,19 @@ function index() {
   return {
     path: '/gyms/', title: 'Climbing gyms by city', hero: true, description: `Find a climbing gym near you: ${COUNT.gyms} gyms in ${COUNT.exactCountries} countries, by city, with addresses and websites.`,
     schema: [crumbs([['ClimbPals', '/'], ['Gyms', '/gyms/']])],
-    body: `${top({ h: 'Climbing gyms by city', p: `${COUNT.exact.toLocaleString('en-US')} gyms in ${COUNT.exactCountries} countries.`, extra: '<form class="find" data-find="#cities" hidden role="search"><label class="sr" for="city">City or country</label><input id="city" type="search" placeholder="City or country" autocomplete="off" enterkeyhint="go"></form>' })}
-<section class="cities wrap" id="cities"><h2 class="wide h2">Cities</h2>
-  <ul class="grid-links">${[...FIRST, ...big.filter((c) => !firsts.has(c))].map((c, i) => `<li data-name="${attr(c.name + '|' + c.country.name)}"${i >= 48 ? ' data-more="1"' : ''}><a href="${c.path}"><b>${esc(c.name)}</b><span>${n(c.gyms.length, 'gym', 'gyms')}${(firsts.has(c) && !['Hong Kong', c.country.name].includes(c.name)) || cities.some((o) => o !== c && o.name === c.name) ? ` · ${esc(c.country.name)}` : ''}</span></a></li>`).join('')}
-  <li class="none" hidden>No city page with that name yet. Look under its country below.</li></ul>
+    body: `${top({ h: 'Find your climbing gym', p: `${COUNT.exact.toLocaleString('en-US')} gyms in ${COUNT.exactCountries} countries.`, extra: `<form class="find gym-find" id="gym-find" hidden role="search"><label class="sr" for="q">Gym, city or country</label><input id="q" type="search" placeholder="Gym, city or country" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn quiet" type="button" id="near" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg>Near me</button></form>` })}
+<section class="gyms wrap" id="found" hidden><p class="lead" id="found-say" role="status"></p><ul class="grid-links" id="found-cities"></ul><ul class="gym-list" id="found-gyms"></ul>
+  <div class="missing"><p class="lead">Can’t find your gym?</p><a class="btn quiet" id="found-add" href="/gym/">Tell us</a></div>
+  <p class="fine">© <a class="link" href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, OpenClimbingDatasets and Overture Maps.</p></section>
+<div id="browse"><section class="cities wrap" id="cities"><h2 class="wide h2">Cities</h2>
+  <ul class="grid-links">${[...FIRST, ...big.filter((c) => !firsts.has(c))].map((c, i) => `<li ${i >= 48 ? ' class="more-city"' : ''}><a href="${c.path}"><b>${esc(c.name)}</b><span>${n(c.gyms.length, 'gym', 'gyms')}${(firsts.has(c) && !['Hong Kong', c.country.name].includes(c.name)) || cities.some((o) => o !== c && o.name === c.name) ? ` · ${esc(c.country.name)}` : ''}</span></a></li>`).join('')}</ul>
+  <button class="btn quiet" type="button" id="all-cities" hidden>All ${cities.length} cities</button>
 </section>
 <section class="cities wrap"><h2 class="wide h2">Countries</h2>
   <ul class="grid-links">${countries.map((c) => `<li><a href="${c.path}"><b>${esc(c.name)}</b><span>${n(c.gyms.length, 'gym', 'gyms')}</span></a></li>`).join('')}</ul>
   ${credit}
-</section>
-${closing('Yours isn’t here?', 'Tell us from the gym search in the app, and we’ll add it.')}`,
+</section></div>
+${closing('Yours isn’t here?', 'Tell us which gym is missing. We check it, then add it.', '<a class="btn primary" href="/gym/">Add your gym</a>')}`,
   };
 }
 function country(c) {
@@ -95,4 +103,31 @@ ${faqList('Questions about grades', faq)}
 ${closing('Log it in the grade you know', 'ClimbPals shows your climbs in V grades or Font.')}`,
   };
 }
-export default () => [index(), ...countries.map(country), ...cities.map(cityPage), converter()];
+// "Can't find your gym?": the same questions as in the app, sent to the same list (gym-request function, docs/gym-requests.md in the app repo).
+const add = () => ({
+  path: '/gym/', title: 'Can’t find your gym?', description: 'Tell us which climbing gym is missing. We check each one, then add it to ClimbPals and this website.', main: 'class="doc"',
+  schema: [crumbs([['ClimbPals', '/'], ['Gyms', '/gyms/'], ['Add a gym', '/gym/']])],
+  body: `  <div class="wrap"><a class="back" href="/gyms/">← Gyms</a>
+    <h1>Can’t find your gym?</h1>
+    <p class="intro">Tell us which one is missing. We check it, then add it.</p>
+    <form class="ask" id="ask" novalidate>
+      <label class="field"><span>Gym name</span><input name="name" maxlength="120" autocomplete="off" autocapitalize="words" spellcheck="false" required></label>
+      <label class="field"><span>City</span><input name="city" maxlength="80" autocomplete="address-level2" autocapitalize="words" required></label>
+      <label class="field"><span>Address or website <em>optional</em></span><input name="details" maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Street, or a link to the gym"></label>
+      <label class="field"><span>Note <em>optional</em></span><textarea name="note" maxlength="500" rows="3" placeholder="Anything that helps us find it"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="trap" tabindex="-1" autocomplete="off"></label></div>
+      <p class="status" id="ask-status" role="status"></p>
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <div class="sent" id="sent" tabindex="-1" hidden><img src="/assets/mascots/gecko.png" width="160" height="160" alt=""><h2>Thanks. We’ll check it.</h2><p id="sent-text">Then it shows up in the app’s gym search and here.</p><button class="btn quiet" type="button" id="again">Add another gym</button></div>
+  </div>`,
+});
+// What the search on /gyms/ looks through: [name, city, country number, page number, spot, lat, lng, bouldering].
+function searchData(ROOT) {
+  const pages = [], at = new Map(), cs = countries.map((c) => c.name), no = new Map(countries.map((c, i) => [c.cc, i])), ofCity = new Map(cities.map((c) => [c.country.cc + c.name, c]));
+  const g = gyms.map((x) => { const p = (ofCity.get(x.cc + x.city) || countries[no.get(x.cc)]).path; if (!at.has(p)) { at.set(p, pages.length); pages.push(p); } return [x.name, x.city, no.get(x.cc), at.get(p), x.id, +(+x.lat).toFixed(3), +(+x.lng).toFixed(3), x.b ? 1 : 0]; });
+  const file = path.join(ROOT, 'assets/data/gyms.json'), text = JSON.stringify({ countries: cs.map((n, i) => [n, countries[i].path, countries[i].gyms.length]), cities: cities.map((c) => [c.name, no.get(c.country.cc), c.path, c.gyms.length]), pages, gyms: g });
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) fs.writeFileSync(file, text);
+}
+export default ({ ROOT }) => (searchData(ROOT), [index(), add(), ...countries.map(country), ...cities.map(cityPage), converter()]);

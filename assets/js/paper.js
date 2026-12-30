@@ -191,8 +191,11 @@
   }
   var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
-  function build(el, animate) {
-    var box = el.getBoundingClientRect(); if (box.width < 2 || box.height < 2) return null;
+  function rest(n) { var x = 0, y = 0; for (; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x: x, y: y }; }
+
+  // same: draw it exactly as it was, even if the page around it has moved since (the end of an opening).
+  function build(el, animate, same) {
+    var box = (same && el.__box) || el.getBoundingClientRect(); if (box.width < 2 || box.height < 2) return null;
     var o = options(el), kind = el.dataset.paper, make = MAKE[kind]; if (!make) return null;
     // One paper unit on screen: as fine as the recap on a phone, a little coarser on a wide screen.
     var u = o.density || clamp(box.width / 3200, 0.36, 0.5), W = box.width / u, H = box.height / u;
@@ -200,7 +203,9 @@
     if (o.outer) o.outer = o.outer * Math.min(1500 / u, Math.max(W, H));            // given as a part of the longer side
     // The middle can sit on something on the page (data-anchor="#phone"), at a part of its height (data-ay).
     var on = el.dataset.anchor && document.querySelector(el.dataset.anchor);
-    if (on) { var q = on.getBoundingClientRect(), ay = el.dataset.ay === undefined ? 0.5 : +el.dataset.ay; o.cx = (q.left + q.width / 2 - box.left) / box.width; o.cy = (q.top + q.height * ay - box.top) / box.height; }
+    // Measured where it rests, not where it is while it slides in: otherwise the paper jumps when the opening ends.
+    if (on) { var q = rest(on), p = rest(el), ay = el.dataset.ay === undefined ? 0.5 : +el.dataset.ay; o.cx = (q.x + on.offsetWidth / 2 - p.x) / box.width; o.cy = (q.y + on.offsetHeight * ay - p.y) / box.height; }
+    if (same && el.__mid) { o.cx = el.__mid[0]; o.cy = el.__mid[1]; } else { el.__box = { width: box.width, height: box.height }; el.__mid = on ? [o.cx, o.cy] : null; }
     var groups = make(RAMP[o.colour] || RAMP.year, W, H, o);
     el.textContent = ''; el.style.setProperty('--grain', f(270 * u) + 'px');
     var last = 0, frag = document.createDocumentFragment();
@@ -222,7 +227,7 @@
     if (el.__paper) return; el.__paper = true;
     var mode = el.dataset.play, animate = (mode === 'load' || mode === 'view') && !still.matches && !document.documentElement.classList.contains('no-intro-' + mode);
     var size = build(el, animate), timer, seen = false;
-    function settle() { el.classList.remove('is-waiting', 'is-playing'); size = build(el, false) || size; el.dispatchEvent(new CustomEvent('paper:done')); }
+    function settle() { el.classList.remove('is-waiting', 'is-playing'); size = build(el, false, true) || size; el.dispatchEvent(new CustomEvent('paper:done')); }
     function play() {
       if (seen) return; seen = true;
       el.classList.remove('is-waiting'); el.classList.add('is-playing'); el.dispatchEvent(new CustomEvent('paper:play'));
@@ -248,10 +253,16 @@
       }).observe(el);
     }
   }
+  // The headline's own letters first (at most 0.6 s): they decide where the phone stands, and the paper is centred on it.
+  function lettered(go, el) {
+    var done = false, once = function () { if (!done) { done = true; go(el); } };
+    if (!document.fonts || !document.fonts.load) return once();
+    document.fonts.load('40px "Climbpals Wide"').then(once, once); setTimeout(once, 600);
+  }
   // Paper that opens with the page is drawn at once; the rest shortly before it scrolls into view.
   function all() {
     var list = document.querySelectorAll('[data-paper]'), soon = 'IntersectionObserver' in window && new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { soon.unobserve(x.target); mount(x.target); } }); }, { rootMargin: '90% 0px' });
-    for (var i = 0; i < list.length; i++) { if (soon && list[i].dataset.play !== 'load') soon.observe(list[i]); else mount(list[i]); }
+    for (var i = 0; i < list.length; i++) { if (soon && list[i].dataset.play !== 'load') soon.observe(list[i]); else lettered(mount, list[i]); }
   }
   window.ClimbPalsPaper = { mount: mount, all: all, RAMP: RAMP, mix: mix };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();

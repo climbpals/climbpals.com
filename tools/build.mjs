@@ -9,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { page } from './site/layout.mjs';
-import { ORIGIN, TODAY } from './site/config.mjs';
+import { ORIGIN } from './site/config.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'tools/site');
@@ -47,7 +47,7 @@ for (const p of pages) {
 
 // 3. For search engines.
 const listed = pages.filter((p) => !p.noindex && !p.path.endsWith('.html'));
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${ORIGIN}${encodeURI(p.path)}</loc><lastmod>${p.updated || TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `  <url><loc>${ORIGIN}${encodeURI(p.path)}</loc>${p.updated ? `<lastmod>${p.updated}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log(`${pages.length} pages (${wrote} files written, ${same} unchanged)`);
 

@@ -3,10 +3,12 @@ import { ORIGIN, EMAIL } from '../config.mjs';
 import { phone, paper, storeButton, crumbs, attr } from '../layout.mjs';
 import { city } from '../gyms.mjs';
 import { GRADES } from './03-gyms.mjs';
+import fs from 'node:fs';
+import { posts } from '../posts.mjs';
 
 const shot = (s, alt, art = 'layers', o = {}) => `<div class="shot on-paper">${paper(art, o)}${phone({ shot: s, alt, cls: 'flat', sizes: '240px' })}</div>`;
 const toronto = city('canada', 'toronto');
-const DATE = '2026-12-29', LONG = 'December 29, 2026';
+const DATE = '2026-12-29';
 
 export const guides = [
   { slug: 'how-to-log-a-climbing-session', group: 'Use the app', title: 'How to log a climbing session', sum: 'Log your climbs in ClimbPals, from the first tap to the finished day.', next: ['share-your-climbing-recap', 'v-grades-and-font-grades-compared', 'your-first-bouldering-session'], body: () => `
@@ -67,31 +69,38 @@ export const guides = [
 <section><h2 id="ideas">What to film</h2><ul><li><b>One session, start to finish.</b> End on the day’s card.</li><li><b>One feature, thirty seconds.</b> How you log, how you find a session, how you share.</li><li><b>Climbing with someone new.</b> Join a session and film it, if they’re happy to be filmed.</li><li><b>Your month.</b> The recap, and the climbs behind the numbers.</li></ul><p>Ask before you film other people, and check your gym’s rules on filming.</p></section>
 <section><h2 id="us">Work with us</h2><p>Write to <a href="mailto:${EMAIL}?subject=Creating%20with%20ClimbPals">${EMAIL}</a> with where you climb and one video you like. When we work together you get a year of the app: the Host plan in Canada, Plus everywhere else. A video is welcome, never required. More on the <a href="/creators/">creators page</a>.</p></section>` },
 ];
-// A cover for each guide: one hold on cut paper.
-const COVER = { 'your-first-bouldering-session': ['jug-green', 'layers', 'green'], 'v-grades-and-font-grades-compared': ['crimp-pink', 'stairs', 'plum'], 'find-people-to-climb-with-in-toronto': ['pebble-green', 'stacks', 'blue'], 'how-to-log-a-climbing-session': ['sloper-yellow', 'layers', 'plum'], 'share-your-climbing-recap': ['pinch-blue', 'ridges', 'amber'], 'how-to-host-a-climbing-meetup': ['block-pink', 'layers', 'purple'], 'how-to-run-a-climbing-club': ['jug-blue', 'layers', 'amber'], 'how-to-become-a-climbpals-creator': ['pinch-yellow', 'layers', 'teal'] };
-const cover = ([hold, art, colour]) => `<span class="cover on-paper">${paper(art, { colour, ...(art === 'layers' ? { outer: 0.85, cx: 0.5, cy: 0.5 } : {}), density: 0.3 })}<img src="/assets/holds/${hold}.webp" width="200" height="200" alt="" loading="lazy"></span>`;
-const by = Object.fromEntries(guides.map((g) => [g.slug, g]));
 const GROUPS = ['Start climbing', 'Use the app', 'Host', 'Create'];
-const url = (g) => `/guides/${g.slug}/`;
+const url = (g) => (g.slug === 'grade-converter' ? '/grade-converter/' : `/guides/${g.slug}/`);
+const long = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const photo = (g, eager) => `<img src="/assets/guides/${g.slug}.webp" width="900" height="600" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
-export default function () {
+export default function ({ ROOT }) {
+  // The guides above, and the ones written as text in tools/site/posts. Newest first.
+  const all = [...posts(ROOT, shot).sort((a, b) => b.date.localeCompare(a.date)), ...guides.map((g) => ({ date: DATE, updated: DATE, ...g }))];
+  const by = Object.fromEntries(all.map((g) => [g.slug, g]));
+  for (const g of all) { if (!fs.existsSync(`${ROOT}/assets/guides/${g.slug}.webp`)) throw new Error(`${g.slug}: no cover in assets/guides`); for (const n of g.next) if (!by[n]) throw new Error(`${g.slug}: "next" names ${n}, which isn't a guide`); }
+  const tool = { slug: 'grade-converter', group: 'Start climbing', title: 'Grade converter', sum: 'From V to Font, and back.' };
+  const card = (g, i) => `<li data-group="${g.group}"${i ? '' : ' class="first"'}><a href="${url(g)}">${photo(g, !i)}<div><span>${g.group}</span><h2>${g.title}</h2><p>${g.sum}</p></div></a></li>`;
+  const list = [...all.slice(0, 4), tool, ...all.slice(4)];
   const index = {
-    path: '/guides/', title: 'Climbing guides', hero: true, description: 'Short guides for climbers: your first session, grades, finding people to climb with, hosting a meetup, and using ClimbPals.',
+    path: '/guides/', title: 'Climbing guides', hero: false, description: 'Short guides for climbers: your first session, grades, climbing words, finding people to climb with, hosting a meetup, and using ClimbPals.',
     schema: [crumbs([['ClimbPals', '/'], ['Guides', '/guides/']])],
-    body: `<section class="ridge-top on-paper">${paper('ridges', { colour: 'amber', top: 0.62, play: 'load' })}<div class="wrap"><h1 class="wide h1">Guides</h1><p class="lead">Short answers for climbers, and how to do things in the app.</p></div></section>
-<div class="guides-list wrap">${GROUPS.map((g) => `<section><h2 class="wide h2">${g}</h2><ul>${guides.filter((x) => x.group === g).map((x) => `<li><a href="${url(x)}">${cover(COVER[x.slug])}<div><h3>${x.title}</h3><p>${x.sum}</p></div></a></li>`).join('')}${g === 'Start climbing' ? `<li><a href="/grade-converter/">${cover(['sloper-pink', 'layers', 'plum'])}<div><h3>Grade converter</h3><p>From V to Font, and back.</p></div></a></li>` : ''}</ul></section>`).join('')}</div>`,
+    body: `<section class="stories wrap"><h1 class="wide h1">Guides</h1>
+  <div class="topics" role="group" aria-label="Topic" hidden><button type="button" aria-pressed="true">All</button>${GROUPS.map((g) => `<button type="button" data-topic="${g}" aria-pressed="false">${g}</button>`).join('')}</div>
+  <ul>${list.map(card).join('')}</ul></section>`,
   };
-  return [index, ...guides.map((g) => ({
-    path: url(g), title: g.title, type: 'article', updated: DATE, description: g.sum, main: 'class="doc post guide"',
-    schema: [crumbs([['ClimbPals', '/'], ['Guides', '/guides/'], [g.title, url(g)]]), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.sum, datePublished: DATE, dateModified: DATE, mainEntityOfPage: ORIGIN + url(g), image: ORIGIN + '/assets/og/home.jpg', author: { '@type': 'Organization', name: 'ClimbPals', url: ORIGIN + '/' }, publisher: { '@type': 'Organization', name: 'ClimbPals', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/icon.png' } } }],
+  return [index, ...all.map((g) => ({
+    path: url(g), title: g.title, type: 'article', updated: g.updated, description: g.sum, main: 'class="doc post guide"', image: `/assets/guides/${g.slug}.jpg`, imageAlt: g.title,
+    schema: [crumbs([['ClimbPals', '/'], ['Guides', '/guides/'], [g.title, url(g)]]), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.sum, datePublished: g.date, dateModified: g.updated, mainEntityOfPage: ORIGIN + url(g), image: `${ORIGIN}/assets/guides/${g.slug}.jpg`, author: { '@type': 'Organization', name: 'ClimbPals', url: ORIGIN + '/' }, publisher: { '@type': 'Organization', name: 'ClimbPals', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/icon.png' } } }],
     body: `  <article class="wrap">
     <a class="back" href="/guides/">← Guides</a>
-    <p class="updated">${g.group} · <time datetime="${DATE}">${LONG}</time></p>
+    <p class="updated">${g.group} · <time datetime="${g.updated}">${long(g.updated)}</time></p>
     <h1>${g.title}</h1>
     <p class="intro">${g.sum}</p>
+    <div class="lead-photo">${photo(g, true)}</div>
     ${g.body()}
     <div class="do"><h2>Get ClimbPals</h2><p>Free on iPhone. Coming to Android.</p>${storeButton()}</div>
-    <section class="next"><h2>Read next</h2><ul>${g.next.map((s) => `<li><a href="${url(by[s])}">${by[s].title}</a></li>`).join('')}</ul></section>
+    <section class="next"><h2>Read next</h2><ul class="next-cards">${g.next.slice(0, 3).map((s) => `<li><a href="${url(by[s])}">${photo(by[s])}<b>${by[s].title}</b></a></li>`).join('')}</ul></section>
   </article>`,
   }))];
 }
