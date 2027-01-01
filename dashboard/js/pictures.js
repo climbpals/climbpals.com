@@ -1,6 +1,6 @@
 // Pictures a gym posts or prints: drawn here on a canvas, in the gym's own photo and logo. Nothing is sent anywhere.
 import { photoUrl, rpc } from './api.js';
-import { HOLD, button, cap, card, chips, climbName, count, day, field, grade, gradeOf, h, toast, when, zone } from './ui.js';
+import { HOLD, button, byGrade, cap, card, chips, climbName, count, day, field, grade, gradeOf, h, head, reach, toast, when, zone } from './ui.js';
 import { toQR } from './qr.js';
 
 const SIZES = { story: [1080, 1920, 'Story'], post: [1080, 1350, 'Post'], poster: [2550, 3300, 'Poster, 8.5 × 11 in'] };
@@ -23,10 +23,9 @@ export async function pictures({ gym, arg }) {
 
   const wallOf = () => sets.find((p) => p.id === s.id)?.wall ?? sets[0]?.wall ?? [...list].sort((a, b) => b.set_on.localeCompare(a.set_on))[0]?.wall;
   const on = () => list.filter((c) => c.wall === s.wall);
-  const range = (l) => ['boulder', 'route'].map((k) => { const g = l.filter((c) => c.kind === k).flatMap((c) => [c.grade, c.grade_to ?? c.grade]); return g.length ? [...new Set([grade(k, Math.min(...g)), grade(k, Math.max(...g))])].join(' to ') : null; }).filter(Boolean).join(', ');
   function fill() {
     const e = gym.events.find((p) => p.id === s.id) ?? gym.events[0];
-    if (s.kind === 'set') { s.wall ??= wallOf(); s.title = `New set: ${s.wall}`; s.line = `${count(on().length, 'climb')}, ${range(on())}`; }
+    if (s.kind === 'set') { s.wall ??= wallOf(); s.title = `New set: ${s.wall}`; s.line = `${count(on().length, 'climb')}, ${reach(on())}`; }
     if (s.kind === 'event') { s.id = e.id; s.title = e.title; s.line = when(e.starts_at); }
     if (s.kind === 'top') { s.title = 'Best rated right now'; s.line = 'By the people who climbed them'; }
     if (s.kind === 'month') { s.title = new Date().toLocaleDateString('en', { month: 'long', timeZone: zone.tz }); s.line = 'The last 30 days, thanks to you'; }
@@ -43,7 +42,7 @@ export async function pictures({ gym, arg }) {
       group('Behind it', chips('Behind it', [...(cover ? [['page', 'Your page’s photo']] : []), ...(s.own ? [['own', 'Your photo']] : []), ['none', 'Paper']], s.photo, (k) => { s.photo = k; side(); draw(); }), h('label', { class: 'btn small' }, s.own ? 'Pick another photo' : 'Use a photo', file)),
       s.photo === 'none' ? group('Colour', chips('Colour', COLOURS, s.colour, (k) => { s.colour = k; draw(); })) : '',
       field('Title', title), field('Line under it', line),
-      h('div', { class: 'row' }, button('Save the picture', save, { kind: 'primary big', wait: 'Saving…' })));
+      h('div', { class: 'row' }, button('Save the picture', save, { kind: 'primary', wait: 'Saving…' })));
   }
   let turn = 0;
   async function draw() {
@@ -69,7 +68,7 @@ export async function pictures({ gym, arg }) {
     // Instagram's own buttons cover the top and bottom of a story.
     const top = s.size === 'story' ? 250 * u : m, foot = s.size === 'story' ? H - 270 * u : H - m;
     const L = 88 * u;
-    if (logo) { c.save(); round(c, m, top, L, L, 20 * u); c.clip(); c.fillStyle = '#1A1A1D'; c.fillRect(m, top, L, L); const k = Math.min(L / logo.width, L / logo.height); c.drawImage(logo, m + (L - logo.width * k) / 2, top + (L - logo.height * k) / 2, logo.width * k, logo.height * k); c.restore(); }
+    if (logo) { c.save(); round(c, m, top, L, L, L / 2); c.clip(); c.fillStyle = '#1A1A1D'; c.fillRect(m, top, L, L); const k = Math.max(L / logo.width, L / logo.height); c.drawImage(logo, m + (L - logo.width * k) / 2, top + (L - logo.height * k) / 2, logo.width * k, logo.height * k); c.restore(); }
     c.fillStyle = '#F5F5F6'; const left = logo ? m + L + 24 * u : m;
     fit(c, gym.name, left, top + L / 2 + 13 * u, W - m - left, 38 * u, `700 {}px ${SANS}`);
     // The bottom first: everything stacks up from it.
@@ -92,7 +91,7 @@ export async function pictures({ gym, arg }) {
     return start;
   }
   function dots(c, l, x, y, wide, u) {
-    const r = 22 * u, gap = 16 * u, per = Math.floor((wide + gap) / (r * 2 + gap)), rows = Math.min(3, Math.ceil(l.length / per)), all = [...l].sort((a, b) => a.grade - b.grade).slice(0, per * rows);
+    const r = 22 * u, gap = 16 * u, per = Math.floor((wide + gap) / (r * 2 + gap)), rows = Math.min(3, Math.ceil(l.length / per)), all = [...l].sort(byGrade).slice(0, per * rows);
     all.forEach((k, i) => { const cx = x + r + (i % per) * (r * 2 + gap), cy = y - r - (rows - 1 - Math.floor(i / per)) * (r * 2 + gap); c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fillStyle = HOLD[k.color]; c.fill(); if (k.color === 'black') { c.lineWidth = 2 * u; c.strokeStyle = 'rgba(245,245,246,.5)'; c.stroke(); } });
     return y - rows * (r * 2 + gap) - 28 * u;
   }
@@ -108,7 +107,7 @@ export async function pictures({ gym, arg }) {
     return y - l.length * hgt - 24 * u;
   }
   function month(c, x, y, wide, u) {
-    const sends = numbers.sends.reduce((n, k) => n + k.n, 0), cols = [[numbers.climbers, 'climbers'], [numbers.visits, 'visits'], [sends, 'sends']], w = wide / 3;
+    const sends = numbers.sent, cols = [[numbers.climbers, 'climbers'], [numbers.visits, 'visits'], [sends, 'sends']], w = wide / 3;
     cols.forEach(([n, t], i) => { c.fillStyle = '#F5F5F6'; fit(c, n.toLocaleString('en'), x + i * w, y - 48 * u, w - 24 * u, 92 * u, `900 {}px ${WIDE}`); c.fillStyle = '#CFCFD4'; c.font = `500 ${34 * u}px ${SANS}`; c.fillText(t, x + i * w, y); });
     return y - 190 * u;
   }
@@ -119,7 +118,7 @@ export async function pictures({ gym, arg }) {
     toast('Saved to your downloads');
   }
   fill(); side(); await draw();
-  return h('div', { class: 'page' }, h('div', { class: 'head' }, h('h1', { class: 'wide-type' }, 'Pictures')), h('div', { class: 'studio' }, card(null, null, opts), h('div', { class: 'stage' }, cv)));
+  return h('div', { class: 'page' }, head('Pictures'), h('div', { class: 'studio' }, opts, h('div', { class: 'stage' }, cv)));
 }
 const group = (label, ...kids) => h('div', { class: 'field' }, h('span', { class: 'label' }, label), kids);
 

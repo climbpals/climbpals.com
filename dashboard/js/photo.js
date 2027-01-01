@@ -9,7 +9,7 @@ export const compact = (o) => [o.u, o.v, o.a, o.b, o.t].map((x, i) => Number(x.t
  * in the browser. `done` gets { w, h, vols, climbs: [{ color, holds }], file }.
  */
 export function fromPhoto({ name, w = 6, h: high = 4.5 }, done) {
-  let img, file, q = [[.08, .1], [.92, .1], [.92, .9], [.08, .9]], found, climbs = [], at = -1, joining = false;
+  let img, file, q = [[.08, .1], [.92, .1], [.92, .9], [.08, .9]], found, climbs = [], at = -1, joining = false, pair = null;   // pair: two climbs of one colour being sorted, hold by hold
   const d = dialog(name ? `${name}, from a photo` : 'From a photo', () => h('div', { class: 'photo' }), { wide: true }), box = d.querySelector('.photo');
   const wide = h('input', { type: 'number', min: 1, max: 40, step: .5, value: w, inputmode: 'decimal' }), tall = h('input', { type: 'number', min: 1, max: 40, step: .5, value: high, inputmode: 'decimal' });
 
@@ -44,7 +44,7 @@ export function fromPhoto({ name, w = 6, h: high = 4.5 }, done) {
         if (!(W >= 1 && W <= 40 && H >= 1 && H <= 40)) return toast('The wall is between 1 and 40 metres.', true);
         if (turns.some((t) => t < .002)) return toast('The corners cross. Put each one on its own corner of the wall.', true);
         await new Promise((r) => setTimeout(r, 60));
-        found = findHolds(img, q, W, H); climbs = climbsIn(found, W, H); at = -1;
+        found = findHolds(img, q, W, H); climbs = climbsIn(found, W, H); at = -1; pair = null;
         if (!climbs.length) return toast('No climbs found. Try a photo taken straight on, in good light.', true);
         check(W, H);
       }, { kind: 'primary', wait: 'Looking for holds…' })));
@@ -54,28 +54,40 @@ export function fromPhoto({ name, w = 6, h: high = 4.5 }, done) {
     flat.width = found.flat.width; flat.height = found.flat.height; flat.getContext('2d').putImageData(found.flat, 0, 0);
     cv.width = flat.width * 2; cv.height = flat.height * 2;
     const k = cv.width / W, xy = (o) => [o.u * cv.width, (1 - o.v) * cv.height];
+    /** Which of the two a hold is in: a white 1 or a black 2 on it. */
+    const tag = (x, px, py, n) => { const r = cv.width * .016; x.beginPath(); x.arc(px, py, r, 0, 7); x.fillStyle = n === 1 ? '#fff' : '#111113'; x.fill(); x.lineWidth = 2; x.strokeStyle = n === 1 ? '#111113' : '#fff'; x.stroke(); x.fillStyle = n === 1 ? '#111113' : '#fff'; x.font = `600 ${r * 1.35}px -apple-system, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(n), px, py + 1); };
+    /** Which one of its colour it is, counted from the left: nothing when it's the only one. */
+    const nth = (c) => { if (pair) return pair.includes(climbs.indexOf(c)) ? `${pair.indexOf(climbs.indexOf(c)) + 1}` : ''; const same = climbs.filter((o) => o.color === c.color); return same.length > 1 ? `${same.indexOf(c) + 1}` : ''; };
     function draw() {
       const x = cv.getContext('2d'); x.drawImage(flat, 0, 0, cv.width, cv.height);
-      if (at >= 0) { x.fillStyle = '#0B0B0CA0'; x.fillRect(0, 0, cv.width, cv.height); }
+      if (at >= 0 || pair) { x.fillStyle = '#0B0B0CA0'; x.fillRect(0, 0, cv.width, cv.height); }
       found.vols.forEach((v) => { x.beginPath(); v.q.forEach((p, i) => (i ? x.lineTo : x.moveTo).call(x, p[0] * cv.width, (1 - p[1]) * cv.height)); x.closePath(); x.setLineDash([12, 10]); x.lineWidth = 3; x.strokeStyle = '#F5F5F6'; x.stroke(); x.setLineDash([]); });
-      climbs.forEach((c, i) => { if (at >= 0 && at !== i) return; c.holds.forEach((o) => { x.beginPath(); x.ellipse(...xy(o), o.a * k * 1.1, o.b * k * 1.1, -o.t, 0, 7); x.fillStyle = HOLD[c.color]; x.globalAlpha = .7; x.fill(); x.globalAlpha = 1; x.lineWidth = 4; x.strokeStyle = '#fff'; x.stroke(); }); });
+      climbs.forEach((c, i) => { if (pair ? !pair.includes(i) : at >= 0 && at !== i) return; c.holds.forEach((o) => { x.beginPath(); x.ellipse(...xy(o), o.a * k * 1.1, o.b * k * 1.1, -o.t, 0, 7); x.fillStyle = HOLD[c.color]; x.globalAlpha = .7; x.fill(); x.globalAlpha = 1; x.lineWidth = 4; x.strokeStyle = '#fff'; x.stroke(); if (pair) tag(x, ...xy(o), pair.indexOf(i) + 1); }); });
     }
     function rows() {
-      list.replaceChildren(...climbs.map((c, i) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === at), onclick: () => {
+      list.replaceChildren(...climbs.map((c, i) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(pair ? pair.includes(i) : i === at), 'aria-label': `${c.color} ${nth(c)}, ${count(c.holds.length, 'hold')}`, disabled: !!pair, onclick: () => {
         if (joining && i !== at) { climbs[at].holds.push(...c.holds); climbs.splice(i, 1); if (i < at) at--; joining = false; } else at = at === i ? -1 : i;
         all();
-      } }, dot(c.color), count(c.holds.length, 'hold'))));
+      } }, dot(c.color), nth(c) ? h('b', {}, nth(c)) : null, count(c.holds.length, 'hold'))));
       const c = climbs[at];
-      acts.replaceChildren(...(!c ? [h('p', { class: 'muted' }, 'Tap a climb to see only its holds.')] : joining ? [h('p', {}, 'Tap the climb it belongs to.'), h('button', { type: 'button', class: 'btn small', onclick: () => { joining = false; all(); } }, 'Cancel')] : [
-        c.holds.length > 3 ? h('button', { type: 'button', class: 'btn small', onclick: () => { climbs.splice(at, 1, ...split(c)); all(); } }, 'It’s two climbs') : null,
+      acts.replaceChildren(...(pair ? [h('p', {}, h('b', {}, 'Tap a hold to move it to the other climb.'), ` ${count(climbs[pair[0]].holds.length, 'hold')} in 1, ${count(climbs[pair[1]].holds.length, 'hold')} in 2.`), h('button', { type: 'button', class: 'btn small', onclick: () => { pair = null; at = -1; all(); } }, 'Done')] : !c ? [h('p', { class: 'muted' }, 'Tap a climb to see only its holds. Two climbs of one colour came out as one? Tap it, then “It’s two climbs”.')] : joining ? [h('p', {}, 'Tap the climb it belongs to.'), h('button', { type: 'button', class: 'btn small', onclick: () => { joining = false; all(); } }, 'Cancel')] : [
+        c.holds.length > 1 ? h('button', { type: 'button', class: 'btn small', onclick: () => { climbs.splice(at, 1, ...split(c)); pair = [at, at + 1]; at = -1; all(); } }, 'It’s two climbs') : null,
         climbs.length > 1 ? h('button', { type: 'button', class: 'btn small', onclick: () => { joining = true; all(); } }, 'Join with another') : null,
         h('button', { type: 'button', class: 'btn small', onclick: () => { climbs.splice(at, 1); at = -1; all(); } }, 'Not a climb')].filter(Boolean)));
-      use.disabled = !climbs.length; use.textContent = `Use ${count(climbs.length, 'climb')}`;
+      use.disabled = !climbs.length || !!pair; use.textContent = `Use ${count(climbs.length, 'climb')}`;
     }
     const all = () => { draw(); rows(); };
-    cv.onclick = (e) => { const r = cv.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = 1 - (e.clientY - r.top) / r.height; let best = .35, hit = -1; climbs.forEach((c, i) => c.holds.forEach((o) => { const g = Math.hypot((o.u - u) * W, (o.v - v) * H) - o.b; if (g < best) { best = g; hit = i; } })); if (joining && hit >= 0 && hit !== at) return list.children[hit].click(); joining = false; at = hit === at ? -1 : hit; all(); };
+    cv.onclick = (e) => { const r = cv.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = 1 - (e.clientY - r.top) / r.height;
+      if (pair) {
+        let best = .35, from = -1, o = null;
+        pair.forEach((i) => climbs[i].holds.forEach((x) => { const g = Math.hypot((x.u - u) * W, (x.v - v) * H) - x.b; if (g < best) { best = g; from = i; o = x; } }));
+        if (!o) return;
+        if (climbs[from].holds.length < 2) return toast('Each climb keeps at least one hold.', true);
+        climbs[from].holds.splice(climbs[from].holds.indexOf(o), 1); climbs[pair[0] + pair[1] - from].holds.push(o); return all();
+      }
+      let best = .35, hit = -1; climbs.forEach((c, i) => c.holds.forEach((o) => { const g = Math.hypot((o.u - u) * W, (o.v - v) * H) - o.b; if (g < best) { best = g; hit = i; } })); if (joining && hit >= 0 && hit !== at) return list.children[hit].click(); joining = false; at = hit === at ? -1 : hit; all(); };
     all();
-    box.replaceChildren(h('p', {}, h('b', {}, `${count(climbs.length, 'climb')} found.`), ' One colour is one climb. Check them, then set the grades.'), cv, list, acts, h('div', { class: 'row end' }, h('button', { type: 'button', class: 'btn left', onclick: corners }, 'Move the corners'), use));
+    box.replaceChildren(h('p', {}, h('b', {}, `${count(climbs.length, 'climb')} found.`), ' Holds of one colour close together are one climb. Check them, then set the grades.'), cv, list, acts, h('div', { class: 'row end' }, h('button', { type: 'button', class: 'btn left', onclick: corners }, 'Move the corners'), use));
   }
   pick();
 }

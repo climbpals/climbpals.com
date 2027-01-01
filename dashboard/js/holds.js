@@ -63,7 +63,7 @@ export function climbsIn(found, w, h, reach = 1.7) {
 }
 /** One climb into two, down the widest gap between its holds. */
 export function split(c) {
-  const s = [...c.holds].sort((a, b) => a.u - b.u); if (s.length < 4) return [c];
+  const s = [...c.holds].sort((a, b) => a.u - b.u); if (s.length < 2) return [c]; if (s.length < 4) return [{ ...c, holds: s.slice(0, 1) }, { ...c, holds: s.slice(1) }];
   let at = 2, gap = -1; for (let i = 2; i <= s.length - 2; i++) if (s[i].u - s[i - 1].u > gap) { gap = s[i].u - s[i - 1].u; at = i; }
   return [{ ...c, holds: s.slice(0, at) }, { ...c, holds: s.slice(at) }];
 }

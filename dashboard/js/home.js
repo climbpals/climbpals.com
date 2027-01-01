@@ -1,52 +1,77 @@
 import { rpc } from './api.js';
-import { ago, bars, card, chips, climbName, count, day, dot, empty, grade, gradeOf, h, icon, people, toast } from './ui.js';
+import { ago, bars, box, byGrade, card, chips, climbName, count, day, dot, empty, grade, gradeOf, h, head, icon, noGrade, people, reach, table, toast, when } from './ui.js';
 
 const KINDS = { set: 'New set', offer: 'Offer', news: 'News', event: 'Event' };
 let days = 30, turn = 0;
+const SPAN = { 7: '7 days', 30: '30 days', 90: '90 days', 365: 'a year' }, BEFORE = { 7: 'the 7 days', 30: 'the 30 days', 90: 'the 90 days', 365: 'the year' };
+const STEP = { day: (d) => day(d, { weekday: 'long' }), week: (d) => `Week of ${day(d)}`, month: (d) => day(d, { month: 'long', day: undefined, year: 'numeric' }) };
 
-/** How the gym is doing, and the few things to do next. Numbers only. */
+/** How the gym is doing, what's next, and how each wall stands. Numbers only. */
 export async function home({ gym }) {
-  const box = h('div', { class: 'page' });
+  const page = h('div', { class: 'page' });
   const staff = gym.role !== 'setter';
   async function draw() {
     const mine = ++turn;
-    const [n, climbs] = await Promise.all([rpc('gym_numbers', { p_gym: gym.id, p_days: days }), rpc('gym_climb_numbers', { p_gym: gym.id })]);
+    const [n, all] = await Promise.all([rpc('gym_numbers', { p_gym: gym.id, p_days: days }), rpc('gym_climb_numbers', { p_gym: gym.id })]), climbs = all ?? [];
     if (mine !== turn) return;
-    const by = (now, was) => (was == null ? null : now === was ? `Same as the ${days} days before` : `${Math.abs(now - was)} ${now > was ? 'more' : 'fewer'} than the ${days} days before`);
-    const best = (climbs ?? []).filter((c) => c.votes >= 3).sort((a, b) => b.stars - a.stars || b.votes - a.votes).slice(0, 5);
-    const todo = [
-      [!!(gym.page?.photo_key && gym.page?.logo_key), 'Add your photo and logo', '#/page'], [!!gym.page?.hours, 'Add your opening hours', '#/page'],
-      [gym.climbs_up > 0, 'Put your first set up', '#/set'], [n.members > 0, 'Print the poster people join from', '#/pictures?make=join'],
-    ];
-    const left = staff ? todo.filter((t) => !t[0]) : [];
-    box.replaceChildren(...[
-      h('div', { class: 'head' }, h('h1', { class: 'wide-type' }, gym.name), chips('Time', [[7, '7 days'], [30, '30 days'], [90, '90 days']], days, (d) => { days = d; draw().catch((e) => toast(e.says ?? 'That didn’t load. Try again.', true)); })),
-      left.length ? h('section', { class: 'card start' }, h('header', {}, h('h2', {}, 'Get your page ready'), h('span', { class: 'muted' }, `${4 - left.length} of 4 done`)),
-        h('div', { class: 'meter' }, h('i', { style: { transform: `scaleX(${(4 - left.length) / 4})` } })),
-        h('ul', {}, left.map(([, text, to]) => h('li', {}, h('a', { href: to }, text, icon('next', 18)))))) : null,
+    const by = (now, was) => (was == null ? null : now === was ? `Same as ${BEFORE[days]} before` : `${Math.abs(now - was)} ${now > was ? 'more' : 'fewer'} than ${BEFORE[days]} before`);
+    const best = climbs.filter((c) => c.votes >= 3).sort((a, b) => b.stars - a.stars || b.votes - a.votes).slice(0, 5);
+    const period = chips('Time', [[7, '7 days'], [30, '30 days'], [90, '90 days'], [365, 'Year'], [0, 'All time']], days, (d) => { days = d; draw().catch((e) => toast(e.says ?? 'That didn’t load. Try again.', true)); });
+    const daily = () => bars(n.by_day.map((d) => ({ t: n.step === 'month' ? day(d.d, { month: 'short', day: undefined, year: '2-digit' }) : day(d.d), full: STEP[n.step](d.d), n: d.n })), { color: 'var(--bar)', label: `Visits by ${n.step}`, tall: 208, every: n.step === 'day' ? (days === 7 ? 1 : days === 30 ? 7 : 21) : Math.max(1, Math.ceil(n.by_day.length / 7)) });
+    const weekly = () => bars(n.by_weekday.map((d) => ({ t: WEEK[d.w - 1].slice(0, 3), full: WEEK[d.w - 1], n: d.n })), { color: 'var(--bar)', label: 'Visits by day of the week', tall: 208 });
+    const chart = h('div', {}, n.enough ? daily() : empty('Not enough climbing yet', `Once 5 people log a climb here${days ? ` in ${SPAN[days]}` : ''}, you’ll see visits, busy days and grades. We hide smaller numbers so no one can be picked out.`));
+    page.replaceChildren(...[
+      head('Numbers', period),
       h('div', { class: 'stats' },
         stat('Climbers', n.enough ? n.climbers : null, by(n.climbers, n.before?.climbers)), stat('Visits', n.enough ? n.visits : null, by(n.visits, n.before?.visits)),
-        stat('Joined your gym', n.members, n.joined ? `+${n.joined} in ${days} days` : `None new in ${days} days`), stat('New climbers', n.enough ? n.first_timers.n : null, n.enough && n.first_timers.n ? `${n.first_timers.back} came again` : null)),
-      n.enough ? h('div', { class: 'two wide-left' },
-        card('Visits', h('span', { class: 'muted' }, 'Logged in ClimbPals'), bars(n.by_day.map((d) => ({ t: day(d.d), full: day(d.d, { weekday: 'long' }), n: d.n })), { color: 'var(--green)', label: 'Visits by day', every: days === 7 ? 1 : days === 30 ? 7 : 21 })),
-        card('Day of the week', null, bars(n.by_weekday.map((d) => ({ t: 'MTWTFSS'[d.w - 1], full: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][d.w - 1], n: d.n })), { color: 'var(--green)', label: 'Visits by day of the week' })))
-        : card('Visits', null, empty('Not enough climbing yet', `Once 5 people log a climb here in ${days} days, you’ll see visits, busy days and grades. We hide smaller numbers so no one can be picked out.`)),
+        stat('Joined your gym', n.members, days ? (n.joined ? `${n.joined} new in ${SPAN[days]}` : `None new in ${SPAN[days]}`) : `Since ${day(n.since, { year: 'numeric' })}`), stat('New climbers', n.enough ? n.first_timers.n : null, n.enough && n.first_timers.n ? `${n.first_timers.back} came again` : null)),
+      h('div', { class: 'two wide-left' },
+        card('Visits', n.enough ? chips('Visits', [[0, n.step === 'day' ? 'Each day' : n.step === 'week' ? 'Each week' : 'Each month'], [1, 'Weekdays']], 0, (v) => chart.replaceChildren(v ? weekly() : daily())) : null, chart, n.enough ? h('small', {}, 'A visit is a day someone logged a climb here in ClimbPals.') : null),
+        next(gym, n, climbs, staff)),
+      more(gym.walls.length ? walls(gym, climbs) : null,
       h('div', { class: 'two' },
         card('Came back within a month', null, returned(n.returns ?? [])),
-        staff ? card('Bring them back', null, n.away ? [h('p', { class: 'figure' }, people(n.away)), h('p', { class: 'muted' }, 'used to log climbs here, and haven’t in 30 days.'), h('a', { class: 'btn primary', href: '#/posts?new=news&to=away' }, 'Send them something')]
-          : h('p', { class: 'muted' }, 'When 5 people or more who used to log climbs here haven’t in 30 days, you can send them something from here.')) : null),
-      h('div', { class: 'two' },
-        card('Came back after a notification', null, n.told.length ? h('table', { class: 'list' }, h('thead', {}, h('tr', {}, h('th', {}, 'Sent'), h('th', { class: 'num' }, 'People'), h('th', { class: 'num' }, 'Climbed here within a week'))),
-          h('tbody', {}, n.told.slice(0, 5).map((t) => h('tr', {}, h('td', {}, h('b', {}, t.title), h('small', {}, `${KINDS[t.kind]} · ${ago(t.at)}`)), h('td', { class: 'num' }, String(t.notified)), h('td', { class: 'num' }, t.came == null ? '–' : String(t.came))))))
-          : h('p', { class: 'muted' }, 'Each time you notify people, you’ll see how many of them climbed here in the week after.')),
-        card('Best rated', h('a', { class: 'link', href: '#/climbs' }, 'All climbs'), best.length ? h('ol', { class: 'climbs' }, best.map((c) => h('li', {}, dot(c.color), h('b', {}, gradeOf(c)), h('span', {}, climbName(c), h('small', {}, c.wall)), h('span', { class: 'star' }, icon('star', 15), Number(c.stars).toFixed(1), h('small', {}, `(${c.votes})`)))))
-          : h('p', { class: 'muted' }, 'Climbs show here once 3 people have rated them.'))),
-      card('What’s up, and what gets sent', null, n.climbs_up || n.sends?.length ? spread(n, climbs ?? []) : h('p', { class: 'muted' }, 'Put your first set up to see it by grade.'))].filter(Boolean));
+        box('After a notification', null, n.told.length ? table([['Sent'], ['People', 'num'], ['Climbed that week', 'num'], ['Of those, back after 2 weeks away', 'num wrap']], n.told.slice(0, 5).map((t) => h('tr', {}, h('td', {}, h('b', {}, t.title), h('small', {}, `${KINDS[t.kind]}, ${ago(t.at).replace(/^(Today|Yesterday)/, (x) => x.toLowerCase())}`)), h('td', { class: 'num' }, String(t.notified)), h('td', { class: 'num' }, t.came == null ? 'Under 5' : String(t.came)), h('td', { class: 'num' }, t.back == null ? 'Under 5' : String(t.back)))))
+          : h('p', { class: 'muted' }, 'Each time you notify people, you’ll see how many of them climbed here in the week after.'))),
+      h('div', { class: 'two wide-left' },
+        card('Grades', h('span', { class: 'muted' }, 'What’s up, and what gets sent, to last Sunday'), n.climbs_up || n.sends?.length ? spread(n, climbs) : h('p', { class: 'muted' }, 'Put your first set up to see it by grade.')),
+        box('Best rated', h('a', { class: 'link in', href: '#/climbs' }, 'All climbs'), best.length ? table([['Climb'], ['Rating', 'num']], best.map((c) => h('tr', {}, h('td', {}, h('span', { class: 'key' }, dot(c.color), h('b', {}, `${gradeOf(c)} ${climbName(c)}`)), h('small', {}, c.wall)), h('td', { class: 'num' }, Number(c.stars).toFixed(1), h('small', {}, count(c.votes, 'vote'))))))
+          : h('p', { class: 'muted' }, 'Climbs show here once 3 people have rated them.')))),
+    ].flat().filter(Boolean));
   }
   await draw();
-  return box;
+  return page;
 }
-const stat = (label, n, note) => h('div', { class: 'stat' }, h('span', {}, label), h('strong', {}, n == null ? '–' : n.toLocaleString('en')), h('small', {}, note ?? ''));
+let wide = false;
+/** What only some gyms look at: closed until it's asked for, and it stays as it was left. */
+const more = (...kids) => { const d = h('details', { class: 'morenumbers', open: wide }, h('summary', {}, icon('next', 16), 'More numbers'), h('div', { class: 'page' }, kids)); d.addEventListener('toggle', () => { wide = d.open; }); return d; };
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const stat = (label, n, note) => h('div', { class: 'stat' }, h('span', {}, label), h('strong', {}, n == null ? '–' : n.toLocaleString('en')), h('small', {}, n == null ? 'Shows from 5 climbers' : note ?? ''));
+/** The day a wall last got new climbs. */
+const lastSet = (w, its) => its.map((c) => c.set_on).filter(Boolean).sort().at(-1) ?? w.reset_on ?? null;
+const old = (w, climbs) => lastSet(w, climbs.filter((c) => c.wall_id === w.id)) ?? '';
+
+/** What's worth doing now: what the page still misses, the next event, the wall that's been up longest, people to win back. */
+function next(gym, n, climbs, staff) {
+  const up = gym.walls.filter((w) => w.climbs.length).sort((a, b) => old(a, climbs).localeCompare(old(b, climbs)))[0], e = gym.events[0];
+  const its = [
+    ...(staff ? [[!(gym.page?.photo_key && gym.page?.logo_key), 'Add your photo and logo', 'Climbers see them on your page', '#/page'], [!gym.page?.hours, 'Add your opening hours', null, '#/page']] : []),
+    [!gym.climbs_up, 'Put your first set up', 'Tap your climbs in, or use a photo', '#/set'],
+    ...(staff ? [[!n.members, 'Print the poster people join from', 'For your front desk', '#/pictures?make=join']] : []),
+    [!!e && staff, e?.title, e && `${when(e.starts_at)}, ${e.going} going`, '#/posts'],
+    [!!up && !!old(up, climbs) && Date.now() - Date.parse(old(up, climbs)) > 21 * 864e5, `${up?.name} is your oldest set`, up && old(up, climbs) ? `Last set ${ago(old(up, climbs)).replace(/^(Today|Yesterday)/, (x) => x.toLowerCase())}` : null, `#/set?wall=${up?.id}`],
+  ].filter((x) => x[0]).slice(0, 5);
+  return box('Next', null, its.length ? h('ul', { class: 'next' }, its.map(([, t, s, to]) => h('li', {}, h('a', { href: to }, h('span', {}, h('b', {}, t), s ? h('small', {}, s) : null), icon('next', 16))))) : h('p', { class: 'muted' }, 'Nothing waiting.'));
+}
+
+/** Every wall in one look: the climbs on it in their own colours, easiest first, and how long they've been up. */
+function walls(gym, climbs) {
+  const rows = gym.walls.map((w) => { const its = climbs.filter((c) => c.wall_id === w.id).sort(byGrade), r = its.filter((c) => c.votes >= 3), votes = r.reduce((x, c) => x + c.votes, 0); return { w, its, last: lastSet(w, its), stars: votes ? r.reduce((x, c) => x + c.stars * c.votes, 0) / votes : null }; })
+    .sort((a, b) => (a.its.length ? 0 : 1) - (b.its.length ? 0 : 1) || (a.last ?? '').localeCompare(b.last ?? ''));
+  return box('Walls', h('span', { class: 'muted' }, 'Oldest set first'), table([['Wall'], ['On it now'], ['Grades'], ['Rating', 'num'], ['Last set'], ['', 'act']], rows.map(({ w, its, last, stars }) => h('tr', {}, h('td', { class: 'nowrap' }, h('b', {}, w.name)),
+    h('td', {}, its.length ? h('div', { class: 'holds', role: 'img', 'aria-label': count(its.length, 'climb') }, its.slice(0, 24).map((c) => dot(c.color)), its.length > 24 ? h('small', {}, `+${its.length - 24}`) : null) : h('span', { class: 'muted' }, 'Empty')),
+    h('td', { class: 'nowrap' }, reach(its)), h('td', { class: 'num' }, stars == null ? '' : stars.toFixed(1)), h('td', { class: 'nowrap' }, last ? ago(last) : ''), h('td', { class: 'act' }, h('a', { class: 'link in', href: `#/set?wall=${w.id}`, 'aria-label': `New set on ${w.name}` }, 'New set')))), 'long'));
+}
 
 const MONTH = (d, how = 'long') => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: how });
 /** Of the people who climbed here in a month, how many came again within 30 days. The last month that's far enough back, and the ones before. */
@@ -55,7 +80,7 @@ function returned(all) {
   if (!known.length) return h('p', { class: 'muted' }, 'Once 5 people have climbed here in a month, you’ll see how many came again within 30 days.');
   return [last ? h('p', { class: 'figure' }, `${share(last)}%`) : null,
     h('p', { class: 'muted' }, last ? `${last.back} of the ${last.n} people who climbed here in ${MONTH(last.month)} came again within 30 days.` : 'Fewer than 5 people climbed here in the last month we can count.'),
-    known.length > 1 ? bars(all.slice(all.indexOf(known[0])).map((x) => ({ t: MONTH(x.month, 'short'), full: MONTH(x.month), n: x.n ? share(x) : 0, tip: x.n ? `${MONTH(x.month)} · ${share(x)}% · ${x.back} of ${x.n}` : `${MONTH(x.month)} · fewer than 5 climbers` })), { color: 'var(--green)', label: 'Came back within a month', tall: 120, max: 100, unit: '%' }) : null].filter(Boolean);
+    known.length > 1 ? bars(all.slice(all.indexOf(known[0])).map((x) => ({ t: MONTH(x.month, 'short'), full: MONTH(x.month), n: x.n ? share(x) : 0, tip: x.n ? `${MONTH(x.month)} · ${share(x)}% · ${x.back} of ${x.n}` : `${MONTH(x.month)} · fewer than 5 climbers` })), { color: 'var(--bar)', label: 'Came back within a month', tall: 120, max: 100, unit: '%' }) : null].filter(Boolean);
 }
 
 /** Grade by grade: how many climbs you have up beside how many sends. Two measures, so two columns, each to its own scale. */
@@ -66,17 +91,17 @@ function spread(n, climbs) {
     const its = climbs.filter((c) => c.kind === k);
     if (its.some((c) => c.grade_to != null)) {
       const by = new Map();
-      its.forEach((c) => { const id = c.grade_to == null ? gradeOf(c) : `${c.color} ${gradeOf(c)}`, r = by.get(id) ?? { c, up: 0, sent: null }; by.set(id, { c, up: r.up + 1, sent: c.sent == null ? r.sent : (r.sent ?? 0) + c.sent }); });
-      const rows = [...by.values()].sort((a, b) => a.c.grade - b.c.grade || (a.c.grade_to ?? a.c.grade) - (b.c.grade_to ?? b.c.grade)), a = Math.max(1, ...rows.map((r) => r.up)), b = Math.max(1, ...rows.map((r) => r.sent ?? 0));
+      its.forEach((c) => { const id = c.grade_to == null || noGrade(c) ? gradeOf(c) : `${c.color} ${gradeOf(c)}`, r = by.get(id) ?? { c, up: 0, sent: null }; by.set(id, { c, up: r.up + 1, sent: c.sent == null ? r.sent : (r.sent ?? 0) + c.sent }); });
+      const rows = [...by.values()].sort((a, b) => byGrade(a.c, b.c) || (a.c.grade_to ?? a.c.grade) - (b.c.grade_to ?? b.c.grade)), a = Math.max(1, ...rows.map((r) => r.up)), b = Math.max(1, ...rows.map((r) => r.sent ?? 0));
       return h('table', { class: 'spread colour' }, h('caption', {}, k === 'route' ? 'Routes' : 'Boulders'), h('thead', {}, h('tr', {}, h('th', {}, 'Grade'), h('th', {}, 'Up now'), h('th', {}, 'Sent, since it went up'))),
-        h('tbody', {}, rows.map((r) => h('tr', {}, h('th', {}, h('span', { class: 'key' }, r.c.grade_to == null ? null : dot(r.c.color), gradeOf(r.c))), bar(r.up, a, 'var(--muted)'), n.enough && r.sent != null ? bar(r.sent, b, 'var(--pink)') : h('td', {}, '–')))));
+        h('tbody', {}, rows.map((r) => h('tr', {}, h('th', {}, h('span', { class: 'key' }, r.c.grade_to == null || noGrade(r.c) ? null : dot(r.c.color), gradeOf(r.c))), bar(r.up, a, 'var(--bar2)'), n.enough && r.sent != null ? bar(r.sent, b, 'var(--bar)') : h('td', {}, '–')))));
     }
     const up = new Map(n.up_by_grade.filter((x) => x.kind === k).map((x) => [x.grade, x.n])), sent = new Map((n.sends ?? []).filter((x) => x.kind === k).map((x) => [x.grade, x.n]));
     const all = [...up.keys(), ...sent.keys()], from = Math.min(...all), to = Math.max(...all), a = Math.max(1, ...up.values()), b = Math.max(1, ...sent.values());
     const rows = new Map();   // two numbers that read the same are one grade
-    for (let g = from; g <= to; g++) { const t = grade(k, g), r = rows.get(t) ?? { up: 0, sent: 0 }; rows.set(t, { up: r.up + (up.get(g) ?? 0), sent: r.sent + (sent.get(g) ?? 0) }); }
+    for (let g = from; g <= to; g++) { const t = grade(k, g), r = rows.get(t) ?? { up: 0, sent: null }; rows.set(t, { up: r.up + (up.get(g) ?? 0), sent: sent.has(g) ? (r.sent ?? 0) + sent.get(g) : r.sent }); }
     return h('table', { class: 'spread' }, h('caption', {}, k === 'route' ? 'Routes' : 'Boulders'), h('thead', {}, h('tr', {}, h('th', {}, 'Grade'), h('th', {}, 'Up now'), h('th', {}, `Sends, ${n.days} days`))),
-      h('tbody', {}, [...rows].map(([g, r]) => h('tr', {}, h('th', {}, g), bar(r.up, a, 'var(--muted)'), n.enough ? bar(r.sent, b, 'var(--pink)') : h('td', {}, '–')))));
-  });
+      h('tbody', {}, [...rows].map(([g, r]) => h('tr', {}, h('th', {}, g), bar(r.up, a, 'var(--bar2)'), r.sent != null ? bar(r.sent, b, 'var(--bar)') : h('td', { class: 'muted' }, '–')))));
+  }).concat(h('small', {}, 'A grade’s sends show once 5 people have sent it.'));
 }
 const bar = (n, most, color) => h('td', {}, h('div', { class: 'hbar' }, h('i', { style: { width: `calc((100% - 56px) * ${n / most})`, background: color } }), h('span', {}, String(n))));

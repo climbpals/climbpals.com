@@ -10,16 +10,17 @@ export const TODAY = new Date().toLocaleDateString('en-CA'); // this computer's 
 // The menu at the top of every page.
 export const NAV = [
   ['Features', '/#features'],
-  ['Gyms', '/gyms/'],
+  ['Find a gym', '/gyms/'],
   ['Guides', '/guides/'],
   ['Plus', '/plus/'],
   ['Creators', '/creators/'],
+  ['For gyms', '/for-gyms/'],
 ];
 // The columns at the bottom of every page.
 export const FOOT = [
   ['App', [['Features', '/#features'], ['Plans', '/#pricing'], ['ClimbPals Plus', '/plus/'], ['For hosts and clubs', '/hosts/']]],
   ['Explore', [['Climbing gyms', '/gyms/'], ['Climbing gym map', '/climbing-gym-map/'], ['Guides', '/guides/'], ['Grade converter', '/grade-converter/'], ['Blog', '/blog/']]],
-  ['Community', [['Creators', '/creators/'], ['Instagram', INSTAGRAM], ['Help', '/support/']]],
+  ['Community', [['For climbing gyms', '/for-gyms/'], ['Creators', '/creators/'], ['Instagram', INSTAGRAM], ['Help', '/support/']]],
   ['Legal', [['Privacy', '/privacy/'], ['Terms', '/terms/']]],
 ];
 
