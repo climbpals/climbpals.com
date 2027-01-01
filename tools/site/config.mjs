@@ -20,7 +20,7 @@ export const NAV = [
 export const FOOT = [
   ['App', [['Features', '/#features'], ['Plans', '/#pricing'], ['ClimbPals Plus', '/plus/'], ['For hosts and clubs', '/hosts/']]],
   ['Explore', [['Climbing gyms', '/gyms/'], ['Climbing gym map', '/climbing-gym-map/'], ['Guides', '/guides/'], ['Grade converter', '/grade-converter/'], ['Climbing style test', '/climbing-style/'], ['Blog', '/blog/']]],
-  ['Community', [['For climbing gyms', '/for-gyms/'], ['Creators', '/creators/'], ['Instagram', INSTAGRAM], ['Help', '/support/']]],
+  ['Community', [['I want this at my gym', '/my-gym/'], ['For climbing gyms', '/for-gyms/'], ['Creators', '/creators/'], ['Instagram', INSTAGRAM], ['Help', '/support/']]],
   ['Legal', [['Privacy', '/privacy/'], ['Terms', '/terms/']]],
 ];
 

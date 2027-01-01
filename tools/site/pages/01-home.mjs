@@ -135,7 +135,6 @@ export default function home({ v }) {
       <a class="btn secondary" href="${STORE}">Get ClimbPals</a>
     </div>
     <p class="fine">Already have the app? Tap “Open in ClimbPals”.</p>
-    <p class="fine" id="invite-gym" hidden>Do you run this gym? <a href="/for-gyms/" style="color:inherit;text-decoration:underline">See what you get</a></p>
   </div>
 </section>
 <script>
@@ -157,13 +156,11 @@ export default function home({ v }) {
       deep = 'climbpals://gym/' + g.toLowerCase();
       document.getElementById('invite-title').textContent = 'Your gym is on ClimbPals';
       document.getElementById('invite-sub').textContent = 'Get the app, then scan the code again. You’ll see what’s on the walls and hear about new climbs.';
-      // A gym that isn't here yet: a friend shared "I want this at my gym". Climbers say it too in the app, the gym starts here.
+      // A gym that isn't here yet: a friend shared "I want this at my gym". Its own page has the rest.
       fetch((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:56321' : 'https://nhbdwcbptxvlyqjapabj.supabase.co') + '/functions/v1/gym-request',
         { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'gym', gym: g }) }).then(function (r) { return r.json(); }).then(function (r) {
         var at = r.gym; if (!at || at.taken) return;
-        document.getElementById('invite-title').textContent = 'I want ' + at.name + ' on ClimbPals';
-        document.getElementById('invite-sub').textContent = (at.asks ? (at.asks === 1 ? '1 climber wants it so far. ' : at.asks + ' climbers want it so far. ') : '') + 'Get the app, open this link again, and tap I want this at my gym.';
-        var run = document.getElementById('invite-gym'); run.hidden = false; run.querySelector('a').href = '/for-gyms/?gym=' + g.toLowerCase();
+        location.replace('/my-gym/?gym=' + g.toLowerCase());
       }, function () {});
     } else if (w && id.test(w)) {
       deep = 'climbpals://together/' + w.toLowerCase();
@@ -176,7 +173,7 @@ export default function home({ v }) {
     document.getElementById('open').href = deep;
     document.title = 'ClimbPals';
     document.body.className = '';
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;
+    if (!g && /iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;   // not for a gym: it may still move on to /my-gym/
   })();
 </script>`;
   return [{

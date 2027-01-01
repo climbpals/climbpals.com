@@ -91,7 +91,7 @@ function forGyms() {
   <div class="sent" id="apply-sent" tabindex="-1" hidden><h3 class="wide"></h3><p class="lead"></p><p></p></div>
   <noscript><p>To apply, write to <a class="link" href="mailto:${EMAIL}?subject=Our%20gym">${EMAIL}</a> with your gym’s name and city.</p></noscript>
 </div></section>
-<section class="offer wrap"><div class="card"><h2 class="wide h2">You climb there?</h2><p class="lead">Find your gym in the app and tap “I want this at my gym”. At 10 climbers, we contact the gym.</p><a class="btn quiet" href="/gyms/">Find your gym</a></div></section>
+<section class="offer wrap"><div class="card"><h2 class="wide h2">You climb there?</h2><p class="lead">Say you want this at your gym. When 10 climbers do, we contact it.</p><a class="btn quiet" href="/my-gym/">I want this at my gym</a></div></section>
 ${faqList('Questions from gyms', faq)}
 <section class="close wrap"><h2 class="wide h2">Try it with your next set</h2><p class="lead">We put it up with you.</p>${apply}</section>`,
   };

@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="preload" href="/assets/fonts/wide-black.woff2?v=d7727f40" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=1d595080">
+<link rel="stylesheet" href="/assets/css/site.css?v=8eaf4c41">
 <script>(function(d){d.className+=' js';try{var m=matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)d.className+=' still';if(!m&&!sessionStorage.getItem('cp-intro')){d.className+=' intro';sessionStorage.setItem('cp-intro','1')}else d.className+=' no-intro-load';}catch(e){}})(document.documentElement)</script>
 <script src="/assets/js/paper.js?v=f2aebdb1" defer></script>
 <script src="/assets/js/site.js?v=7207755f" defer></script>
@@ -42,7 +42,7 @@
       <a class="btn primary small" href="https://apps.apple.com/app/id6845299582">Get the app</a>
       <details class="menu">
         <summary aria-label="Menu"><i></i><i></i></summary>
-        <nav class="sheet" aria-label="All pages"><div><p>App</p><a href="/#features">Features</a><a href="/#pricing">Plans</a><a href="/plus/">ClimbPals Plus</a><a href="/hosts/">For hosts and clubs</a></div><div><p>Explore</p><a href="/gyms/">Climbing gyms</a><a href="/climbing-gym-map/">Climbing gym map</a><a href="/guides/">Guides</a><a href="/grade-converter/">Grade converter</a><a href="/climbing-style/">Climbing style test</a><a href="/blog/">Blog</a></div><div><p>Community</p><a href="/for-gyms/">For climbing gyms</a><a href="/creators/">Creators</a><a href="https://www.instagram.com/climbpals.app/">Instagram</a><a href="/support/">Help</a></div><div><p>Legal</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a class="btn primary" href="https://apps.apple.com/app/id6845299582"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg><span>Download on the App Store</span></a></nav>
+        <nav class="sheet" aria-label="All pages"><div><p>App</p><a href="/#features">Features</a><a href="/#pricing">Plans</a><a href="/plus/">ClimbPals Plus</a><a href="/hosts/">For hosts and clubs</a></div><div><p>Explore</p><a href="/gyms/">Climbing gyms</a><a href="/climbing-gym-map/">Climbing gym map</a><a href="/guides/">Guides</a><a href="/grade-converter/">Grade converter</a><a href="/climbing-style/">Climbing style test</a><a href="/blog/">Blog</a></div><div><p>Community</p><a href="/my-gym/">I want this at my gym</a><a href="/for-gyms/">For climbing gyms</a><a href="/creators/">Creators</a><a href="https://www.instagram.com/climbpals.app/">Instagram</a><a href="/support/">Help</a></div><div><p>Legal</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><a class="btn primary" href="https://apps.apple.com/app/id6845299582"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.8c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.52zM14.2 6.33c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.5 2.56-1.24z"/></svg><span>Download on the App Store</span></a></nav>
       </details>
     </div>
   </div>
@@ -178,7 +178,6 @@
       <a class="btn secondary" href="https://apps.apple.com/app/id6845299582">Get ClimbPals</a>
     </div>
     <p class="fine">Already have the app? Tap “Open in ClimbPals”.</p>
-    <p class="fine" id="invite-gym" hidden>Do you run this gym? <a href="/for-gyms/" style="color:inherit;text-decoration:underline">See what you get</a></p>
   </div>
 </section>
 <script>
@@ -200,13 +199,11 @@
       deep = 'climbpals://gym/' + g.toLowerCase();
       document.getElementById('invite-title').textContent = 'Your gym is on ClimbPals';
       document.getElementById('invite-sub').textContent = 'Get the app, then scan the code again. You’ll see what’s on the walls and hear about new climbs.';
-      // A gym that isn't here yet: a friend shared "I want this at my gym". Climbers say it too in the app, the gym starts here.
+      // A gym that isn't here yet: a friend shared "I want this at my gym". Its own page has the rest.
       fetch((/^(localhost|127.0.0.1)$/.test(location.hostname) ? 'http://127.0.0.1:56321' : 'https://nhbdwcbptxvlyqjapabj.supabase.co') + '/functions/v1/gym-request',
         { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'gym', gym: g }) }).then(function (r) { return r.json(); }).then(function (r) {
         var at = r.gym; if (!at || at.taken) return;
-        document.getElementById('invite-title').textContent = 'I want ' + at.name + ' on ClimbPals';
-        document.getElementById('invite-sub').textContent = (at.asks ? (at.asks === 1 ? '1 climber wants it so far. ' : at.asks + ' climbers want it so far. ') : '') + 'Get the app, open this link again, and tap I want this at my gym.';
-        var run = document.getElementById('invite-gym'); run.hidden = false; run.querySelector('a').href = '/for-gyms/?gym=' + g.toLowerCase();
+        location.replace('/my-gym/?gym=' + g.toLowerCase());
       }, function () {});
     } else if (w && id.test(w)) {
       deep = 'climbpals://together/' + w.toLowerCase();
@@ -219,7 +216,7 @@
     document.getElementById('open').href = deep;
     document.title = 'ClimbPals';
     document.body.className = '';
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;
+    if (!g && /iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = deep;   // not for a gym: it may still move on to /my-gym/
   })();
 </script>
 </main>
@@ -233,7 +230,7 @@
     <nav class="cols" aria-label="Site">
       <div><h2>App</h2><ul><li><a href="/#features">Features</a></li><li><a href="/#pricing">Plans</a></li><li><a href="/plus/">ClimbPals Plus</a></li><li><a href="/hosts/">For hosts and clubs</a></li></ul></div>
       <div><h2>Explore</h2><ul><li><a href="/gyms/">Climbing gyms</a></li><li><a href="/climbing-gym-map/">Climbing gym map</a></li><li><a href="/guides/">Guides</a></li><li><a href="/grade-converter/">Grade converter</a></li><li><a href="/climbing-style/">Climbing style test</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-      <div><h2>Community</h2><ul><li><a href="/for-gyms/">For climbing gyms</a></li><li><a href="/creators/">Creators</a></li><li><a href="https://www.instagram.com/climbpals.app/" rel="noopener">Instagram</a></li><li><a href="/support/">Help</a></li></ul></div>
+      <div><h2>Community</h2><ul><li><a href="/my-gym/">I want this at my gym</a></li><li><a href="/for-gyms/">For climbing gyms</a></li><li><a href="/creators/">Creators</a></li><li><a href="https://www.instagram.com/climbpals.app/" rel="noopener">Instagram</a></li><li><a href="/support/">Help</a></li></ul></div>
       <div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
     </nav>
   </div>
