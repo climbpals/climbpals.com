@@ -205,6 +205,8 @@
     var on = el.dataset.anchor && document.querySelector(el.dataset.anchor);
     // Measured where it rests, not where it is while it slides in: otherwise the paper jumps when the opening ends.
     if (on) { var q = rest(on), p = rest(el), ay = el.dataset.ay === undefined ? 0.5 : +el.dataset.ay; o.cx = (q.x + on.offsetWidth / 2 - p.x) / box.width; o.cy = (q.y + on.offsetHeight * ay - p.y) / box.height; }
+    // A shape as big as the thing it lies under (data-fit).
+    if (on && el.dataset.fit) o.size = on.offsetHeight / Math.min(box.width, box.height);
     if (same && el.__mid) { o.cx = el.__mid[0]; o.cy = el.__mid[1]; } else { el.__box = { width: box.width, height: box.height }; el.__mid = on ? [o.cx, o.cy] : null; }
     var groups = make(RAMP[o.colour] || RAMP.year, W, H, o);
     el.textContent = ''; el.style.setProperty('--grain', f(270 * u) + 'px');

@@ -16,11 +16,12 @@ export const RAMP = {
   green: ['#0C1410', '#103322', '#1D7A49', '#4CC97F', '#BDF3CF'], pink: ['#140C11', '#34142A', '#8C2C5E', '#E5709F', '#FFC9DF'],
   amber: ['#13100A', '#35240B', '#9A6114', '#FFBC50', '#FFE5B5'], teal: ['#0A1214', '#0E2C32', '#1B6D78', '#46C0CD', '#C0F0F5'],
   purple: ['#100C18', '#2A1650', '#6233B8', '#A271F5', '#DCC8FF'], blue: ['#0A0F16', '#10253F', '#255C9B', '#6FB1F2', '#CBE4FF'],
+  bone: ['#121213', '#28282B', '#66666C', '#C4C4CA', '#ECECEF'],
   year: ['#0C1410', '#103322', '#1D7A49', '#4CC97F', '#FFC560', '#F0779F', '#A271F5', '#CDEBF5'] };
 const STOPS = [0, 0.2, 0.45, 0.74, 1];
 const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-function mix(name, t) { const c = RAMP[name], at = c.length === 5 ? STOPS : c.map((_, i) => i / (c.length - 1)); let i = 0; while (i < c.length - 2 && t > at[i + 1]) i++; const k = Math.max(0, Math.min(1, (t - at[i]) / (at[i + 1] - at[i]))), a = hex(c[i]), b = hex(c[i + 1]); return '#' + a.map((v, j) => Math.round(v + (b[j] - v) * k).toString(16).padStart(2, '0')).join(''); }
-const uri = (f) => `data:image/${f.endsWith('png') ? 'png' : 'webp'};base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')}`;
+export function mix(name, t) { const c = RAMP[name], at = c.length === 5 ? STOPS : c.map((_, i) => i / (c.length - 1)); let i = 0; while (i < c.length - 2 && t > at[i + 1]) i++; const k = Math.max(0, Math.min(1, (t - at[i]) / (at[i + 1] - at[i]))), a = hex(c[i]), b = hex(c[i + 1]); return '#' + a.map((v, j) => Math.round(v + (b[j] - v) * k).toString(16).padStart(2, '0')).join(''); }
+export const uri = (f) => `data:image/${f.endsWith('png') ? 'png' : 'webp'};base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')}`;
 const W = 1200, H = 800, r1 = (n) => Math.round(n * 10) / 10;
 const dot = (x, y, r) => `M${r1(x - r)},${r1(y)}a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0Z`;
 const rect = (x, y, w, h, r) => `M${x + r},${y}h${w - 2 * r}a${r},${r} 0 0 1 ${r},${r}v${h - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - 2 * r)}a${r},${r} 0 0 1 ${-r},${-r}v${-(h - 2 * r)}a${r},${r} 0 0 1 ${r},${-r}Z`;

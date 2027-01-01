@@ -206,4 +206,85 @@
     var gi = new Image(); gi.onload = function () { grain = g.createPattern(gi, 'repeat'); paint(); }; gi.src = '/assets/img/grain.webp';
     (document.fonts && document.fonts.load ? document.fonts.load('900 100px "Climbpals Wide"') : Promise.resolve()).then(ready, ready); say();
   }
+
+  /* The climbing style test: eight answers, each worth 3 for its first style and 2 for its second. A tie goes to the one in
+     the later answer. The profile is the average of the styles you answered like, spread out a little; what you haven't
+     answered yet counts as 5. The app counts the same way (app/src/lib/animal.ts). */
+  var spot = function (i, v) { var a = -Math.PI / 2 + i * Math.PI / 3, r = 216 * (0.2 + 0.08 * v); return [256 + r * Math.cos(a), 256 + r * Math.sin(a)]; };
+  var shapeOf = function (p) { return 'M' + p.map(function (v, i) { return spot(i, v).map(function (n) { return n.toFixed(1); }).join(','); }).join('L') + 'Z'; };
+  var plotted = function (plot, p, pap) {
+    var d = shapeOf(p), own = $('.own', plot); if (own) own.setAttribute('d', d);
+    $$('circle', plot).forEach(function (c, i) { var q = spot(i, p[i]); c.setAttribute('cx', q[0].toFixed(1)); c.setAttribute('cy', q[1].toFixed(1)); });
+    $$('span b', plot).forEach(function (b, i) { b.textContent = p[i]; });
+    plot.setAttribute('aria-label', $$('span', plot).map(function (s) { return s.textContent; }).join(', '));
+    if (pap) { pap.dataset.shape = d; $$('defs path', pap).forEach(function (x) { x.setAttribute('d', d); }); }
+  };
+  var quiz = $('#quiz');
+  if (quiz) {
+    var qs = $$('.q', quiz), dots = $$('.pal-steps i', quiz), prev = $('.back-one', quiz), at = 0, given = [], busy = false, STYLES = JSON.parse(quiz.dataset.styles);
+    var profile = function () {
+      return [0, 1, 2, 3, 4, 5].map(function (i) {
+        var sum = 25 * (qs.length - given.length); given.forEach(function (to) { sum += 3 * STYLES[to[0]][i] + 2 * STYLES[to[1]][i]; });
+        return Math.max(1, Math.min(10, Math.round(5 + (sum / (5 * qs.length) - 5) * 1.8)));
+      });
+    };
+    var show = function (n) {
+      at = n; busy = false; given.length = n; plotted($('.plot', quiz), profile(), $('.paper', quiz));
+      qs.forEach(function (q, i) { q.hidden = i !== n; q.classList.toggle('is-in', i === n); });
+      $$('button', qs[n]).forEach(function (x) { x.removeAttribute('aria-pressed'); });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i <= n); });
+      prev.hidden = !n; $('legend', qs[n]).focus({ preventScroll: true });
+    };
+    var animal = function () {
+      var points = {}; given.forEach(function (to) { points[to[0]] = (points[to[0]] || 0) + 3; points[to[1]] = (points[to[1]] || 0) + 2; });
+      var most = Math.max.apply(null, Object.keys(points).map(function (k) { return points[k]; }));
+      for (var i = given.length - 1; i >= 0; i--) for (var j = 0; j < 2; j++) if (points[given[i][j]] === most) return given[i][j];
+    };
+    quiz.addEventListener('click', function (e) {
+      var b = e.target.closest('.q button'); if (!b || busy) return; busy = true;
+      $$('button', qs[at]).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      given[at] = b.dataset.to.split(' '); given.length = at + 1; plotted($('.plot', quiz), profile(), $('.paper', quiz));
+      setTimeout(function () { if (at < qs.length - 1) show(at + 1); else location.href = '/climbing-style/' + animal() + '/#you-' + profile().map(function (v) { return v.toString(16); }).join(''); }, 260);
+    });
+    prev.addEventListener('click', function () { if (at && !busy) show(at - 1); });
+    // Back from the result: from the start again.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) show(0); });
+  }
+  var who = $('#animal'), yours = who && location.hash.match(/^#you-([1-9a]{6})$/);
+  if (yours) {
+    var mine = yours[1].split('').map(function (v) { return parseInt(v, 16); }), url = location.origin + location.pathname, send = $('#send'), story = $('#story');
+    var name = who.dataset.name, say = 'I climb like a ' + name + ': ' + who.dataset.style.toLowerCase() + '. What’s your climbing style?';
+    plotted($('#plot'), mine); $('.like', who).textContent = 'You climb like a'; $$('.for-you').forEach(function (x) { x.hidden = false; }); $$('.for-them').forEach(function (x) { x.hidden = true; });
+    send.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ text: say, url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(say + ' ' + url).then(function () { send.textContent = 'Link copied'; setTimeout(function () { send.textContent = 'Send the test to a friend'; }, 2000); }, function () {});
+    });
+    /* The story picture, 1080 by 1920, drawn here so it shows your own profile. The app's is the same (AnimalArt.tsx). */
+    var picture = function (face, mark) {
+      var cv = document.createElement('canvas'), g = cv.getContext('2d'), k = 1.36, d = new Path2D($('.paper', who).dataset.shape), mix = window.ClimbPalsPaper.mix, R = window.ClimbPalsPaper.RAMP[who.dataset.colour], SANS = '-apple-system, system-ui, sans-serif';
+      cv.width = 1080; cv.height = 1920; g.fillStyle = mix(R, 0.1); g.fillRect(0, 0, 1080, 1920); g.lineJoin = 'round';
+      var lift = function (draw) { g.save(); g.shadowColor = 'rgba(0,0,0,.42)'; g.shadowBlur = 24; g.shadowOffsetY = 9; draw(); g.restore(); };
+      g.save(); g.translate(540 - 256 * k, 920 - 256 * k); g.scale(k, k);
+      for (var i = 0; i < 12; i++) { var t = i / 11; g.strokeStyle = mix(R, 0.1 + 0.72 * Math.pow(t, 1.1)); g.lineWidth = (40 + 2260 * Math.pow(1 - t, 1.5)) / k; if (i) lift(function () { g.stroke(d); }); else g.stroke(d); }
+      g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = 14; lift(function () { g.stroke(d); }); g.fill(d); g.drawImage(face, 0, 0, 512, 512); g.restore();
+      var shade = g.createLinearGradient(0, 0, 0, 1920); [[0, 0.8], [0.26, 0.35], [0.35, 0], [0.63, 0], [0.73, 0.6], [1, 0.88]].forEach(function (s) { shade.addColorStop(s[0], 'rgba(8,8,9,' + s[1] + ')'); }); g.fillStyle = shade; g.fillRect(0, 0, 1080, 1920);
+      g.textAlign = 'center'; g.fillStyle = '#fff'; var say = function (text, y, font) { g.font = font; g.fillText(text, 540, y); };
+      say('I climb like a', 300, '600 48px ' + SANS); if ('letterSpacing' in g) g.letterSpacing = '-.03em';
+      g.font = '900 160px "Climbpals Wide"'; say(name, 450, '900 ' + Math.min(160, 160 * 940 / g.measureText(name).width) + 'px "Climbpals Wide"'); if ('letterSpacing' in g) g.letterSpacing = '0px';
+      say(who.dataset.style, 1352, '700 52px ' + SANS);
+      $$('#plot span').forEach(function (s, n) { var x = 540 + (n - 2.5) * 156; g.font = '700 52px ' + SANS; g.fillText(mine[n], x, 1434); g.font = '500 27px ' + SANS; g.fillText(s.firstChild.textContent.trim(), x, 1474); });
+      g.save(); var m = 56 / mark.h; g.translate(540 - mark.w * m / 2, 1514); g.scale(m, m); g.fill(mark.d); g.restore();
+      g.fillStyle = 'rgba(255,255,255,.82)'; say('What’s your climbing style?', 1620, '600 38px ' + SANS); say('climbpals.com/climbing-style', 1670, '600 38px ' + SANS);
+      return new Promise(function (ok) { cv.toBlob(function (b) { ok(new File([b], 'climbing-style.png', { type: 'image/png' })); }, 'image/png'); });
+    };
+    // Made ahead: a share sheet only opens straight from the tap.
+    var face = new Image(), file = null; face.src = '/assets/style/art/' + who.dataset.key + '.webp';
+    Promise.all([face.decode(), document.fonts.load('900 100px "Climbpals Wide"'), fetch('/assets/img/mark.svg').then(function (r) { return r.text(); }).then(function (t) { var x = new DOMParser().parseFromString(t, 'image/svg+xml'), b = x.querySelector('[viewBox]').getAttribute('viewBox').split(' '), p = new Path2D(); [].forEach.call(x.querySelectorAll('path'), function (q) { p.addPath(new Path2D(q.getAttribute('d'))); }); return { d: p, w: +b[2], h: +b[3] }; })])
+      .then(function (r) { return picture(face, r[2]); }).then(function (f) { file = f; }, function () { story.hidden = true; });
+    story.addEventListener('click', function () {
+      if (!file) return;
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
+  }
 })();
