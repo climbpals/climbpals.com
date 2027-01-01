@@ -51,7 +51,8 @@ export function gym3d(box, { bg = '#141416', onWall, onClimb, onMove, onFail } =
  vec3 c=C*l;float hold=step(-.5,I.y);
  if(wall>-.5&&I.x>-.5&&abs(I.x-wall)>.5)c*=.34;
  if(climb>-.5&&abs(I.x-wall)<.5){if(hold>.5){if(abs(I.y-climb)>.5)c=mix(c,vec3(.36,.36,.38)*l,.88);else c=C*(.75+.35*l);}}
- if(I.x<-1.5)c=mix(C,bg,max(smoothstep(.45,1.,length(P.xz)/room),1.-smoothstep(cut*1.05,cut*1.9,W)));
+ if(I.x<-1.5)c=mix(C,bg,smoothstep(.45,1.,length(P.xz)/room));
+ if(I.x<-.5)c=mix(c,bg,1.-smoothstep(cut*1.05,cut*1.9,W));
  gl_FragColor=vec4(c,1.);}`));
     gl.linkProgram(pg); gl.useProgram(pg);
     U = Object.fromEntries(['m', 'wall', 'climb', 'ids', 'room', 'bg', 'cut'].map((k) => [k, gl.getUniformLocation(pg, k)]));
