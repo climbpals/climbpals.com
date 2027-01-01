@@ -73,7 +73,7 @@ function creators() {
   <div><dt>Our story</dt><dd>We share the stories we love with everyone who follows <a class="link" href="${INSTAGRAM}" rel="noopener">@climbpals.app</a>.</dd></div>
   <div><dt>A say in the app</dt><dd>You talk to the person who builds it. Tell us what’s missing.</dd></div></dl>
 </section>
-<section class="offer wrap"><div class="card"><h2 class="wide h2">10,000 followers or more? Get a year</h2><p class="lead">Post a reel about ClimbPals and send it to us. You get a year of Plus, or a year of Host if you’re in Canada.</p><a class="btn primary" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a></div></section>
+<section class="offer wrap"><div class="card"><h2 class="wide h2">10,000 followers or more? Get a year</h2><p class="lead">Post a reel about ClimbPals and send it to us. You get a year of Plus.</p><a class="btn primary" href="${INSTAGRAM}" rel="noopener">Message us on Instagram</a></div></section>
 <section class="also wrap"><h2 class="wide h2">Ideas that work well</h2>
   <ol class="steps"><li><b>One session, start to finish.</b> Warm up, project, send, and your day’s numbers at the end.</li><li><b>The climb that won.</b> Your tries on it, and what you’ll change next time.</li><li><b>Climb with someone new.</b> Join a session through the app and film who you meet, if they’re happy to be filmed.</li><li><b>A month in review.</b> Your recap, with the climbs behind the numbers.</li></ol>
   <a class="more" href="/guides/how-to-become-a-climbpals-creator/">Read the full guide</a>

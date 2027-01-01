@@ -176,12 +176,12 @@
   </div>
 </section>
 <script>
-  // Shared links look like ?s=<session id> or ?p=<person id>. With the app installed, iOS opens them in the app
+  // Shared links look like ?s=<session id>, ?p=<person id>, ?g=<gym id> (a gym's poster) or ?w=<climbing together>. With the app installed, iOS opens them in the app
   // before this page loads; if not, show the invite and try the app once.
   (function () {
     var q = new URLSearchParams(location.search);
     var id = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    var s = q.get('s'), p = q.get('p'), deep = null;
+    var s = q.get('s'), p = q.get('p'), g = q.get('g'), w = q.get('w'), deep = null;
     if (s && id.test(s)) {
       deep = 'climbpals://session/' + s.toLowerCase();
       document.getElementById('invite-title').textContent = 'You’re invited to climb';
@@ -190,6 +190,14 @@
       deep = 'climbpals://person/' + p.toLowerCase();
       document.getElementById('invite-title').textContent = 'Follow me on ClimbPals';
       document.getElementById('invite-mascot').src = '/assets/mascots/tree-frog.png';
+    } else if (g && id.test(g)) {
+      deep = 'climbpals://gym/' + g.toLowerCase();
+      document.getElementById('invite-title').textContent = 'Your gym is on ClimbPals';
+      document.getElementById('invite-sub').textContent = 'Get the app, then scan the code again. You’ll see what’s on the walls and hear about new climbs.';
+    } else if (w && id.test(w)) {
+      deep = 'climbpals://together/' + w.toLowerCase();
+      document.getElementById('invite-title').textContent = 'Climb with me';
+      document.getElementById('invite-sub').textContent = 'A friend wants to climb regularly with you. Open it in ClimbPals to say yes.';
     }
     if (!deep) return;
     document.getElementById('home').hidden = true;
