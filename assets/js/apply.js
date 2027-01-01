@@ -30,7 +30,7 @@
     gym = g; list.hidden = true; input.hidden = !!g; picked.hidden = !g; cityRow.hidden = !(g && !g.id);
     if (g) { $('b', picked).textContent = g.name; $('span', picked).textContent = [g.city, g.country].filter(Boolean).join(', ') || 'Not in our list yet'; }
     var here = !!g && /^toronto$/i.test(g.city || form.elements.city.value.trim()); meet.hidden = !here; if (!here) form.elements.how.value = 'video';
-    asks.hidden = !(g && g.asks); if (g && g.asks) asks.textContent = g.asks === 1 ? '1 climber has asked for ' + g.name + '.' : g.asks + ' climbers have asked for ' + g.name + '.';
+    asks.hidden = !(g && g.asks); if (g && g.asks) asks.textContent = g.asks === 1 ? '1 climber wants ' + g.name + ' on ClimbPals.' : g.asks + ' climbers want ' + g.name + ' on ClimbPals.';
     say(g && g.taken ? g.name + ' is already run by its own people here. If that isn’t you, write to us.' : '');
   }
   form.elements.city.addEventListener('input', function () { meet.hidden = !/^toronto$/i.test(this.value.trim()); if (meet.hidden) form.elements.how.value = 'video'; });

@@ -135,10 +135,11 @@ export default function home({ v }) {
       <a class="btn secondary" href="${STORE}">Get ClimbPals</a>
     </div>
     <p class="fine">Already have the app? Tap “Open in ClimbPals”.</p>
+    <p class="fine" id="invite-gym" hidden>Do you run this gym? <a href="/for-gyms/" style="color:inherit;text-decoration:underline">See what you get</a></p>
   </div>
 </section>
 <script>
-  // Shared links look like ?s=<session id>, ?p=<person id>, ?g=<gym id> (a gym's poster) or ?w=<climbing together>. With the app installed, iOS opens them in the app
+  // Shared links look like ?s=<session id>, ?p=<person id>, ?g=<gym id> (a gym's poster, or a gym that isn't here yet) or ?w=<climbing together>. With the app installed, iOS opens them in the app
   // before this page loads; if not, show the invite and try the app once.
   (function () {
     var q = new URLSearchParams(location.search);
@@ -156,6 +157,14 @@ export default function home({ v }) {
       deep = 'climbpals://gym/' + g.toLowerCase();
       document.getElementById('invite-title').textContent = 'Your gym is on ClimbPals';
       document.getElementById('invite-sub').textContent = 'Get the app, then scan the code again. You’ll see what’s on the walls and hear about new climbs.';
+      // A gym that isn't here yet: a friend shared "I want this at my gym". Climbers say it too in the app, the gym starts here.
+      fetch((/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:56321' : 'https://nhbdwcbptxvlyqjapabj.supabase.co') + '/functions/v1/gym-request',
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'gym', gym: g }) }).then(function (r) { return r.json(); }).then(function (r) {
+        var at = r.gym; if (!at || at.taken) return;
+        document.getElementById('invite-title').textContent = 'I want ' + at.name + ' on ClimbPals';
+        document.getElementById('invite-sub').textContent = (at.asks ? (at.asks === 1 ? '1 climber wants it so far. ' : at.asks + ' climbers want it so far. ') : '') + 'Get the app, open this link again, and tap I want this at my gym.';
+        var run = document.getElementById('invite-gym'); run.hidden = false; run.querySelector('a').href = '/for-gyms/?gym=' + g.toLowerCase();
+      }, function () {});
     } else if (w && id.test(w)) {
       deep = 'climbpals://together/' + w.toLowerCase();
       document.getElementById('invite-title').textContent = 'Climb with me';
