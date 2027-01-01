@@ -93,5 +93,11 @@
  "climbing-gym-map": {
   "kind": "map",
   "place": "world"
+ },
+ "bouldering-in-toronto": {
+  "kind": "word",
+  "colour": "blue",
+  "text": "416",
+  "size": 400
  }
 }
