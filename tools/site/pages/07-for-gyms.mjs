@@ -34,7 +34,6 @@ function forGyms() {
     ['Events and offers', 'They show on your page and in your climbers’ feed. People tap “I’m going”.'],
     ['Ratings and notes', 'Stars, soft or hard, and short notes to your setters.'],
     ['Your numbers', 'How many people you reached, how many saw it, and how many climbed here. From your first day on.'],
-    ['People who stopped coming', 'Send something to those who haven’t climbed in 30 days.'],
     ['Posters and pictures', 'A poster with your code, and posts for Instagram, made for you.'],
     ['The blue tick', 'So climbers know it’s really you.'],
   ];
