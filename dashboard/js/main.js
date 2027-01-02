@@ -50,9 +50,9 @@ function signIn() {
   };
   const mail = () => h('input', { type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@yourgym.com', value: email, oninput: (e) => { email = e.target.value; } });
   const bad = () => (/^\S+@\S+\.\S+$/.test(email.trim()) ? null : 'Type your email first.');
-  const first = location.hash.startsWith('#/start');   // from our "your gym is ready" email
-  const start = () => form(first ? 'Your gym is ready' : 'Run your gym', first ? 'Sign in with the email you applied with. No password needed.' : 'Sign in with the email that runs your gym.', field('Email', mail()), 'Email me a code',
-    async () => bad() ?? (await sendCode(email, first)) ?? (code(), null), h('button', { type: 'button', class: 'link', onclick: pass }, 'Use a password'));
+  let first = location.hash.startsWith('#/start');   // from our "your gym is ready" email
+  const start = () => form(first ? 'Open your gym' : 'Run your gym', first ? 'Sign in with the email you applied with. No password needed.' : 'Sign in with the email that runs your gym.', field('Email', mail()), 'Email me a code',
+    async () => bad() ?? (await sendCode(email, first)) ?? (code(), null), [h('button', { type: 'button', class: 'link', onclick: pass }, 'Use a password'), first ? null : h('button', { type: 'button', class: 'link', onclick: () => { first = true; start(); } }, 'First time here?')]);
   const code = () => {
     const n = h('input', { autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: 7, class: 'code', oninput: () => { if (n.value.replace(/\D/g, '').length === 6) n.form.requestSubmit(); } });
     form('Check your email', first ? `A 6-digit code is on its way to ${email.trim()}.` : `If ${email.trim()} has a ClimbPals account, a 6-digit code is on its way.`, field('Code', n), 'Sign in', () => checkCode(email, n.value),

@@ -21,7 +21,7 @@ export async function pictures({ gym, arg }) {
   const cv = h('canvas', { 'aria-label': 'Your picture', role: 'img' }), opts = h('div', { class: 'opts' });
   const title = h('input', { maxlength: 60, oninput: (e) => { s.title = e.target.value; draw(); } }), line = h('input', { maxlength: 90, oninput: (e) => { s.line = e.target.value; draw(); } });
 
-  const wallOf = () => sets.find((p) => p.id === s.id)?.wall ?? sets[0]?.wall ?? [...list].sort((a, b) => b.set_on.localeCompare(a.set_on))[0]?.wall;
+  const wallOf = () => sets.find((p) => p.id === s.id)?.wall ?? [...list].sort((a, b) => b.set_on.localeCompare(a.set_on))[0]?.wall;
   const on = () => list.filter((c) => c.wall === s.wall);
   function fill() {
     const e = gym.events.find((p) => p.id === s.id) ?? gym.events[0];

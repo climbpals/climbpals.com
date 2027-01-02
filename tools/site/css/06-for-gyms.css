@@ -13,7 +13,7 @@
 .none { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; } .ask .none input { width: 20px; min-height: 20px; height: 20px; padding: 0; margin: 0; accent-color: #fff; appearance: auto; -webkit-appearance: auto; } .ask .none span { font-weight: 400 !important; }
 #apply-sent h3 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; color: var(--text); margin: 0 0 12px; } #apply-sent p + p { margin-top: 12px; }
 @media (max-width: 699px) { .stage .desk { max-width: 94%; max-height: none; } } .price-card .plan-head .lead { margin: 12px 0 0; }
-@media (min-width: 700px) { .loop .ring { grid-template-columns: repeat(4, 1fr); gap: 28px; } .loop li::after { left: auto; right: -19px; top: 50%; bottom: auto; margin: -5px 0 0; transform: rotate(-45deg); } .price-card dl { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 700px) { .loop .ring { grid-template-columns: repeat(4, 1fr); gap: 28px; } .loop li::after { left: auto; right: -19px; top: 50%; bottom: auto; margin: -5px 0 0; transform: rotate(-45deg); } .price-card dl { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 900px) { .apply { padding: 96px 0 32px; } #get dl { grid-template-columns: repeat(3, 1fr); } .loop { padding-top: 96px; } .picks.days { margin: 0; padding: 2px 0; } }
 .booked { display: grid; gap: 20px; justify-items: start; } .booked[hidden] { display: none; } .booked > * { margin: 0; max-width: 100%; min-width: 0; } .booked .picks.days { width: calc(100% + 2 * var(--pad)); max-width: none; } .booked .cta { margin: 4px 0 0; } .booked .btn:disabled { opacity: .5; }
 @media (min-width: 900px) { .booked .picks.days { width: 100%; } }

@@ -25,7 +25,7 @@ const myGym = () => ({
         <label class="field"><span>Code from your email</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits"><small id="code-to"></small></label>
         <p class="status" role="status"></p><button class="btn primary" type="submit">That’s me</button><button class="link" type="button" id="code-back">Use another email</button>
       </form>
-      <div class="after" id="want-after" hidden><button class="btn primary" type="button" id="want-share">Share</button><a class="btn secondary" href="${STORE}">Get the app</a><p class="fine">Use the same email in the app. You’ll hear there when your gym joins. Free on iPhone, coming to Android.</p></div>
+      <div class="after" id="want-after" hidden><p class="lead">Now tell your gym to contact us. Then you log its own climbs with their real grades, and see it in 3D.</p><button class="btn primary" type="button" id="want-tell">Tell your gym</button><button class="btn secondary" type="button" id="want-share">Share with friends</button><a class="btn secondary" href="${STORE}">Get the app</a><p class="fine">Use the same email in the app. You’ll hear there when your gym joins. Free on iPhone, coming to Android.</p></div>
       <p class="fine ways"><a class="link" id="want-open" href="/">Open it in the app</a><a class="link" id="want-run" href="/for-gyms/">I run this gym</a><button class="link" type="button" id="want-other">Another gym</button></p>
     </div>
     <noscript><p>This page needs JavaScript. You can also do it in the app.</p></noscript>

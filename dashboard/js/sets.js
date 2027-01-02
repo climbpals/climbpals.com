@@ -132,22 +132,36 @@ function wallSet({ gym, arg }, w, was) {
   const old = w.climbs, d = was && !(was.add == null && was.down == null) ? { keep: {}, down: [], add: [], ...was } : { all: old.length > 0 && !arg.some && !arg.down, pic: null, shape: null, keep: {}, down: [], add: [] };
   if (arg.down && old.some((c) => c.id === arg.down) && !d.all && !d.down.includes(arg.down)) d.down.push(arg.down);
   delete d.at; d.kind ??= old[0]?.kind ?? 'boulder';
-  let lit = null, more = localStorage.getItem('climbpals-gym-fine') === '1', late, first = true;
+  let lit = null, more = localStorage.getItem('climbpals-gym-fine') === '1', late, first = true, seen = was?.at ?? null, dirty = false, line = Promise.resolve();
   const pics = h('div', {}), news = h('div', {}), stays = h('div', {}), foot = h('span', { class: 'muted', role: 'status' });
   const wall = () => ({ pic: d.pic ?? (d.all ? null : w.pic), w: d.shape?.w ?? w.w, h: d.shape?.h ?? w.h }), up = () => (d.all ? [] : old.filter((c) => !d.down.includes(c.id)).map((c) => ({ ...c, holds: d.pic ? d.keep[c.id] ?? null : c.holds })));
-  const send = () => rpc('save_gym_draft', { p_wall: w.id, p_what: idle({ ...d, all: d.all && !!d.add.length }) ? null : d });
-  const keep = () => { foot.textContent = 'Saving…'; clearTimeout(late); late = setTimeout(async () => { late = null; try { await send(); if (!late) foot.textContent = says2(); } catch (e) { foot.textContent = 'Not saved'; oops(e); } }, 500); };
+  // One save after the other, each on top of the version this page has open: what another phone did in between is never saved over.
+  const send = () => { dirty = false; const go = line.then(async () => { seen = await rpc('save_gym_draft', { p_wall: w.id, p_what: idle({ ...d, all: d.all && !!d.add.length }) ? null : d, p_seen: seen, p_check: true }); }); line = go.catch(() => { dirty = true; }); return go; };
+  const keep = () => { dirty = true; foot.textContent = 'Saving…'; clearTimeout(late); late = setTimeout(async () => { late = null; try { await send(); if (!late) foot.textContent = says2(); } catch (e) { foot.textContent = 'Not saved'; oops(e); } }, 500); };
   const says2 = () => (d.add.some(need) ? `${missing(d.add)}. Saved.` : idle({ ...d, all: d.all && !!d.add.length }) ? '' : `${says(d, w)}. Saved, not live yet.`);
 
+  /** Boulders or routes: the climbs a photo found that have no grade of their own yet turn with it. */
+  function turn(k) {
+    const from = d.kind; d.kind = k;
+    for (const r of d.add) {
+      const own = r.holds && gradeBy(gym) === 'hold' ? meaning(gym, from, r.color) : null;
+      if (r.kind !== from || !(r.grade == null || (own && r.grade === own.from))) continue;
+      const m = r.holds && gradeBy(gym) === 'hold' ? meaning(gym, k, r.color) : null;
+      Object.assign(r, { kind: k, grade: m?.from ?? null, grade_to: m && m.to > m.from ? m.to : null, tag: null });
+    }
+    if (d.add.length) keep();
+  }
   function photo() {
     const s = wall();
     fromPhoto({ name: w.name, w: s.w ?? undefined, h: s.h ?? (d.kind === 'route' ? 12 : undefined) }, async (got) => {
       const key = await upload(gym.id, got.pic, 'wall'), last = d.add.at(-1), before = d.pic;
+      // Gone in the photo before this one: this photo decides again. What you ticked yourself stays ticked.
+      d.down = d.down.filter((x) => !d.gone?.includes(x));
       const pairs = d.all ? [] : stillThere(old.filter((c) => !d.down.includes(c.id)), got.climbs, got.w, got.h), kept = new Map(pairs.map(([a, b]) => [b, a]));
       // What was already sorted from an earlier photo keeps its grade.
       const mine = new Map(stillThere(d.add, got.climbs.filter((c) => !kept.has(c)), got.w, got.h).map(([a, b]) => [b, a]));
       d.keep = Object.fromEntries(pairs.map(([a, b]) => [a.id, b.holds]));
-      if (!d.all) d.down = [...new Set([...d.down, ...old.filter((c) => c.holds?.length && !d.keep[c.id]).map((c) => c.id)])];
+      if (!d.all) { d.gone = old.filter((c) => c.holds?.length && !d.keep[c.id] && !d.down.includes(c.id)).map((c) => c.id); d.down = [...d.down, ...d.gone]; }
       d.add = [...got.climbs.filter((c) => !kept.has(c)).slice(0, 100).map((c) => { const a = mine.get(c); if (a) return { ...a, holds: c.holds, color: c.color }; const m = gradeBy(gym) === 'hold' ? meaning(gym, d.kind, c.color) : null; return { id: crypto.randomUUID(), kind: d.kind, grade: m?.from ?? null, grade_to: m && m.to > m.from ? m.to : null, color: c.color, tag: null, style: null, name: '', setter: last?.setter ?? '', holds: c.holds }; }), ...d.add.filter((r) => !r.holds)].slice(0, 100);
       d.pic = key; d.shape = { w: got.w, h: got.h, vols: got.vols }; lit = null;
       // The photo before this one goes only once the new one is saved.
@@ -163,7 +177,7 @@ function wallSet({ gym, arg }, w, was) {
       h('ul', { class: 'cards' }, d.add.map(one)), adder());
     const rest = d.all ? [] : old;
     stays.replaceChildren(...(rest.length ? [h('h2', {}, 'On the wall now'), h('ul', { class: 'cards' }, rest.map((c) => { const gone = d.down.includes(c.id), holds = d.pic ? d.keep[c.id] ?? null : c.holds; return h('li', { class: gone ? 'gone' : null }, climbPic(gone ? { pic: w.pic, w: w.w, h: w.h } : s, gone && !d.pic ? c.holds : gone ? c.holds : holds) ?? h('span', { class: 'ph' }, dot(c.color)),
-      h('div', { class: 'grow row mid' }, h('span', { class: 'grow' }, h('b', { class: 'key' }, mark(c), gradeOf(c)), h('small', {}, climbName(c))), h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: gone, onchange: (e) => { d.down = e.target.checked ? [...d.down, c.id] : d.down.filter((x) => x !== c.id); keep(); draw(); } }), 'Comes down'))); }))] : []));
+      h('div', { class: 'grow row mid' }, h('span', { class: 'grow' }, h('b', { class: 'key' }, mark(c), gradeOf(c)), h('small', {}, climbName(c))), h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: gone, onchange: (e) => { d.gone = d.gone?.filter((x) => x !== c.id); d.down = e.target.checked ? [...d.down, c.id] : d.down.filter((x) => x !== c.id); keep(); draw(); } }), 'Comes down'))); }))] : []));
     if (first) { first = false; foot.textContent = was ? says2() : ''; if (arg.down) keep(); }
   }
   /** A new climb: its picture, its grade in one tap, and nothing else it doesn't need. */
@@ -184,8 +198,8 @@ function wallSet({ gym, arg }, w, was) {
     }));
   }
   draw();
-  return h('div', { class: 'page' }, h('div', { class: 'head' }, h('div', { class: 'title' }, h('a', { class: 'back', href: '#/set' }, 'New set'), h('h1', {}, w.name)), chips('Boulders or routes', [['boulder', 'Boulders'], ['route', 'Routes']], d.kind, (k) => { d.kind = k; draw(); })),
-    old.length ? h('div', { class: 'field' }, h('span', { class: 'label' }, 'What changed?'), chips('What changed?', [[1, `The whole wall`], [0, 'Only some climbs']], d.all ? 1 : 0, (v) => { d.all = !!v; d.down = []; d.keep = {}; keep(); draw(); })) : null,
+  return h('div', { class: 'page' }, h('div', { class: 'head' }, h('div', { class: 'title' }, h('a', { class: 'back', href: '#/set' }, 'New set'), h('h1', {}, w.name)), chips('Boulders or routes', [['boulder', 'Boulders'], ['route', 'Routes']], d.kind, (k) => { turn(k); draw(); })),
+    old.length ? h('div', { class: 'field' }, h('span', { class: 'label' }, 'What changed?'), chips('What changed?', [[1, `The whole wall`], [0, 'Only some climbs']], d.all ? 1 : 0, (v) => { d.all = !!v; d.down = []; d.gone = []; d.keep = {}; keep(); draw(); })) : null,
     h('div', { class: 'wallset' }, pics, h('div', { class: 'stackup' }, news, stays)),
-    h('div', { class: 'row end savebar' }, foot, button('Done with this wall', async () => { clearTimeout(late); await send(); location.hash = '#/set'; }, { kind: 'primary' })));
+    h('div', { class: 'row end savebar' }, foot, button('Done with this wall', async () => { clearTimeout(late); if (late || dirty) await send(); location.hash = '#/set'; }, { kind: 'primary' })));
 }

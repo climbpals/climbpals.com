@@ -94,7 +94,7 @@ export default function home({ v }) {
 
 <section class="story creators" aria-labelledby="gyms-title"><article class="chapter">
   <div class="stage on-paper">${paper('domes', { colour: 'blue', density: 0.72 })}${phone({ shot: 'gym-page', alt: 'A gym’s page in ClimbPals, with a blue tick, its climbs, its walls and its new sets.' })}</div>
-  <div class="words"><h2 class="wide h1" id="gyms-title">Now gyms can join</h2><p class="lead">Your climbs, your gym in 3D and your new sets, in the app your climbers already use. We’re looking for our first 20 gyms, free for their first year.</p><a class="btn primary" href="/for-gyms/">See what your gym gets</a></div>
+  <div class="words"><h2 class="wide h1" id="gyms-title">Now gyms can join</h2><p class="lead">Your climbs, your gym in 3D and your new sets, in the app your climbers already use. We’re looking for our first 20 gyms, free for their first 3 months.</p><a class="btn primary" href="/for-gyms/">See what your gym gets</a></div>
 </article></section>
 
 <section class="places on-paper">

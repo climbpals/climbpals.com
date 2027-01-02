@@ -5,7 +5,7 @@ export const KINDS = { event: 'Event', offer: 'Offer', news: 'News', set: 'New s
 
 /** Everyone who joined hears about a post, or nobody: one switch, and how it looks on their phone. */
 export function tell(gym, n, { on = true, title, body }) {
-  const done = n.told.some((t) => Date.now() - Date.parse(t.at) < 72e6);   // the day's one has gone out
+  const done = !!n.told_at || n.told.some((t) => Date.now() - Date.parse(t.at) < 72e6);   // the day's one has gone out
   const to = { notify: on && !done && n.alerts_on > 0 }, sw = h('input', { type: 'checkbox', role: 'switch', checked: to.notify, disabled: done || !n.alerts_on, onchange: () => { to.notify = sw.checked; draw(); } });
   const see = h('div', { class: 'buzz', 'aria-hidden': 'true' });
   const draw = () => {

@@ -68,6 +68,7 @@ function fresh() {
 }
 
 const SAYS = {
+  draft_changed: 'This wall was changed on another phone or computer. Load the page again to see it.',
   climb_gone: 'This climb is gone. Load the page again.', gym_unavailable: 'This gym isn’t on ClimbPals.', gym_has_owner: 'Someone already runs this page. Sign in with the gym’s account, or write to climbpalsapp@gmail.com.', already_yours: 'You’re already on this gym’s team.',
   claim_invalid: 'Add your job and a work email.', claim_gone: 'This request is answered already. Load the page again.', time_taken: 'There’s another call at that time.', time_missing: 'Pick a time first.', hours_invalid: 'Each time needs an end after its start.',
   username_taken: 'That username is taken.', name_reserved: 'That name can’t be used here. Use your gym’s name.', birthday_invalid: 'That birthday doesn’t look right.', birthday_required: 'Add your birthday.', slow_down: 'That’s a lot in one day. Try again tomorrow.', too_few_away: 'Fewer than 5 people have been away for a month. Send it to everyone, or post it without notifying.', notified_enough: 'You’ve notified everyone today. You can still post without notifying.',

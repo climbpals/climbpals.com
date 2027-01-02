@@ -56,7 +56,7 @@ function next(gym, n, climbs, staff) {
   const up = gym.walls.filter((w) => w.climbs.length).sort((a, b) => old(a, climbs).localeCompare(old(b, climbs)))[0], e = gym.events[0];
   const its = [
     ...(staff ? [[!(gym.page?.photo_key && gym.page?.logo_key), 'Add your photo and logo', 'Climbers see them on your page', '#/page'], [!gym.page?.hours, 'Add your opening hours', null, '#/page']] : []),
-    ...(staff ? [[!n.members, 'Print the poster people join from', 'For your front desk', '#/pictures?make=join'], [!gym.posts.length, 'Tell people about your next set', 'One post, and everyone who joined can hear about it', '#/posts?new=set']] : []),
+    ...(staff ? [[n.members < 20, 'Print the poster people join from', 'Everyone who joins hears about your next set', '#/pictures?make=join'], [!gym.posts.length, 'Tell people about your next set', 'One post, and everyone who joined can hear about it', '#/posts?new=set']] : []),
     [!gym.climbs_up, 'List your climbs, if you want', 'People can then see and log each one', '#/set'],
     [!!e && staff, e?.title, e && `${when(e.starts_at)}, ${e.going} going`, '#/posts'],
     [!!up && !!old(up, climbs) && Date.now() - Date.parse(old(up, climbs)) > 21 * 864e5, `${up?.name} is your oldest set`, up && old(up, climbs) ? `Last set ${ago(old(up, climbs)).replace(/^(Today|Yesterday)/, (x) => x.toLowerCase())}` : null, `#/set?wall=${up?.id}`],

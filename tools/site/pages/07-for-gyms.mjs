@@ -15,8 +15,8 @@ function forGyms() {
   const faq = [
     ['Why is my gym already in the app?', 'Climbers log where they climb, so the app knows the name and address of thousands of gyms from public maps. That’s all it has. Your page, your climbs and your news only start once you run it.'],
     ['So what am I applying for?', 'To run your gym’s page: to put up climbs, post news, and see your numbers. We talk first, so nobody else can speak for your gym.'],
-    ['Is it really free?', 'Yes. The first 20 gyms get their whole first year free, with everything in it. We never ask for a card.'],
-    ['What happens after the first year?', 'We talk about it with you well before your year ends. You decide then if you stay. Nothing is ever charged by itself.'],
+    ['Is it really free?', 'The first 3 months are, for our first 20 gyms, with everything in it. We don’t ask for a card.'],
+    ['What does it cost after that?', 'US$49.99 a month for each gym, plus tax. We ask you before your 3 months end, and you decide then if you stay. Nothing is ever charged by itself.'],
     ['Why only 20?', 'We set up each gym with you, and we’re a small team. When the places are gone you can still apply, and we write to you when we take more.'],
     ['Do climbers pay?', 'No. Joining your gym, picking your climbs and getting your news are free for every climber.'],
     ['Who on my team can use it?', 'One account runs the page. Sign in with it on as many phones and computers as you need.'],
@@ -38,12 +38,12 @@ function forGyms() {
     ['The blue tick', 'So climbers know it’s really you.'],
   ];
   return {
-    path: '/for-gyms/', title: 'For climbing gyms', hero: true, description: 'Run your gym’s page in ClimbPals: your climbs on a photo of each wall, your gym in 3D, new sets on your climbers’ phones, and your numbers. We’re looking for our first 20 gyms, free for their first year.',
+    path: '/for-gyms/', title: 'For climbing gyms', hero: true, description: 'Run your gym’s page in ClimbPals: your climbs on a photo of each wall, your gym in 3D, new sets on your climbers’ phones, and your numbers. We’re looking for our first 20 gyms, free for their first 3 months.',
     schema: [crumbs([['ClimbPals', '/'], ['For gyms', '/for-gyms/']]), faqSchema(faq)], script: '<script src="/assets/js/apply.js" defer></script>',
     body: `<section class="hero sub on-paper">
   ${paper('layers', { anchor: '#hero-phone', ay: 0.5, outer: 0.56, colour: 'blue', play: 'load' })}
   <div class="wrap">
-    <div class="words"><h1 class="wide h1">Bring your climbers back</h1><p class="lead">Your new climbs, events and offers go straight to their phones. You already pay for new climbs. ClimbPals tells your climbers when they’re up.</p><div class="cta">${apply}<a class="btn quiet" href="#get">What you get</a></div><p class="fine" data-places>We’re looking for our first 20 gyms. Free for your first year.</p></div>
+    <div class="words"><h1 class="wide h1">Bring your climbers back</h1><p class="lead">Your new climbs, events and offers go straight to their phones. You already pay for new climbs. ClimbPals tells your climbers when they’re up.</p><div class="cta">${apply}<a class="btn quiet" href="#get">What you get</a></div><p class="fine" data-places>We’re looking for our first 20 gyms. Free for your first 3 months.</p></div>
     <div class="hero-phone" id="hero-phone">${phone({ shot: 'gym-page', alt: 'A gym’s page in ClimbPals, with a blue tick, its climbs, its walls and its new sets.', eager: true })}</div>
   </div>
 </section>
@@ -60,7 +60,7 @@ function forGyms() {
   <dl>${give.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
 </section>
 <section class="offer wrap" id="plan"><div class="card price-card"><div class="plan-head"><h2 class="wide h2">Our first 20 gyms</h2><p class="lead">We’re looking for 20 gyms to build this with. You get everything above, and we listen to what you need next.</p></div>
-  <dl><div><dt class="wide">Free</dt><dd>for your whole first year</dd></div><div><dt class="wide" id="places-n">20</dt><dd id="places-t">places</dd></div></dl>
+  <dl><div><dt class="wide">Free</dt><dd>for your first 3 months</dd></div><div><dt class="wide">$49.99</dt><dd>US dollars a month per gym after that, plus tax, if you stay</dd></div><div><dt class="wide" id="places-n">20</dt><dd id="places-t">places</dd></div></dl>
   <ul class="ticks"><li>No card, no contract</li><li>As many climbers, climbs and walls as you have</li><li>As many phones and computers as you need</li><li>We set up your first wall with you</li></ul></div></section>
 <section class="also wrap" id="how"><h2 class="wide h2">How it starts</h2>
   <ol class="steps"><li><b>Apply, and book a call.</b> Find your gym below and choose when we talk. The invitation goes straight to your calendar.</li><li><b>We talk for 20 minutes.</b> On a video call, or at your gym if you’re in Toronto. You see it all, and we make sure it’s really your gym.</li><li><b>Your page opens.</b> You get an email. Sign in with the address you applied with. There’s no password.</li><li><b>We put up your first wall together.</b> From a photo you take. Then hang the poster, and climbers scan it to join.</li></ol>

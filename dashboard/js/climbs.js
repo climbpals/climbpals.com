@@ -1,5 +1,5 @@
 import { rpc } from './api.js';
-import { ago, button, cap, chips, climbName, confirm, count, dialog, dot, empty, field, gradeOf, h, head, icon, menu, noGrade, spots, toast } from './ui.js';
+import { ago, button, cap, card, chips, climbName, confirm, count, dialog, dot, empty, field, gradeOf, h, head, icon, menu, noGrade, spots, toast } from './ui.js';
 import { climbPic } from './pics.js';
 import { gradePick, holdsPick, mark, typePick } from './sets.js';
 

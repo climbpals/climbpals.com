@@ -93,11 +93,13 @@
       }).catch(function (x) { say(code, why(x)); if (!token) code.elements.code.select(); }).finally(function () { busy(code, false); });
   });
 
-  /* One link, for friends and for the gym */
-  $('#want-share').onclick = function () {
-    var b = this, url = 'https://climbpals.com/?g=' + gym.id;
+  /* One link for the gym, where it contacts us, and one for friends */
+  function send(b, url) {
+    var t = b.textContent;
     if (navigator.share) return void navigator.share({ url: url }).catch(function () {});
-    navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Share'; }, 2000); }, function () { prompt('Copy this link', url); });
-  };
+    navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = t; }, 2000); }, function () { prompt('Copy this link', url); });
+  }
+  $('#want-tell').onclick = function () { send(this, 'https://climbpals.com/for-gyms/?gym=' + gym.id); };
+  $('#want-share').onclick = function () { send(this, 'https://climbpals.com/?g=' + gym.id); };
   var want = new URLSearchParams(location.search).get('gym'); if (want && id.test(want)) open(want.toLowerCase());
 })();
