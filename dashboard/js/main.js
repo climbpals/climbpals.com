@@ -12,6 +12,7 @@ import { page } from './page.js';
 import { noGym, setUp } from './claim.js';
 import { calendar, requests } from './requests.js';
 import { adminGyms, adminHome } from './admin.js';
+import { nudge, off } from './plan.js';
 
 const root = document.getElementById('app');
 // One account runs a gym, signed in on as many phones and computers as they like. A team of several accounts works too
@@ -27,7 +28,7 @@ const ADMIN = [['admin', 'Home', 'home', adminHome], ['calendar', 'Calendar', 'e
 const PLACES = [['Post', 'post', [['posts', 'Posts'], ['pictures', 'Pictures']]], ['Climbs', 'climbs', [['climbs', 'List'], ['3d', '3D'], ['colours', 'Colours']]], ['Numbers', 'numbers', [['home', 'Your gym'], ['people', 'People']]]];
 const SETUP = [['page', 'Your page', 'page'], ['team', 'Team', 'team']];
 const LAST = 'climbpals-gym-last';
-let gyms = null, gym = null, turn = 0, founder = false, newHere = false;
+let gyms = null, plans = [], gym = null, turn = 0, founder = false, newHere = false;
 
 const brand = (what = 'for gyms') => h('div', { class: 'brand' }, h('img', { src: 'assets/mark.svg', alt: '', width: 26, height: 28 }), h('span', {}, 'ClimbPals'), h('em', {}, what));
 
@@ -72,7 +73,8 @@ async function load() {
   // A gym we said yes to opens the first time its email signs in.
   newHere = false;
   await rpc('take_my_gyms').catch((e) => { if (e.message !== 'setup_required') throw e; newHere = true; });
-  const [mine, f] = await Promise.all([rpc('my_gyms'), rpc('is_founder')]);
+  const [mine, f, p] = await Promise.all([rpc('my_gyms'), rpc('is_founder'), rpc('my_gym_plan').catch(() => [])]);
+  plans = (p ?? []).filter((x) => x.id);
   founder = f;
   gyms = (mine ?? []).filter((g) => g.role);
 }
@@ -80,7 +82,7 @@ async function load() {
 async function choose(id) {
   const [g, walls] = await Promise.all([rpc('gym_page', { p_gym: id }), rpc('gym_climbs', { p_gym: id })]);
   if (!g?.role) throw Object.assign(new Error('role'), { says: 'You’re not on this gym’s team any more.' });
-  gym = { ...g, walls: (walls ?? []).map((w) => { const said = spots(w.climbs ?? []); return { ...w, climbs: (w.climbs ?? []).map((c) => ({ ...c, spot: said.get(c) })) }; }) };
+  gym = { ...g, plan: plans.find((x) => x.id === id), walls: (walls ?? []).map((w) => { const said = spots(w.climbs ?? []); return { ...w, climbs: (w.climbs ?? []).map((c) => ({ ...c, spot: said.get(c) })) }; }) };
   zone.tz = g.timezone ?? undefined;
   const kept = localStorage.getItem('climbpals-gym-grades');
   scales.european = kept ? kept === 'european' : !/^(canada|united states|usa|mexico|australia|new zealand)/i.test(g.country ?? '');
@@ -106,7 +108,7 @@ function frame(who, nav, extra, content, what) {
     h('aside', {},
       brand(what),
       who, h('nav', { 'aria-label': 'Pages' }, nav), h('div', { class: 'me' }, extra, h('small', {}, me()?.email ?? ''), h('button', { type: 'button', class: 'link', onclick: signOut }, 'Sign out'))),
-    h('main', { id: 'main', tabindex: -1 }, content)));
+    h('main', { id: 'main', tabindex: -1 }, what ? null : nudge(gym?.plan), content)));
   root.querySelector('nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
@@ -128,7 +130,7 @@ export async function show() {
       if (mine !== turn) return;
       adminShell(content, p[0]); scrollTo(0, 0); return;
     }
-    if (!gyms.length) return alone('Your gym', noGym());
+    if (!gyms.length) return alone('Your gym', plans[0] && !plans[0].on ? off(plans[0]) : noGym());
     if (!gym || !gyms.some((g) => g.id === gym.id)) { const last = localStorage.getItem(LAST); await choose(gyms.some((g) => g.id === last) ? last : gyms[0].id); }
     if (mine !== turn) return;
     let p = PAGES.find((x) => x[0] === parts[0]) ?? PAGES[0];

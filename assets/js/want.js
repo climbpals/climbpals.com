@@ -31,10 +31,10 @@
   function step(now) { [start, mail, code, after].forEach(function (x) { x.hidden = x !== now; }); $('#want-pic').hidden = now === after; $('#want-party').hidden = now !== after; }
   function count(n, from) {
     var bar = $('#want-bar'), i = $('i', bar); gym.asks = n;
-    bar.setAttribute('aria-label', n + ' of ' + GOAL + ' climbers');
+    bar.setAttribute('aria-label', n + (n === 1 ? ' climber wants' : ' climbers want') + ' this');
     i.style.transform = 'translateX(' + (Math.min(1, (from == null ? n : from) / GOAL) * 100 - 100) + '%)';
     if (from != null) setTimeout(function () { i.style.transform = 'translateX(' + (Math.min(1, n / GOAL) * 100 - 100) + '%)'; }, 60);
-    $('#want-count').textContent = (n ? n + (n === 1 ? ' climber wants' : ' climbers want') + ' this. ' : 'Be the first. ') + (n >= GOAL ? 'We’re contacting the gym.' : 'At ' + GOAL + ', we contact the gym.');
+    $('#want-count').textContent = (n ? n + (n === 1 ? ' climber wants' : ' climbers want') + ' this' : 'Be the first to say it');
   }
   function show(g) {
     gym = g; step(start); $('#want-find').hidden = !!g; box.hidden = !g; $('#want-sub').hidden = false;
@@ -93,13 +93,12 @@
       }).catch(function (x) { say(code, why(x)); if (!token) code.elements.code.select(); }).finally(function () { busy(code, false); });
   });
 
-  /* One link for the gym, where it contacts us, and one for friends */
+  /* One link, for friends and for the gym: this page, with that gym */
   function send(b, url) {
     var t = b.textContent;
     if (navigator.share) return void navigator.share({ url: url }).catch(function () {});
     navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = t; }, 2000); }, function () { prompt('Copy this link', url); });
   }
-  $('#want-tell').onclick = function () { send(this, 'https://climbpals.com/for-gyms/?gym=' + gym.id); };
   $('#want-share').onclick = function () { send(this, 'https://climbpals.com/?g=' + gym.id); };
   var want = new URLSearchParams(location.search).get('gym'); if (want && id.test(want)) open(want.toLowerCase());
 })();

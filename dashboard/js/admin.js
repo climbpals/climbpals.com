@@ -1,5 +1,6 @@
 // Only for us (is_founder): how ClimbPals is doing, and the gyms on it. Totals only.
 import { rpc } from './api.js';
+import { moreTime, standing } from './plan.js';
 import { ago, bars, box, button, card, chips, count, day, empty, h, head, icon, table } from './ui.js';
 
 const at = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -25,10 +26,10 @@ export async function adminHome() {
       box('Reports', h('span', { class: 'muted' }, String(a.reports)), n.reports.length ? table([['What'], ['When', 'num']], n.reports.map((r) => h('tr', {}, h('td', {}, h('b', {}, `A ${r.type.replace('_', ' ')}`), h('small', {}, r.reason ?? '')), h('td', { class: 'num nowrap' }, ago(r.at))))) : h('p', { class: 'muted' }, 'Nothing reported.'))));
 }
 
-export async function adminGyms() {
+export async function adminGyms(again) {
   const [on, r, places] = await Promise.all([rpc('admin_gyms'), rpc('gym_requests_to_answer'), rpc('gym_places')]), wait = r.calls.filter((c) => c.granted_at && !c.open);
   return h('div', { class: 'page' }, head('Gyms', h('span', { class: 'muted' }, `${places.places - places.left} of the first ${places.places} places taken`)),
-    box('On ClimbPals', null, on.length ? table([['Gym'], ['Joined', 'num'], ['Visits, 30 days', 'num'], ['Climbs up', 'num'], ['Last set', 'num'], ['Posts, 30 days', 'num']], on.map((g) => h('tr', {}, h('td', {}, h('b', {}, g.gym), h('small', {}, [g.city, g.owner ?? 'nobody signed in yet'].filter(Boolean).join(', '))), h('td', { class: 'num' }, String(g.members)), h('td', { class: 'num' }, String(g.visits)), h('td', { class: 'num' }, String(g.climbs)), h('td', { class: 'num nowrap' }, g.last_set ? ago(g.last_set) : 'None yet'), h('td', { class: 'num' }, String(g.posts)))))
+    box('On ClimbPals', null, on.length ? table([['Gym'], ['Joined', 'num'], ['Visits, 30 days', 'num'], ['Climbs up', 'num'], ['Last set', 'num'], ['Posts, 30 days', 'num'], ['Plan', 'num']], on.map((g) => h('tr', {}, h('td', {}, h('b', {}, g.gym), h('small', {}, [g.city, g.owner ?? 'nobody signed in yet'].filter(Boolean).join(', '))), h('td', { class: 'num' }, String(g.members)), h('td', { class: 'num' }, String(g.visits)), h('td', { class: 'num' }, String(g.climbs)), h('td', { class: 'num nowrap' }, g.last_set ? ago(g.last_set) : 'None yet'), h('td', { class: 'num' }, String(g.posts)), h('td', { class: 'num nowrap' }, h('button', { type: 'button', class: 'link in', onclick: () => moreTime(g, again) }, standing(g))))))
       : card(null, null, empty('No gyms yet', 'After a call, give the gym its page from the calendar. It shows up here.'))),
     wait.length ? box('Has its page, hasn’t signed in yet', null, table([['Gym'], ['Email'], ['Since', 'num']], wait.map((c) => h('tr', {}, h('td', {}, h('b', {}, c.gym)), h('td', {}, c.email), h('td', { class: 'num nowrap' }, small(ago(c.granted_at))))))) : null,
     box('Gyms climbers want', null, r.wanted.length ? table([['Gym'], ['Website'], ['Climbers', 'num']], r.wanted.map((g) => h('tr', {}, h('td', {}, h('b', {}, g.gym), h('small', {}, [g.city, g.country].filter(Boolean).join(', '))), h('td', {}, g.website && /^https?:/.test(g.website) ? h('a', { class: 'link in', href: g.website, target: '_blank', rel: 'noopener noreferrer' }, g.website.replace(/^https?:\/\/(www\.)?|\/$/g, '')) : ''), h('td', { class: 'num nowrap' }, String(g.asks), g.asks >= 10 ? h('small', {}, 'Contact them') : null)))) : h('p', { class: 'muted' }, 'When climbers tap “I want this at my gym”, the gym shows up here with how many did.')));

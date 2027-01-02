@@ -16,7 +16,7 @@ function forGyms() {
     ['Why is my gym already in the app?', 'Climbers log where they climb, so the app knows the name and address of thousands of gyms from public maps. That’s all it has. Your page, your climbs and your news only start once you run it.'],
     ['So what am I applying for?', 'To run your gym’s page: to put up climbs, post news, and see your numbers. We talk first, so nobody else can speak for your gym.'],
     ['Is it really free?', 'The first 3 months are, for our first 20 gyms, with everything in it. We don’t ask for a card.'],
-    ['What does it cost after that?', 'US$49.99 a month for each gym, plus tax. We ask you before your 3 months end, and you decide then if you stay. Nothing is ever charged by itself.'],
+    ['What does it cost after that?', 'US$49.99 a month for each gym, plus tax. We write to you a week before your 3 months end, and you subscribe in the app if you want to stay. If you don’t, nothing is charged.'],
     ['Why only 20?', 'We set up each gym with you, and we’re a small team. When the places are gone you can still apply, and we write to you when we take more.'],
     ['Do climbers pay?', 'No. Joining your gym, picking your climbs and getting your news are free for every climber.'],
     ['Who on my team can use it?', 'One account runs the page. Sign in with it on as many phones and computers as you need.'],
@@ -24,7 +24,7 @@ function forGyms() {
     ['Can I see what one person climbed?', 'No. You see who joined your gym and who’s coming to an event. Everything about climbing is totals, and notes have no names.'],
     ['Do we need to change how we set?', 'No. Strip and set as you always do, then put the climbs up. It takes a few minutes.'],
     ['Do we have to take photos or use the 3D?', 'No. You say once what your tag colours mean, then tap your climbs in as a list. Climbers pick from that list when they log. You can add photos and the 3D later, or never.'],
-    ['What if we stop?', 'Tell us and your page closes. What climbers logged stays theirs.'],
+    ['What if we stop?', 'Without a plan, your page and its climbs are hidden a week later. We keep them, so everything is back if you return. What climbers logged stays theirs.'],
     ['Does it work with Android?', 'The climbers’ app is on iPhone for now, and the Android version is on its way. You can run your gym from any computer.'],
   ];
   const give = [
@@ -90,7 +90,7 @@ function forGyms() {
   <div class="sent" id="apply-sent" tabindex="-1" hidden><h3 class="wide"></h3><p class="lead"></p><p></p></div>
   <noscript><p>To apply, write to <a class="link" href="mailto:${EMAIL}?subject=Our%20gym">${EMAIL}</a> with your gym’s name and city.</p></noscript>
 </div></section>
-<section class="offer wrap"><div class="card"><h2 class="wide h2">You climb there?</h2><p class="lead">Say you want this at your gym. When 10 climbers do, we contact it.</p><a class="btn quiet" href="/my-gym/">I want this at my gym</a></div></section>
+<section class="offer wrap"><div class="card"><h2 class="wide h2">You climb there?</h2><p class="lead">Show your gym you want this.</p><a class="btn quiet" href="/my-gym/">I want this at my gym</a></div></section>
 ${faqList('Questions from gyms', faq)}
 <section class="close wrap"><h2 class="wide h2">Try it with your next set</h2><p class="lead">We put it up with you.</p>${apply}</section>`,
   };

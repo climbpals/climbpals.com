@@ -1,6 +1,7 @@
 import { me, rpc } from './api.js';
 import { button, chips, field, h, head, part, scales, toast } from './ui.js';
 import { photoPick } from './posts.js';
+import { says } from './plan.js';
 
 /** What climbers see when they open the gym in the app. */
 export async function page({ gym, again }) {
@@ -13,6 +14,7 @@ export async function page({ gym, again }) {
     part('About', 'What climbers read when they open your gym in the app.', field('About your gym', bio), field('Opening hours', hours)),
     part('Links', null, h('div', { class: 'row' }, field('Instagram', ig), field('Website', web))),
     part('Grades on this computer', 'In the app, each climber sees the scale they chose.', chips('How grades read here', [[false, 'V4 and 5.11a'], [true, '6B and 6c']], scales.european, (v) => { scales.european = v; localStorage.setItem('climbpals-gym-grades', v ? 'european' : 'american'); })),
+    gym.plan ? part('Your plan', null, h('p', {}, h('b', {}, says(gym.plan)[0])), h('p', { class: 'muted' }, says(gym.plan)[1])) : null,
     part('Use it on more phones', null, h('p', { class: 'muted' }, `Sign in with ${me()?.email ?? 'the same email'} on any phone or computer, in the app or at climbpals.com/dashboard. The code comes to that email. Everyone works in the same account.`)),
     h('div', { class: 'row end savebar' }, button('Save', async () => {
       await rpc('save_gym_page', { p_gym: gym.id, p_bio: bio.value, p_hours: hours.value, p_instagram: ig.value, p_website: web.value, p_photo_key: photo.key, p_logo_key: logo.key });
