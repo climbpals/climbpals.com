@@ -139,7 +139,9 @@ export const HOLD = { black: '#111113', white: '#F5F5F6', grey: '#8E8E93', red: 
 export const TYPES = ['slab', 'vertical', 'overhang', 'crimpy', 'dyno', 'powerful', 'technical'];
 export const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const dot = (color) => h('i', { class: 'dot', style: { background: HOLD[color] }, title: cap(color) });
-export const climbName = (r) => r.name || (r.spot ? `${cap(r.color)}, ${r.spot}` : cap(r.color));
+/** The tag a gym hangs on a climb: its colour is the grade. Flat like a tag, so nobody takes it for a hold. */
+export const tagDot = (color) => h('i', { class: 'tagdot', style: { background: HOLD[color] }, title: `${cap(color)} tag` });
+export const climbName = (r) => r.name || `${cap(r.color)}${r.tag ? ' holds' : ''}${r.spot ? `, ${r.spot}` : ''}`;
 /** Climbs of one colour on a wall, told apart by where they are, as in the app: gives each its `spot`. `across`: 0 left to 1 right, or null. */
 export function spots(climbs, across = (c) => c.across) {
   const by = new Map(), said = new Map();
@@ -165,7 +167,7 @@ export function atGym(date, time) {
 }
 export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: zone.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export function ago(iso) {
-  const d = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+  const d = Math.floor(((iso.length === 10 ? Date.parse(today()) : Date.now()) - Date.parse(iso)) / 864e5);   // a day is counted in the gym's own days
   return d < 1 ? 'Today' : d < 2 ? 'Yesterday' : d < 14 ? `${d} days ago` : day(iso, new Date(iso).getFullYear() === new Date().getFullYear() ? {} : { year: 'numeric' });
 }
 

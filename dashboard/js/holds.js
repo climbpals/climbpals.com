@@ -67,3 +67,21 @@ export function split(c) {
   let at = 2, gap = -1; for (let i = 2; i <= s.length - 2; i++) if (s[i].u - s[i - 1].u > gap) { gap = s[i].u - s[i - 1].u; at = i; }
   return [{ ...c, holds: s.slice(0, at) }, { ...c, holds: s.slice(at) }];
 }
+/** The wall straightened out at full size, as a picture to keep: `to` is where a spot of the wall is in the photo. */
+export function straighten(img, to, w, h, most = 1600) {
+  const W = Math.round(w >= h ? most : most * w / h), H = Math.round(w >= h ? most * h / w : most), sw = img.width, sh = img.height, src = img.getContext('2d').getImageData(0, 0, sw, sh).data, out = new ImageData(W, H), o = out.data;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    const [a, b] = to((x + .5) / W, 1 - (y + .5) / H), px = Math.min(sw - 1.001, Math.max(0, a * sw - .5)), py = Math.min(sh - 1.001, Math.max(0, b * sh - .5)), X = px | 0, Y = py | 0, p = px - X, q = py - Y, k = (Y * sw + X) * 4;
+    for (let c = 0; c < 3; c++) o[i + c] = (src[k + c] * (1 - p) + src[k + 4 + c] * p) * (1 - q) + (src[k + sw * 4 + c] * (1 - p) + src[k + sw * 4 + 4 + c] * p) * q;
+    o[i + 3] = 255;
+  }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.getContext('2d').putImageData(out, 0, 0);
+  return new Promise((r) => cv.toBlob(r, 'image/jpeg', .84));
+}
+/** Which climbs are still there on a new photo of the same wall: pairs of [before, now], both with the holds as [u, v, …]. */
+export function stillThere(before, now, w, h) {
+  const near = (a, l) => l.some((b) => Math.hypot((a[0] - b[0]) * w, (a[1] - b[1]) * h) < .32), share = (a, b) => a.filter((x) => near(x, b)).length / a.length, all = [];
+  before.forEach((a) => now.forEach((b) => { if (a.color !== b.color || !a.holds?.length) return; const s = Math.min(share(a.holds, b.holds), share(b.holds, a.holds)); if (s >= .6) all.push([s, a, b]); }));
+  const done = new Set();
+  return all.sort((a, b) => b[0] - a[0]).filter(([, a, b]) => !done.has(a) && !done.has(b) && done.add(a) && done.add(b)).map(([, a, b]) => [a, b]);
+}

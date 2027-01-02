@@ -2,7 +2,8 @@
 import { avatarUrl, checkCode, checkPassword, me, onSession, photoUrl, rpc, sendCode, signOut } from './api.js';
 import { button, empty, face, field, h, icon, oops, place, scales, spots, zone } from './ui.js';
 import { home } from './home.js';
-import { climbs, colours, newSet } from './climbs.js';
+import { climbs } from './climbs.js';
+import { colours, newSet } from './sets.js';
 import { walls3d } from './walls3d.js';
 import { posts } from './posts.js';
 import { people, team } from './people.js';
@@ -13,6 +14,9 @@ import { calendar, requests } from './requests.js';
 import { adminGyms, adminHome } from './admin.js';
 
 const root = document.getElementById('app');
+// One account runs a gym, signed in on as many phones and computers as they like. A team of several accounts works too
+// (people.js, set_gym_team), but isn't offered for now.
+const TEAM_ON = false;
 const PAGES = [
   ['home', 'Home', 'home', home], ['set', 'New set', 'set', newSet], ['climbs', 'Climbs', 'climbs', climbs], ['3d', '3D gym', 'cube', walls3d], ['colours', 'Colours', 'colours', colours], ['posts', 'Events and news', 'events', posts, 'staff'],
   ['people', 'People', 'people', people, 'staff'], ['pictures', 'Pictures', 'pictures', pictures], ['team', 'Team', 'team', team], ['page', 'Your page', 'page', page, 'staff'],
@@ -22,9 +26,6 @@ const ADMIN = [['admin', 'Home', 'home', adminHome], ['calendar', 'Calendar', 'e
 // A gym has three places: what it says, what's on its walls, and how it's going. Each opens on its first part.
 const PLACES = [['Post', 'post', [['posts', 'Posts'], ['pictures', 'Pictures']]], ['Climbs', 'climbs', [['climbs', 'List'], ['3d', '3D'], ['colours', 'Colours']]], ['Numbers', 'numbers', [['home', 'Your gym'], ['people', 'People']]]];
 const SETUP = [['page', 'Your page', 'page'], ['team', 'Team', 'team']];
-// One account runs a gym, signed in on as many phones and computers as they like. A team of several accounts works too
-// (people.js, set_gym_team), but isn't offered for now.
-const TEAM_ON = false;
 const LAST = 'climbpals-gym-last';
 let gyms = null, gym = null, turn = 0, founder = false, newHere = false;
 

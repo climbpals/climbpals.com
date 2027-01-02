@@ -44,24 +44,25 @@ export async function posts({ gym, arg, again }) {
     event(p) ? h('td', { class: 'num' }, h('button', { type: 'button', class: 'link', 'aria-label': `${p.going} going. See who`, onclick: () => going(p) }, String(p.going))) : h('td', { class: 'num' }, String(p.notified ?? 0)),
     h('td', { class: 'act' }, menu(`More about ${p.title}`, [event(p) ? ['See who’s going', () => going(p)] : null, event(p) || p.kind === 'set' ? ['Make a picture', () => { location.hash = `#/pictures?make=${p.kind}&post=${p.id}`; }] : null,
       ['Delete', () => confirm(`Delete “${p.title}”?`, p.going ? `${people(p.going)} said they’re going. They won’t be told it’s off.` : 'It goes from your page and from people’s notifications.', 'Delete', async () => { await rpc('delete_gym_post', { p_post: p.id }); await dropPhoto(p.photo_key); toast('Deleted'); await again(); }), true]])));
-  return h('div', { class: 'page' }, head('Post', h('a', { class: 'btn primary', href: '#/posts?new=news' }, 'New post')),
+  return h('div', { class: 'page' }, head('Post', h('a', { class: 'btn primary', href: '#/posts?new=set' }, 'New post')),
     gym.events.length ? box('Coming up', null, table([['Event'], ['When'], ['Going', 'num'], ['', 'act']], gym.events.map(row), 'long')) : null,
-    box('Posted', null, gym.posts.length ? table([['Post'], ['Type'], ['Posted'], ['Notified', 'num'], ['', 'act']], gym.posts.map(row), 'long') : empty('Nothing posted yet', 'News, an event or an offer. It shows on your gym’s page in the app.')));
+    box('Posted', null, gym.posts.length ? table([['Post'], ['Type'], ['Posted'], ['Notified', 'num'], ['', 'act']], gym.posts.map(row), 'long') : empty('Nothing posted yet', 'A new set, news, an event or an offer. It shows on your gym’s page, and you can notify everyone who joined.')));
 }
 const going = (p) => dialog(p.title, () => { const box = h('div', { class: 'boot small' }); rpc('gym_event_people', { p_post: p.id }).then((list) => { box.className = ''; box.replaceChildren(list.length ? h('ul', { class: 'folks' }, list.map((x) => h('li', {}, face(x, avatarUrl(x.avatar_key)), h('div', {}, h('b', {}, x.name), h('small', {}, `@${x.username}`))))) : h('p', { class: 'muted' }, 'No one yet.')); }).catch((e) => { box.className = ''; box.replaceChildren(h('p', { class: 'muted' }, e.says ?? 'This didn’t load.')); }); return box; });
 
 /** One form for everything a gym says. An event also has a day, an offer can have an end. */
 async function write(gym, arg, again) {
-  let kind = ['event', 'offer'].includes(arg.new) ? arg.new : 'news';
+  let kind = KINDS[arg.new] ? arg.new : 'set';
   const n = await rpc('gym_numbers', { p_gym: gym.id, p_days: 30 });
   const title = h('input', { maxlength: 80, oninput: () => t.draw() }), body = h('textarea', { maxlength: 600, rows: 3, oninput: () => t.draw() });
   const t = tell(gym, n, { title: () => title.value, body: () => body.value }), pic = photoPick(gym, null, 'post', 'Add a picture');
   const d = h('input', { type: 'date', min: today() }), from = h('input', { type: 'time', value: '18:00' }), to = h('input', { type: 'time', value: '21:00' }), until = h('input', { type: 'date', min: today() });
   const when = h('div', { hidden: true }, h('div', { class: 'row' }, field('Day', d), field('From', from), field('To', to))), ends = h('div', { hidden: true }, field('Until (optional)', until, 'It leaves your page after this day.'));
-  const as = (k) => { kind = k; when.hidden = k !== 'event'; ends.hidden = k !== 'offer'; title.placeholder = { event: 'Friday comp night', offer: 'Bring a friend free this week', news: 'We open at 7 now' }[k]; };
+  const list = h('p', { class: 'muted' }, 'You don’t need to list any climbs for this. If you want people to see and log each one, ', h('a', { class: 'link', href: '#/set' }, 'list them'), ' and this post is made for you.');
+  const as = (k) => { kind = k; list.hidden = k !== 'set'; when.hidden = k !== 'event'; ends.hidden = k !== 'offer'; title.placeholder = { set: 'New set on the Comp wall', event: 'Friday comp night', offer: 'Bring a friend free this week', news: 'We open at 7 now' }[k]; };
   as(kind);
   return h('div', { class: 'page narrow' }, h('div', { class: 'head' }, h('div', { class: 'title' }, h('a', { class: 'back', href: '#/posts' }, 'Post'), h('h1', {}, 'New post'))),
-    chips('What is it?', [['news', 'News'], ['event', 'Event'], ['offer', 'Offer']], kind, as),
+    chips('What is it?', [['set', 'New set'], ['news', 'News'], ['event', 'Event'], ['offer', 'Offer']], kind, as), list,
     field('Title', title), when, ends, field('Details (optional)', body), pic.el, t.el,
     h('div', { class: 'row end savebar' }, h('a', { class: 'btn', href: '#/posts' }, 'Cancel'), button('Post it', async () => {
       if (title.value.trim().length < 2) { title.focus(); return toast('Give it a title.', true); }
